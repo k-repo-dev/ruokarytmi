@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm test
+      - run: pnpm build
+      - name: Install Playwright Chromium
+        if: hashFiles('apps/web/playwright.config.ts') != ''
+        run: pnpm --dir apps/web exec playwright install --with-deps chromium
+      - name: E2E (Chromium)
+        if: hashFiles('apps/web/playwright.config.ts') != ''
+        run: pnpm --dir apps/web exec playwright test --project=chromium
