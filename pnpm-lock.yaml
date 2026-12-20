@@ -207,6 +207,42 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(vite@8.4.4)
 
+  apps/api:
+    devDependencies:
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(vite@8.4.4)
+
+  apps/web:
+    devDependencies:
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(vite@8.4.4)
+
+  packages/core:
+    devDependencies:
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(vite@8.4.4)
+
+  packages/fooddb:
+    devDependencies:
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(vite@8.4.4)
+
 packages:
 
   '@cacheable/memory@2.2.2':
