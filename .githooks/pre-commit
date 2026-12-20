@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+# Pre-commit: Prettier check on staged files, ESLint on staged JS/TS files.
+# Enable once per clone: git config core.hooksPath .githooks
+set -eu
+
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+
+printf '%s\n' "$files" | tr '\n' '\0' |
+  xargs -0 pnpm exec prettier --check --ignore-unknown --log-level=warn
+
+lint_files=$(printf '%s\n' "$files" | grep -E '\.(ts|tsx|js|mjs|cjs)$' || true)
+if [ -n "$lint_files" ]; then
+  printf '%s\n' "$lint_files" | tr '\n' '\0' |
+    xargs -0 pnpm exec eslint --max-warnings=0 --no-warn-ignored
+fi

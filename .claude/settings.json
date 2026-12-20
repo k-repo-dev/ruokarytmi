@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm test:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm typecheck:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm format:*)",
+      "Bash(pnpm check:*)",
+      "Bash(pnpm exec vitest:*)",
+      "Bash(pnpm exec eslint:*)",
+      "Bash(pnpm exec prettier:*)",
+      "Bash(pnpm exec tsc:*)",
+      "Bash(pnpm exec playwright test:*)",
+      "Bash(pnpm exec wrangler dev:*)"
+    ],
+    "ask": [
+      "Bash(pnpm add:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm remove:*)",
+      "Bash(pnpm update:*)",
+      "Bash(pnpm dlx:*)",
+      "Bash(npx:*)",
+      "Bash(pnpm exec wrangler deploy:*)",
+      "Bash(pnpm exec wrangler secret:*)",
+      "Edit(./.github/**)",
+      "Edit(./.githooks/**)",
+      "Edit(./.claude/**)",
+      "Edit(./package.json)",
+      "Edit(./eslint.config.js)",
+      "Edit(./.prettierrc.json)",
+      "Edit(./.prettierignore)",
+      "Edit(./.nvmrc)",
+      "Edit(**/tsconfig*.json)",
+      "Edit(**/wrangler.toml)"
+    ],
+    "deny": ["Read(**/.env)", "Read(**/.env.*)", "Read(**/.dev.vars)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

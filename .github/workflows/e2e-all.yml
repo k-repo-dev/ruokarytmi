@@ -1,0 +1,35 @@
+name: E2E all browsers
+
+# Firefox + WebKit: after merge to main, or on a PR labeled `e2e-all`.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "LICENSE"]
+  pull_request:
+    types: [labeled, synchronize, reopened]
+
+concurrency:
+  group: e2e-all-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    if: >-
+      github.event_name == 'push' ||
+      contains(github.event.pull_request.labels.*.name, 'e2e-all')
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+        if: hashFiles('apps/web/playwright.config.ts') != ''
+      - if: hashFiles('apps/web/playwright.config.ts') != ''
+        run: pnpm --dir apps/web exec playwright install --with-deps ${{ matrix.browser }}
+      - if: hashFiles('apps/web/playwright.config.ts') != ''
+        run: pnpm --dir apps/web exec playwright test --project=${{ matrix.browser }}
