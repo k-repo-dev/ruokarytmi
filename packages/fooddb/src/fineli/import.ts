@@ -127,3 +127,19 @@ export function serializeFoods(file: FoodsFile): string {
   };
   return `${JSON.stringify(ordered, null, 2)}\n`;
 }
+
+const KJ_PER_KCAL = 4.184;
+
+/**
+ * Fineli's own energy per 100 g (ENERC, kJ → kcal, 2 decimals) by food id. Not stored in the
+ * foods file; only the ±2% check against the EU-factor kcal uses it.
+ */
+export function fineliEnergyKcal(read: FineliReader): Record<number, number> {
+  const kcal: Record<number, number> = {};
+  for (const row of table(read, "component_value.csv")) {
+    if (row.EUFDNAME !== "ENERC") continue;
+    const kj = parseFineliNumber(row.BESTLOC ?? "");
+    if (kj !== null) kcal[foodId(row)] = round2(kj / KJ_PER_KCAL);
+  }
+  return kcal;
+}

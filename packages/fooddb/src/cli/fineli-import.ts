@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { unzipSync } from "fflate";
-import { importFineli, serializeFoods } from "../fineli/import";
+import { fineliEnergyKcal, importFineli, serializeFoods } from "../fineli/import";
 
 const zipPath = process.argv[2];
 if (!zipPath) {
@@ -10,13 +10,22 @@ if (!zipPath) {
 }
 
 const files = unzipSync(readFileSync(zipPath));
-const file = importFineli((name) => {
+const read = (name: string) => {
   const bytes = files[name];
   if (!bytes) throw new Error(`${name} missing from ${zipPath}`);
   return bytes;
-});
+};
+const file = importFineli(read);
 
 const out = resolve(import.meta.dirname, "../../data/foods.json");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, serializeFoods(file));
 console.log(`release ${file.release}: ${String(file.foods.length)} foods → ${out}`);
+
+// Fineli's own energy values, for the ±2% test only (#6).
+const energyOut = resolve(
+  import.meta.dirname,
+  `../../test/fixtures/fineli-energy-${file.release}.json`,
+);
+writeFileSync(energyOut, `${JSON.stringify(fineliEnergyKcal(read), null, 2)}\n`);
+console.log(`Fineli energy for the ±2% test → ${energyOut}`);
