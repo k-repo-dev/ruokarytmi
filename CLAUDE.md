@@ -71,6 +71,15 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Macros (#3): `carbs_negative` when carbs from the rounded protein and fat are below 0 g; no
     clamping. Without the deficit floor this happens, e.g. female, 100, 130 cm, 50.6 kg,
     sedentary, −10%, 2.2 g/kg → 710 kcal. The "always ok" property lives in #4.
+  - Profile (#4): ranges are inclusive (age 18–100 whole years, 130–230 cm, 35–250 kg,
+    protein 1.6–2.2 g/kg). Errors are i18n keys `profile.<field>.<range|integer|invalid>`.
+  - Profile (#4): a deficit is offered only if its rounded target is ≥ the floor (exactly on
+    it counts: 1,350 for average, 60 y, 60 kg, 165 cm, sedentary, −10%). Maintenance and
+    surpluses are always offered, even below the floor; pregnant or breastfeeding → `[0]`.
+  - Profile (#4): `eligibility` flags are independent: each follows its own input.
+  - Profile (#4): `parseDecimalInput` trims, takes `,` or `.`, accepts a trailing separator
+    ("79," → 79) and returns null for signs, letters, a missing leading digit or two
+    separators.
 
 ## Ground rules
 
