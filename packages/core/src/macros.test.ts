@@ -74,3 +74,13 @@ test("without the deficit floor (#4), a short, old profile near BMI 30 gets carb
     reason: "carbs_negative",
   });
 });
+
+test("PR #31 counterexample lands within ±2 kcal: 3010 kcal → 68 / 84 / 496 g", () => {
+  const p = { sex: "male" as const, ageYears: 18, weightKg: 85.62, heightCm: 130 };
+  const kcal = targetKcal(tdeeKcal(bmrKcal(p), "active"), 10);
+  expect(kcal).toBe(3010);
+  expect(macroTargets({ ...p, kcal, goal: 10, proteinGPerKg: 1.6 })).toEqual({
+    ok: true,
+    targets: { proteinG: 68, fatG: 84, carbG: 496 },
+  });
+});
