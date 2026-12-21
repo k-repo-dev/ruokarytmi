@@ -1,0 +1,459 @@
+[
+  {
+    "key": "oat-flakes",
+    "fineliId": 153,
+    "names": {
+      "fi": "Kaurahiutaleet",
+      "sv": "Havreflingor",
+      "en": "Oat flakes"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "quark",
+    "fineliId": 622,
+    "names": {
+      "fi": "Rahka, rasvaton",
+      "sv": "Kvarg, mager",
+      "en": "Quark, fat-free"
+    },
+    "section": "dairyEggs",
+    "staple": false,
+    "allergens": [
+      "milk"
+    ],
+    "vegan": false,
+    "vegetarian": true
+  },
+  {
+    "key": "blueberries",
+    "fineliId": 442,
+    "names": {
+      "fi": "Mustikat",
+      "sv": "Blåbär",
+      "en": "Blueberries"
+    },
+    "section": "frozen",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "honey",
+    "fineliId": 4,
+    "names": {
+      "fi": "Hunaja",
+      "sv": "Honung",
+      "en": "Honey"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [],
+    "vegan": false,
+    "vegetarian": true
+  },
+  {
+    "key": "chicken-breast-strips",
+    "fineliId": 11565,
+    "names": {
+      "fi": "Broilerin rintafileesuikaleet",
+      "sv": "Kycklingbröstfilé, strimlad",
+      "en": "Chicken breast strips"
+    },
+    "section": "meatFish",
+    "staple": false,
+    "allergens": [],
+    "vegan": false,
+    "vegetarian": false,
+    "allowPeeled": "Chicken breast strips are sold skinless; this entry is the product as bought."
+  },
+  {
+    "key": "white-rice",
+    "fineliId": 11521,
+    "names": {
+      "fi": "Riisi, pitkäjyväinen",
+      "sv": "Ris, långkornigt",
+      "en": "White rice, long-grain"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "cookedFactor": 3.35
+  },
+  {
+    "key": "frozen-mixed-vegetables",
+    "fineliId": 356,
+    "names": {
+      "fi": "Kasvissekoitus, pakaste",
+      "sv": "Grönsaksblandning, fryst",
+      "en": "Frozen mixed vegetables"
+    },
+    "section": "frozen",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "rapeseed-oil",
+    "fineliId": 535,
+    "names": {
+      "fi": "Rypsiöljy",
+      "sv": "Rapsolja",
+      "en": "Rapeseed oil"
+    },
+    "section": "other",
+    "staple": true,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "eggs",
+    "fineliId": 29160,
+    "names": {
+      "fi": "Kananmunat",
+      "sv": "Ägg",
+      "en": "Eggs"
+    },
+    "section": "dairyEggs",
+    "staple": false,
+    "allergens": [
+      "eggs"
+    ],
+    "vegan": false,
+    "vegetarian": true,
+    "piece": {
+      "grams": 60,
+      "names": {
+        "fi": "kananmuna",
+        "sv": "ägg",
+        "en": "egg"
+      }
+    }
+  },
+  {
+    "key": "banana",
+    "fineliId": 28934,
+    "names": {
+      "fi": "Banaani",
+      "sv": "Banan",
+      "en": "Banana"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 190,
+      "names": {
+        "fi": "banaani",
+        "sv": "banan",
+        "en": "banana"
+      }
+    }
+  },
+  {
+    "key": "farmed-salmon",
+    "fineliId": 34255,
+    "names": {
+      "fi": "Lohifilee, kasvatettu",
+      "sv": "Laxfilé, odlad",
+      "en": "Salmon fillet, farmed"
+    },
+    "section": "meatFish",
+    "staple": false,
+    "allergens": [
+      "fish"
+    ],
+    "vegan": false,
+    "vegetarian": false
+  },
+  {
+    "key": "potatoes",
+    "fineliId": 28913,
+    "names": {
+      "fi": "Perunat",
+      "sv": "Potatis",
+      "en": "Potatoes"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 70,
+      "names": {
+        "fi": "peruna",
+        "sv": "potatis",
+        "en": "potato"
+      }
+    }
+  },
+  {
+    "key": "cucumber",
+    "fineliId": 346,
+    "names": {
+      "fi": "Kurkku",
+      "sv": "Gurka",
+      "en": "Cucumber"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 400,
+      "names": {
+        "fi": "kurkku",
+        "sv": "gurka",
+        "en": "cucumber"
+      }
+    }
+  },
+  {
+    "key": "tomato",
+    "fineliId": 352,
+    "names": {
+      "fi": "Tomaatti",
+      "sv": "Tomat",
+      "en": "Tomato"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 125,
+      "names": {
+        "fi": "tomaatti",
+        "sv": "tomat",
+        "en": "tomato"
+      }
+    }
+  },
+  {
+    "key": "cottage-cheese",
+    "fineliId": 649,
+    "names": {
+      "fi": "Raejuusto",
+      "sv": "Keso",
+      "en": "Cottage cheese"
+    },
+    "section": "dairyEggs",
+    "staple": false,
+    "allergens": [
+      "milk"
+    ],
+    "vegan": false,
+    "vegetarian": true
+  },
+  {
+    "key": "rye-bread",
+    "fineliId": 1036,
+    "names": {
+      "fi": "Ruisleipä",
+      "sv": "Rågbröd",
+      "en": "Rye bread"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [
+      "gluten"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 30,
+      "names": {
+        "fi": "viipale",
+        "sv": "skiva",
+        "en": "slice"
+      }
+    },
+    "allowDish": "Fineli lists rye bread only as dishes; it is bought ready-made, so this entry is the product as bought."
+  },
+  {
+    "key": "green-lentils",
+    "fineliId": 399,
+    "names": {
+      "fi": "Linssit, vihreät, kuivatut",
+      "sv": "Linser, gröna, torkade",
+      "en": "Green lentils, dried"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "cookedFactor": 2.99
+  },
+  {
+    "key": "firm-tofu",
+    "fineliId": 35619,
+    "names": {
+      "fi": "Tofu, kiinteä",
+      "sv": "Tofu, fast",
+      "en": "Tofu, firm"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [
+      "soy"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "carrot",
+    "fineliId": 300,
+    "names": {
+      "fi": "Porkkana",
+      "sv": "Morot",
+      "en": "Carrot"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 65,
+      "names": {
+        "fi": "porkkana",
+        "sv": "morot",
+        "en": "carrot"
+      }
+    }
+  },
+  {
+    "key": "onion",
+    "fineliId": 335,
+    "names": {
+      "fi": "Sipuli",
+      "sv": "Lök",
+      "en": "Onion"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 55,
+      "names": {
+        "fi": "sipuli",
+        "sv": "lök",
+        "en": "onion"
+      }
+    }
+  },
+  {
+    "key": "apple",
+    "fineliId": 28916,
+    "names": {
+      "fi": "Omena",
+      "sv": "Äpple",
+      "en": "Apple"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 200,
+      "names": {
+        "fi": "omena",
+        "sv": "äpple",
+        "en": "apple"
+      }
+    }
+  },
+  {
+    "key": "skimmed-milk",
+    "fineliId": 606,
+    "names": {
+      "fi": "Maito, rasvaton",
+      "sv": "Mjölk, fettfri",
+      "en": "Skimmed milk"
+    },
+    "section": "dairyEggs",
+    "staple": false,
+    "allergens": [
+      "milk"
+    ],
+    "vegan": false,
+    "vegetarian": true
+  },
+  {
+    "key": "wholegrain-pasta",
+    "fineliId": 34713,
+    "names": {
+      "fi": "Täysjyväpasta",
+      "sv": "Fullkornspasta",
+      "en": "Wholegrain pasta"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [
+      "gluten"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "cookedFactor": 2.84
+  },
+  {
+    "key": "minced-beef",
+    "fineliId": 11562,
+    "names": {
+      "fi": "Naudan jauheliha",
+      "sv": "Nötfärs",
+      "en": "Minced beef"
+    },
+    "section": "meatFish",
+    "staple": false,
+    "allergens": [],
+    "vegan": false,
+    "vegetarian": false
+  },
+  {
+    "key": "salt",
+    "fineliId": 30,
+    "names": {
+      "fi": "Suola",
+      "sv": "Salt",
+      "en": "Salt"
+    },
+    "section": "other",
+    "staple": true,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "black-pepper",
+    "fineliId": 11177,
+    "names": {
+      "fi": "Mustapippuri",
+      "sv": "Svartpeppar",
+      "en": "Black pepper"
+    },
+    "section": "other",
+    "staple": true,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  }
+]
