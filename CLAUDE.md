@@ -80,6 +80,11 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Profile (#4): `parseDecimalInput` trims, takes `,` or `.`, accepts a trailing separator
     ("79," → 79) and returns null for signs, letters, a missing leading digit or two
     separators.
+  - Transitions (#5): `from === to` → `[to]`; `gradual` steps 5 points a week (+10 → −10 gives
+    `[5, 0, -5, -10]`).
+  - Transitions (#5): `viaMaintenance` only when `from` and `to` are on opposite sides of 0
+    (a 0 at either end falls back to `gradual`); then `maintenanceWeeks` (default 2) × 0, then
+    `to` directly: +10 → −10 gives `[0, 0, -10]`. 0 maintenance weeks gives `[to]`.
 
 ## Ground rules
 
