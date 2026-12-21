@@ -40,3 +40,20 @@ export const ACTIVITY_FACTOR: Readonly<Record<ActivityLevel, number>> = {
 export function tdeeKcal(bmr: number, activity: ActivityLevel): number {
   return bmr * ACTIVITY_FACTOR[activity];
 }
+
+export type GoalPercent = -10 | -5 | 0 | 5 | 10;
+
+/** Rounds `value` to the nearest multiple of `step`, halves up (E10). */
+export function roundHalfUp(value: number, step: number): number {
+  return Math.floor(value / step + 0.5) * step;
+}
+
+/**
+ * Daily kcal target: TDEE adjusted by the goal percentage, rounded to the nearest 10 with
+ * halves up (E3, E10). This is the only rounding step in the energy chain.
+ *
+ * Does not validate its input or apply the deficit floor: #4 does both.
+ */
+export function targetKcal(tdee: number, goal: GoalPercent): number {
+  return roundHalfUp(tdee * (1 + goal / 100), 10);
+}
