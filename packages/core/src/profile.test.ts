@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { bmrKcal, targetKcal, tdeeKcal } from "./energy";
 import { macroTargets } from "./macros";
-import { type Profile, ProfileSchema, allowedGoals } from "./profile";
+import { type Profile, ProfileSchema, allowedGoals, eligibility } from "./profile";
 
 const valid: Profile = {
   sex: "female",
@@ -104,4 +104,24 @@ describe("allowedGoals", () => {
     expect(allowedGoals(p)).toEqual([0, 5, 10]);
     expect(macroTargets({ ...p, kcal, goal: 0 }).ok).toBe(true);
   });
+});
+
+describe("eligibility", () => {
+  test.each([
+    [true, false, false, { blocked: false, maintenanceOnly: false, showProfessionalNotice: false }],
+    [true, false, true, { blocked: false, maintenanceOnly: false, showProfessionalNotice: true }],
+    [true, true, false, { blocked: false, maintenanceOnly: true, showProfessionalNotice: false }],
+    [true, true, true, { blocked: false, maintenanceOnly: true, showProfessionalNotice: true }],
+    [false, false, false, { blocked: true, maintenanceOnly: false, showProfessionalNotice: false }],
+    [false, false, true, { blocked: true, maintenanceOnly: false, showProfessionalNotice: true }],
+    [false, true, false, { blocked: true, maintenanceOnly: true, showProfessionalNotice: false }],
+    [false, true, true, { blocked: true, maintenanceOnly: true, showProfessionalNotice: true }],
+  ])(
+    "adult %s, pregnant/breastfeeding %s, ED/medical %s",
+    (isAdult, pregnantOrBreastfeeding, edHistoryOrMedical, expected) => {
+      expect(eligibility({ isAdult, pregnantOrBreastfeeding, edHistoryOrMedical })).toEqual(
+        expected,
+      );
+    },
+  );
 });

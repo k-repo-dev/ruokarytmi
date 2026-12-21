@@ -67,3 +67,22 @@ export function allowedGoals(profile: Profile): GoalPercent[] {
     (goal) => goal >= 0 || targetKcal(tdee, goal) >= DEFICIT_FLOOR_KCAL[profile.sex],
   );
 }
+
+/**
+ * Who may use the planner and how (E6). Not an adult: blocked. Pregnant or breastfeeding:
+ * maintenance only. Eating-disorder history or a medical condition: show the
+ * talk-to-a-professional notice; the user may continue. Each flag follows its own input.
+ *
+ * These answers are sensitive and never leave the browser (R8).
+ */
+export function eligibility(a: {
+  isAdult: boolean;
+  pregnantOrBreastfeeding: boolean;
+  edHistoryOrMedical: boolean;
+}): { blocked: boolean; maintenanceOnly: boolean; showProfessionalNotice: boolean } {
+  return {
+    blocked: !a.isAdult,
+    maintenanceOnly: a.pregnantOrBreastfeeding,
+    showProfessionalNotice: a.edHistoryOrMedical,
+  };
+}
