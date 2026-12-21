@@ -92,6 +92,15 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Search (#7): folding lower-cases and strips accents (ä→a, ö→o, å→a, é→e). `sentenceCase`
     keeps the tokens in its keep list as written (HK, VL, A+, D-VIT, vitamin letters, …) and
     writes UG as µg; brand names not on the list come out lower case.
+  - Ingredients (#8): a `fineliId` must exist, not be "(ARC)", be a `FOOD` unless `allowDish`
+    gives a reason, and have nutrients unless the ingredient is a staple (F12).
+  - Ingredients (#8): a Fineli name with "WITHOUT SKIN", "WITHOUT SHELL", "KUORITTU" or
+    "KUORETON" needs `allowPeeled` (F7b); EU-factor kcal must be within ±2% of Fineli's
+    energy unless `energyNote` says why.
+  - Ingredients (#8): the THL check fails only on contradictions (vegan without `VEGAN`;
+    vegetarian without `VEGAN`/`LACOVEGE`/`LACVEGE`; milk, eggs, gluten or soy tagged where
+    THL flags it free). Unconfirmed tags go to `packages/fooddb/ingredients-review.md`,
+    which a test keeps up to date.
 
 ## Ground rules
 
