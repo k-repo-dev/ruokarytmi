@@ -59,20 +59,20 @@ export interface FoodIndex {
 }
 
 const DEFAULT_LIMIT = 20;
+
+interface Hit {
+  food: Food;
+  rank: number;
+  length: number;
+}
+
+/** Word-start matches first, then the shorter name, then the lower id. */
+const compareHits = (a: Hit, b: Hit) =>
+  a.rank - b.rank || a.length - b.length || a.food.id - b.food.id;
 const ARCHIVED_PREFIX = "(ARC)";
 
-interface Entry {
-  food: Food;
-  folded: Record<SearchLang, string>;
-}
-
-/** Whether `query` starts a word somewhere in `text`. */
-function startsWord(text: string, query: string): boolean {
-  for (let i = text.indexOf(query); i !== -1; i = text.indexOf(query, i + 1)) {
-    if (i === 0 || !/[\p{L}\p{N}]/u.test(text.charAt(i - 1))) return true;
-  }
-  return false;
-}
+/** " " + text with every character that is not a letter or digit turned into a space. */
+const spaced = (folded: string) => ` ${folded.replace(/[^\p{L}\p{N}]/gu, " ")}`;
 
 /**
  * Builds a search index over foods (F10). Foods whose Finnish (Fineli) name starts with
@@ -80,30 +80,62 @@ function startsWord(text: string, query: string): boolean {
  * ties go to the shorter name, then the lower id.
  */
 export function createFoodIndex(foods: Food[]): FoodIndex {
-  const entries: Entry[] = foods
-    .filter((food) => !food.names.fi.startsWith(ARCHIVED_PREFIX))
-    .map((food) => ({
-      food,
-      folded: {
-        fi: foldForSearch(food.names.fi),
-        sv: foldForSearch(food.names.sv),
-        en: foldForSearch(food.names.en),
-      },
-    }));
+  const kept = foods.filter((food) => !food.names.fi.startsWith(ARCHIVED_PREFIX));
+  // Per language: all folded names, each ended by "\n", so one native indexOf jumps from match to
+  // match; `starts` maps a position back to its food, `words` holds the word-start forms.
+  const LANGS: SearchLang[] = ["fi", "sv", "en"];
+  const index = {} as Record<SearchLang, { joined: string; starts: number[]; words: string[] }>;
+  for (const lang of LANGS) {
+    const folded = kept.map((food) => foldForSearch(food.names[lang]));
+    const starts: number[] = [];
+    let offset = 0;
+    for (const name of folded) {
+      starts.push(offset);
+      offset += name.length + 1;
+    }
+    index[lang] = { joined: `${folded.join("\n")}\n`, starts, words: folded.map(spaced) };
+  }
+
+  /** Index of the food whose name contains position `pos` (largest start ≤ pos). */
+  const entryAt = (starts: number[], pos: number) => {
+    let lo = 0;
+    let hi = starts.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi + 1) >> 1;
+      if ((starts[mid] ?? 0) <= pos) lo = mid;
+      else hi = mid - 1;
+    }
+    return lo;
+  };
 
   return {
     search(query, lang, opts = {}) {
       const q = foldForSearch(query.trim());
-      if (q === "") return [];
-      const hits: { food: Food; rank: number; length: number }[] = [];
-      for (const { food, folded } of entries) {
-        if (opts.ingredientsOnly && food.type !== "FOOD") continue;
-        const name = folded[lang];
-        if (!name.includes(q)) continue;
-        hits.push({ food, rank: startsWord(name, q) ? 0 : 1, length: name.length });
+      if (q === "" || q.includes("\n")) return [];
+      const wordStart = spaced(q);
+      const limit = opts.limit ?? DEFAULT_LIMIT;
+      const { joined, starts, words } = index[lang];
+      // The best `limit` hits so far, best first; only these are kept, not every match.
+      const top: Hit[] = [];
+      for (let pos = joined.indexOf(q); pos !== -1;) {
+        const i = entryAt(starts, pos);
+        const next = starts[i + 1] ?? joined.length;
+        pos = joined.indexOf(q, next);
+        const food = kept[i];
+        if (!food || (opts.ingredientsOnly && food.type !== "FOOD")) continue;
+        const hit: Hit = {
+          food,
+          rank: (words[i] ?? "").includes(wordStart) ? 0 : 1,
+          length: next - (starts[i] ?? 0) - 1,
+        };
+        const last = top.at(-1);
+        if (top.length >= limit && (last === undefined || compareHits(hit, last) >= 0)) continue;
+        let at = top.length;
+        for (let prev = top[at - 1]; prev && compareHits(hit, prev) < 0; prev = top[at - 1]) at--;
+        top.splice(at, 0, hit);
+        if (top.length > limit) top.pop();
       }
-      hits.sort((a, b) => a.rank - b.rank || a.length - b.length || a.food.id - b.food.id);
-      return hits.slice(0, opts.limit ?? DEFAULT_LIMIT).map((h) => h.food);
+      return top.map((h) => h.food);
     },
   };
 }
