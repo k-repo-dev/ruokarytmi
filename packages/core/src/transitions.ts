@@ -38,3 +38,21 @@ export function transitionSchedule(
       return [...Array.from({ length: maintenanceWeeks }, (): GoalPercent => 0), to];
   }
 }
+
+/**
+ * Starting goal for the first transition, from how the user says they have been eating:
+ * gaining → +5, losing → −5, maintaining or unknown → 0.
+ */
+export function previousPhaseToGoal(
+  answer: "gaining" | "maintaining" | "losing" | "unknown",
+): GoalPercent {
+  switch (answer) {
+    case "gaining":
+      return 5;
+    case "losing":
+      return -5;
+    case "maintaining":
+    case "unknown":
+      return 0;
+  }
+}

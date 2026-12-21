@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { GoalPercent } from "./energy";
-import { transitionSchedule } from "./transitions";
+import { previousPhaseToGoal, transitionSchedule } from "./transitions";
 
 describe("gradual", () => {
   test.each<[GoalPercent, GoalPercent, GoalPercent[]]>([
@@ -50,5 +50,16 @@ describe("viaMaintenance", () => {
     [0, 0, undefined, [0]],
   ])("%d → %d, %s maintenance weeks, gives %j", (from, to, weeks, expected) => {
     expect(transitionSchedule(from, to, "viaMaintenance", weeks)).toEqual(expected);
+  });
+});
+
+describe("previousPhaseToGoal", () => {
+  test.each([
+    ["gaining", 5],
+    ["maintaining", 0],
+    ["losing", -5],
+    ["unknown", 0],
+  ] as const)("%s → %d", (answer, goal) => {
+    expect(previousPhaseToGoal(answer)).toBe(goal);
   });
 });
