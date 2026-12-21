@@ -1,7 +1,13 @@
 import { describe, expect, test } from "vitest";
 import { bmrKcal, targetKcal, tdeeKcal } from "./energy";
 import { macroTargets } from "./macros";
-import { type Profile, ProfileSchema, allowedGoals, eligibility } from "./profile";
+import {
+  type Profile,
+  ProfileSchema,
+  allowedGoals,
+  eligibility,
+  parseDecimalInput,
+} from "./profile";
 
 const valid: Profile = {
   sex: "female",
@@ -124,4 +130,21 @@ describe("eligibility", () => {
       );
     },
   );
+});
+
+describe("parseDecimalInput", () => {
+  test.each([
+    ["79,6", 79.6],
+    ["79.6", 79.6],
+    [" 79,6 ", 79.6],
+    ["79,", 79],
+    ["79", 79],
+    ["abc", null],
+    ["1,2,3", null],
+    ["", null],
+    ["-5", null],
+    [",5", null],
+  ])("%j → %s", (text, expected) => {
+    expect(parseDecimalInput(text)).toBe(expected);
+  });
 });

@@ -86,3 +86,17 @@ export function eligibility(a: {
     showProfessionalNotice: a.edHistoryOrMedical,
   };
 }
+
+const DECIMAL_INPUT = /^(\d+)(?:[.,](\d*))?$/;
+
+/**
+ * Parses a number typed with a decimal comma or point: "79,6" and "79.6" → 79.6. Surrounding
+ * spaces are ignored and a trailing separator is accepted ("79," → 79), so a value being typed
+ * stays valid. Anything else (signs, letters, more than one separator) → null.
+ */
+export function parseDecimalInput(text: string): number | null {
+  const match = DECIMAL_INPUT.exec(text.trim());
+  if (!match) return null;
+  const [, whole, fraction] = match;
+  return Number(`${whole ?? ""}.${fraction ?? ""}`);
+}
