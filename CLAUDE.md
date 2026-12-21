@@ -85,6 +85,13 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Transitions (#5): `viaMaintenance` only when `from` and `to` are on opposite sides of 0
     (a 0 at either end falls back to `gradual`); then `maintenanceWeeks` (default 2) × 0, then
     `to` directly: +10 → −10 gives `[0, 0, -10]`. 0 maintenance weeks gives `[to]`.
+  - Search (#7): foods whose Finnish (Fineli) name starts with "(ARC)" are never returned (76
+    in release 20.0; `descript.txt` does not define the prefix).
+  - Search (#7): ranking is word-start match first, then the shorter name, then the lower id;
+    the default limit is 20; an empty or blank query returns nothing.
+  - Search (#7): folding lower-cases and strips accents (ä→a, ö→o, å→a, é→e). `sentenceCase`
+    keeps the tokens in its keep list as written (HK, VL, A+, D-VIT, vitamin letters, …) and
+    writes UG as µg; brand names not on the list come out lower case.
 
 ## Ground rules
 
