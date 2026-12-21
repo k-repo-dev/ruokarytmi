@@ -64,6 +64,13 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     to the nearest 10 with halves up (2625 → 2630, 2621.05 → 2620) (E10).
   - Energy (#2): `bmrKcal`, `tdeeKcal` and `targetKcal` don't validate their input or apply
     the deficit floor; #4 validates the profile before they are called.
+  - Macros (#3): reference weight is body weight below BMI 30 and the BMI-25 weight from
+    exactly BMI 30.
+  - Macros (#3): protein and fat are rounded to whole grams first, halves up; carbs come from
+    the rounded protein and fat, so 4P + 9F + 4C is within ±2 kcal of the target (E9d).
+  - Macros (#3): `carbs_negative` when carbs from the rounded protein and fat are below 0 g; no
+    clamping. Without the deficit floor this happens, e.g. female, 100, 130 cm, 50.6 kg,
+    sedentary, −10%, 2.2 g/kg → 710 kcal. The "always ok" property lives in #4.
 
 ## Ground rules
 
