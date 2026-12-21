@@ -60,7 +60,10 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
 - Prefer differential tests against a reference implementation: a mature LP solver for the own simplex (P4).
 - Every bug fix starts with a failing test.
 - Decided edge-case behaviour is listed here, so tests can check it:
-  - None yet: each issue adds the edge cases it decides.
+  - Energy (#2): `bmrKcal` and `tdeeKcal` return full precision; only `targetKcal` rounds,
+    to the nearest 10 with halves up (2625 → 2630, 2621.05 → 2620) (E10).
+  - Energy (#2): `bmrKcal`, `tdeeKcal` and `targetKcal` don't validate their input or apply
+    the deficit floor; #4 validates the profile before they are called.
 
 ## Ground rules
 
