@@ -1,5 +1,13 @@
 import { z } from "zod";
-import { ACTIVITY_FACTOR, type ActivityLevel, type FormulaSex, type GoalPercent } from "./energy";
+import {
+  ACTIVITY_FACTOR,
+  type ActivityLevel,
+  type FormulaSex,
+  type GoalPercent,
+  bmrKcal,
+  targetKcal,
+  tdeeKcal,
+} from "./energy";
 
 /**
  * A user's profile as entered in onboarding.
@@ -43,3 +51,19 @@ export const ProfileSchema: z.ZodType<Profile> = z.object({
   proteinGPerKg: numberIn("proteinGPerKg", 1.6, 2.2).exactOptional(),
   pregnantOrBreastfeeding: z.boolean(key("pregnantOrBreastfeeding", "invalid")),
 });
+
+/** Lowest kcal target a deficit goal may give, by formula sex (E5). */
+export const DEFICIT_FLOOR_KCAL = { female: 1200, male: 1500, average: 1350 } as const;
+
+/**
+ * Goals offered for a validated profile (E5, E6). Maintenance and surpluses are always offered;
+ * a deficit only if its rounded target is at least the floor. Pregnant or breastfeeding:
+ * maintenance only.
+ */
+export function allowedGoals(profile: Profile): GoalPercent[] {
+  if (profile.pregnantOrBreastfeeding) return [0];
+  const tdee = tdeeKcal(bmrKcal(profile), profile.activity);
+  return GOALS.filter(
+    (goal) => goal >= 0 || targetKcal(tdee, goal) >= DEFICIT_FLOOR_KCAL[profile.sex],
+  );
+}

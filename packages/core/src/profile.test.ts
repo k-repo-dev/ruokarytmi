@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { type Profile, ProfileSchema } from "./profile";
+import { bmrKcal, targetKcal, tdeeKcal } from "./energy";
+import { macroTargets } from "./macros";
+import { type Profile, ProfileSchema, allowedGoals } from "./profile";
 
 const valid: Profile = {
   sex: "female",
@@ -55,5 +57,51 @@ describe("ProfileSchema", () => {
     ["pregnantOrBreastfeeding", "no"],
   ])("%s = %j gives the invalid key", (field, value) => {
     expect(errorKeys(field, value)).toEqual([`profile.${field}.invalid`]);
+  });
+});
+
+describe("allowedGoals", () => {
+  test("case D: both deficits fall below the 1,200 kcal floor", () => {
+    const d: Profile = {
+      ...valid,
+      sex: "female",
+      ageYears: 75,
+      weightKg: 50,
+      heightCm: 155,
+      activity: "sedentary",
+    };
+    expect(allowedGoals(d)).toEqual([0, 5, 10]);
+  });
+
+  test("a deficit exactly on the floor is allowed: average, 60 y, 60 kg, 165 cm → 1,350 kcal", () => {
+    const p: Profile = {
+      ...valid,
+      sex: "average",
+      ageYears: 60,
+      weightKg: 60,
+      heightCm: 165,
+      activity: "sedentary",
+    };
+    expect(targetKcal(tdeeKcal(bmrKcal(p), p.activity), -10)).toBe(1350);
+    expect(allowedGoals(p)).toEqual([-10, -5, 0, 5, 10]);
+  });
+
+  test("pregnant or breastfeeding: maintenance only", () => {
+    expect(allowedGoals({ ...valid, pregnantOrBreastfeeding: true })).toEqual([0]);
+  });
+
+  test("maintenance below the floor with 2.2 g/kg protein still gives ok macros", () => {
+    const p: Profile = {
+      ...valid,
+      ageYears: 100,
+      weightKg: 50.6,
+      heightCm: 130,
+      activity: "sedentary",
+      proteinGPerKg: 2.2,
+    };
+    const kcal = targetKcal(tdeeKcal(bmrKcal(p), p.activity), 0);
+    expect(kcal).toBeLessThan(1200);
+    expect(allowedGoals(p)).toEqual([0, 5, 10]);
+    expect(macroTargets({ ...p, kcal, goal: 0 }).ok).toBe(true);
   });
 });
