@@ -50,11 +50,11 @@ describe("macroTargets", () => {
 describe("reference macros (E11)", () => {
   const cases: [string, number, number, number, GoalPercent, number, number, number][] = [
     ["A", 2620, 80, 180, -5, 176, 73, 315],
-    ["B", 2000, 62, 168, 5, 99, 56, 276],
+    ["B", 2000, 62, 168, 5, 99, 56, 275],
     ["C", 2670, 75, 172, 0, 135, 74, 366],
     ["D (maintenance)", 1120, 50, 155, 0, 90, 31, 120],
     ["E", 3660, 70, 185, 10, 112, 102, 574],
-    ["F", 2790, 130, 180, -10, 178, 78, 345],
+    ["F", 2790, 130, 180, -10, 178, 78, 344],
   ];
 
   test.each(cases)("case %s", (_, kcal, weightKg, heightCm, goal, proteinG, fatG, carbG) => {

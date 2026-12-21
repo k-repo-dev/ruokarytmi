@@ -33,10 +33,11 @@ function defaultProteinGPerKg(goal: GoalPercent): number {
 
 /**
  * Splits a kcal target into protein, fat and carb grams (E9). Protein comes from the reference
- * weight, fat is 25% of kcal but at least 0.6 g/kg, and carbs fill the rest. Grams are computed
- * unrounded and only the three results are rounded to whole grams, halves up.
+ * weight, fat is 25% of kcal but at least 0.6 g/kg, and carbs fill the rest. Protein and fat are
+ * rounded to whole grams first, halves up; carbs come from the rounded protein and fat and are
+ * rounded the same way, so 4P + 9F + 4C is within ±2 kcal of the target (E9d, revised).
  *
- * Returns `carbs_negative`, without clamping, when protein and fat alone exceed the target.
+ * Returns `carbs_negative`, without clamping, when the rounded protein and fat exceed the target.
  * Does not validate its input, including the protein override: #4 does that.
  */
 export function macroTargets(p: {
@@ -47,17 +48,10 @@ export function macroTargets(p: {
   proteinGPerKg?: number;
 }): MacroResult {
   const refKg = referenceWeightKg(p.weightKg, p.heightCm);
-  const proteinG = (p.proteinGPerKg ?? defaultProteinGPerKg(p.goal)) * refKg;
+  const proteinG = roundHalfUp((p.proteinGPerKg ?? defaultProteinGPerKg(p.goal)) * refKg, 1);
   const fatKcal = Math.max(FAT_SHARE * p.kcal, FAT_MIN_G_PER_KG * refKg * KCAL_PER_G.fat);
-  const fatG = fatKcal / KCAL_PER_G.fat;
-  const carbG = (p.kcal - KCAL_PER_G.protein * proteinG - fatKcal) / KCAL_PER_G.carb;
+  const fatG = roundHalfUp(fatKcal / KCAL_PER_G.fat, 1);
+  const carbG = (p.kcal - KCAL_PER_G.protein * proteinG - KCAL_PER_G.fat * fatG) / KCAL_PER_G.carb;
   if (carbG < 0) return { ok: false, reason: "carbs_negative" };
-  return {
-    ok: true,
-    targets: {
-      proteinG: roundHalfUp(proteinG, 1),
-      fatG: roundHalfUp(fatG, 1),
-      carbG: roundHalfUp(carbG, 1),
-    },
-  };
+  return { ok: true, targets: { proteinG, fatG, carbG: roundHalfUp(carbG, 1) } };
 }
