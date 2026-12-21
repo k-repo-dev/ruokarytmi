@@ -33,3 +33,22 @@ describe("gradual", () => {
     expect(transitionSchedule(from, to, "gradual")).toEqual(expected);
   });
 });
+
+describe("viaMaintenance", () => {
+  test.each<[GoalPercent, GoalPercent, number | undefined, GoalPercent[]]>([
+    [10, -10, undefined, [0, 0, -10]],
+    [-5, 5, undefined, [0, 0, 5]],
+    [10, -5, undefined, [0, 0, -5]],
+    [-10, 10, 3, [0, 0, 0, 10]],
+    [5, -5, 1, [0, -5]],
+    [10, -10, 0, [-10]],
+    [10, 5, undefined, [5]],
+    [-10, -5, undefined, [-5]],
+    [10, 0, undefined, [5, 0]],
+    [0, -10, undefined, [-5, -10]],
+    [5, 5, undefined, [5]],
+    [0, 0, undefined, [0]],
+  ])("%d → %d, %s maintenance weeks, gives %j", (from, to, weeks, expected) => {
+    expect(transitionSchedule(from, to, "viaMaintenance", weeks)).toEqual(expected);
+  });
+});

@@ -33,3 +33,11 @@ test("gradual: length is |from − to| / 5, at least 1", async () => {
     }),
   );
 });
+
+test("viaMaintenance: the last entry is `to`, for 0–4 maintenance weeks", async () => {
+  await fc.assert(
+    fc.property(goal, goal, fc.integer({ min: 0, max: 4 }), (from, to, weeks) => {
+      expect(transitionSchedule(from, to, "viaMaintenance", weeks).at(-1)).toBe(to);
+    }),
+  );
+});
