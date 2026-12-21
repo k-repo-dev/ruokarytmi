@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import type { GoalPercent } from "./energy";
+import { type GoalPercent, bmrKcal, targetKcal, tdeeKcal } from "./energy";
 import { macroTargets, referenceWeightKg } from "./macros";
 
 describe("referenceWeightKg", () => {
@@ -62,5 +62,15 @@ describe("reference macros (E11)", () => {
       ok: true,
       targets: { proteinG, fatG, carbG },
     });
+  });
+});
+
+test("without the deficit floor (#4), a short, old profile near BMI 30 gets carbs_negative", () => {
+  const p = { sex: "female" as const, ageYears: 100, weightKg: 50.6, heightCm: 130 };
+  const kcal = targetKcal(tdeeKcal(bmrKcal(p), "sedentary"), -10);
+  expect(kcal).toBe(710);
+  expect(macroTargets({ ...p, kcal, goal: -10, proteinGPerKg: 2.2 })).toEqual({
+    ok: false,
+    reason: "carbs_negative",
   });
 });
