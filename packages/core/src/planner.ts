@@ -80,6 +80,42 @@ export interface DayInput {
   eligible: Partial<Record<MealSlot, Recipe[]>>;
   lookup: NutritionLookup;
   rng: () => number;
+  /** Uses of each recipe so far this week, for the variety cap (P9). */
+  uses?: Map<string, number>;
+  /** A batch-cooked meal repeated with identical amounts (P9); the other meals adapt. */
+  fixed?: { recipe: Recipe; meal: PlannedMeal };
+}
+
+/** Without batch cooking, no recipe is used more than this many times a week (P9). */
+export const MAX_RECIPE_USES = 2;
+
+/**
+ * A random eligible recipe: one used fewer than `MAX_RECIPE_USES` times when any is left,
+ * else one of the least-used (the cap relaxes rather than leaving the slot empty).
+ */
+function pick(list: Recipe[], uses: Map<string, number>, rng: () => number): Recipe | undefined {
+  const count = (r: Recipe) => uses.get(r.id) ?? 0;
+  let pool = list.filter((r) => count(r) < MAX_RECIPE_USES);
+  if (pool.length === 0) {
+    const least = Math.min(...list.map(count));
+    pool = list.filter((r) => count(r) === least);
+  }
+  return pool[Math.floor(rng() * pool.length)];
+}
+
+/** The recipe with every amount pinned to a planned meal's grams and pieces. */
+function pinned(recipe: Recipe, meal: PlannedMeal): Recipe {
+  return {
+    ...recipe,
+    ingredients: recipe.ingredients.map((i) => {
+      if (isRanged(i)) {
+        const g = meal.grams[i.key] ?? i.baseG;
+        return { ...i, minG: g, baseG: g, maxG: g };
+      }
+      if ("pieces" in i) return { ...i, pieces: [meal.pieces[i.key] ?? 0] };
+      return i;
+    }),
+  };
 }
 
 interface Attempt {
@@ -132,19 +168,27 @@ function evaluate(
 }
 
 /**
- * Plans one day (P5, P7): up to 20 attempts, each picking one eligible recipe per slot at random,
- * then solving and rounding. The first on-target attempt is kept; otherwise the closest one
+ * Plans one day (P5, P7): up to 20 attempts, each picking one eligible recipe per slot at random
+ * (under the variety cap), then solving and rounding; a `fixed` meal takes its slot as is. The first on-target attempt is kept; otherwise the closest one
  * (smallest overshoot past tolerance; the earliest on a tie) with a `gap` status.
  */
 export function planDay(input: DayInput): Omit<DayPlan, "date"> {
-  const { targets, slots, eligible, lookup, rng } = input;
+  const { targets, slots, eligible, lookup, rng, fixed } = input;
   const attempt = (): Attempt => {
+    const uses = new Map(input.uses);
     const picks = slots.flatMap((slot) => {
-      const list = eligible[slot] ?? [];
-      const recipe = list[Math.floor(rng() * list.length)];
-      return recipe ? [{ slot, recipe }] : [];
+      const recipe =
+        fixed?.meal.slot === slot
+          ? pinned(fixed.recipe, fixed.meal)
+          : pick(eligible[slot] ?? [], uses, rng);
+      if (!recipe) return [];
+      uses.set(recipe.id, (uses.get(recipe.id) ?? 0) + 1);
+      return [{ slot, recipe }];
     });
-    return evaluate(picks, targets, lookup);
+    const result = evaluate(picks, targets, lookup);
+    // The pinned meal is the batch-cooked one: keep it exactly as first planned.
+    const meals = result.meals.map((m) => (fixed?.meal.slot === m.slot ? fixed.meal : m));
+    return { ...result, meals };
   };
   const onTarget = (a: Attempt) => a.check.kcalOk && a.check.proteinOk;
 
@@ -162,4 +206,73 @@ export function planDay(input: DayInput): Omit<DayPlan, "date"> {
   if (onTarget(best)) return { meals, totals, status: { kind: "onTarget" } };
   const { kcalDiffPct, proteinDiffG } = check;
   return { meals, totals, status: { kind: "gap", kcalDiffPct, proteinDiffG } };
+}
+
+export interface PlanRequest {
+  targets: DailyTargets;
+  slots: MealSlot[];
+  recipes: Recipe[];
+  exclusions: Exclusions;
+  batchCooking: boolean;
+  seed: number;
+  /** The first day, as YYYY-MM-DD. */
+  startDate: string;
+  lookup: NutritionLookup;
+}
+
+export interface WeekPlan {
+  days: DayPlan[];
+}
+
+/** With batch cooking, the dinner of each of these days (0-based) repeats on the next day. */
+const BATCH_SOURCE_DAYS = [0, 2, 4];
+
+function addDays(date: string, days: number): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  const t = match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : NaN;
+  const d = new Date(t);
+  if (Number.isNaN(t) || d.toISOString().slice(0, 10) !== date) {
+    throw new Error(`startDate must be a valid YYYY-MM-DD date, got ${date}`);
+  }
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Plans 7 days from `startDate` (P5, P7, P9, P10): each day independently with `planDay`.
+ * No recipe is used more than twice in the week while the slot has other eligible recipes.
+ * With batch cooking, the dinners of days 1, 3 and 5 repeat on days 2, 4 and 6 with identical
+ * amounts. The same request always gives a deep-equal plan; only the seed changes it.
+ * Throws on a `startDate` that is not a valid YYYY-MM-DD date.
+ */
+export function planWeek(req: PlanRequest): WeekPlan {
+  addDays(req.startDate, 0);
+  const rng = mulberry32(req.seed);
+  const eligible: Partial<Record<MealSlot, Recipe[]>> = {};
+  for (const slot of req.slots) {
+    eligible[slot] = eligibleRecipes(req.recipes, slot, req.exclusions, req.lookup);
+  }
+  const byId = new Map(req.recipes.map((r) => [r.id, r]));
+  const uses = new Map<string, number>();
+  const days: DayPlan[] = [];
+  for (let d = 0; d < 7; d++) {
+    const previous = days[d - 1];
+    const dinner =
+      req.batchCooking && BATCH_SOURCE_DAYS.includes(d - 1)
+        ? previous?.meals.find((m) => m.slot === "dinner")
+        : undefined;
+    const recipe = dinner && byId.get(dinner.recipeId);
+    const day = planDay({
+      targets: req.targets,
+      slots: req.slots,
+      eligible,
+      lookup: req.lookup,
+      rng,
+      uses,
+      ...(dinner && recipe && { fixed: { recipe, meal: dinner } }),
+    });
+    for (const m of day.meals) uses.set(m.recipeId, (uses.get(m.recipeId) ?? 0) + 1);
+    days.push({ date: addDays(req.startDate, d), ...day });
+  }
+  return { days };
 }

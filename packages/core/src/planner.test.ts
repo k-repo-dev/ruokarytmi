@@ -1,6 +1,14 @@
 import { describe, expect, test } from "vitest";
 import type { DailyTargets } from "./dayLp";
-import { type Diet, eligibleRecipes, mulberry32, planDay } from "./planner";
+import {
+  type Diet,
+  eligibleRecipes,
+  mulberry32,
+  planDay,
+  type PlanRequest,
+  planWeek,
+  type WeekPlan,
+} from "./planner";
 import type { Allergen, IngredientTags, MealSlot, NutritionLookup, Recipe } from "./recipe";
 
 const take = (rng: () => number, n: number) => Array.from({ length: n }, () => rng());
@@ -212,5 +220,116 @@ describe("planDay", () => {
       totals: { kcal: 0, proteinG: 0, fatG: 0, carbG: 0 },
       status: { kind: "gap", kcalDiffPct: -100, proteinDiffG: -100 },
     });
+  });
+});
+
+describe("planWeek", () => {
+  const foods: Record<string, [number, number, number]> = {
+    p: [1, 0, 0],
+    f: [0, 1, 0],
+    c: [0, 0, 1],
+    milk: [0.03, 0.01, 0.05],
+  };
+  const lookup: NutritionLookup = (key) => {
+    const [proteinPerG = 0, fatPerG = 0, carbPerG = 0] = foods[key] ?? [];
+    const milk = key === "milk";
+    return {
+      kcalPerG: 4 * proteinPerG + 9 * fatPerG + 4 * carbPerG,
+      proteinPerG,
+      fatPerG,
+      carbPerG,
+      tags: { allergens: milk ? ["milk"] : [], vegan: !milk, vegetarian: true },
+      ediblePct: 100,
+    };
+  };
+  const recipe = (id: string, slot: MealSlot, extra: string[] = []): Recipe => ({
+    id,
+    slots: [slot],
+    names: { fi: id, sv: id, en: id },
+    steps: { fi: ["s"], sv: ["s"], en: ["s"] },
+    reviewed: { fi: true, sv: true, en: true },
+    ingredients: [
+      { key: "p", role: "protein", minG: 0, baseG: 30, maxG: 120 },
+      { key: "f", role: "fat", minG: 0, baseG: 15, maxG: 40 },
+      { key: "c", role: "carb", minG: 0, baseG: 100, maxG: 250 },
+      ...extra.map((key) => ({ key, role: "fixed" as const, minG: 50, baseG: 100, maxG: 150 })),
+    ],
+    source: "library",
+  });
+  const library = [
+    ...["l1", "l2", "l3", "l4"].map((id) => recipe(id, "lunch")),
+    ...["d1", "d2", "d3", "d4"].map((id) => recipe(id, "dinner")),
+    recipe("d-milk", "dinner", ["milk"]),
+  ];
+  const request: PlanRequest = {
+    targets: { kcal: 2000, proteinG: 120, fatG: 60, carbG: 245 },
+    slots: ["lunch", "dinner"],
+    recipes: library,
+    exclusions: { allergens: [], diet: "omnivore" },
+    batchCooking: false,
+    seed: 1,
+    startDate: "2026-12-28",
+    lookup,
+  };
+  const uses = (plan: WeekPlan) => {
+    const counts = new Map<string, number>();
+    for (const d of plan.days)
+      for (const m of d.meals) counts.set(m.recipeId, (counts.get(m.recipeId) ?? 0) + 1);
+    return counts;
+  };
+
+  test("7 consecutive dates, across a year boundary", () => {
+    expect(planWeek(request).days.map((d) => d.date)).toEqual([
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30",
+      "2026-12-31",
+      "2027-01-01",
+      "2027-01-02",
+      "2027-01-03",
+    ]);
+  });
+
+  test.each(["2026-02-30", "28.12.2026", ""])("throws on startDate %j", (startDate) => {
+    expect(() => planWeek({ ...request, startDate })).toThrow(/startDate/);
+  });
+
+  test("same request → deep-equal plan; another seed → another plan", () => {
+    expect(planWeek(request)).toEqual(planWeek({ ...request }));
+    expect(planWeek(request)).not.toEqual(planWeek({ ...request, seed: 2 }));
+  });
+
+  test("batch cooking off: no recipe more than twice", () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      for (const n of uses(planWeek({ ...request, seed })).values())
+        expect(n).toBeLessThanOrEqual(2);
+    }
+  });
+
+  test("the cap relaxes when a slot runs out: one lunch recipe is used all week", () => {
+    const plan = planWeek({ ...request, recipes: [recipe("only", "lunch"), ...library.slice(4)] });
+    expect(uses(plan).get("only")).toBe(7);
+  });
+
+  test("batch cooking on: dinners of days 1, 3, 5 repeat on days 2, 4, 6 with identical amounts", () => {
+    for (const seed of [1, 2, 3]) {
+      const { days } = planWeek({ ...request, batchCooking: true, seed });
+      const dinner = (d: number) => days[d]?.meals.find((m) => m.slot === "dinner");
+      for (const d of [0, 2, 4]) {
+        expect(dinner(d)).toBeDefined();
+        expect(dinner(d + 1)).toEqual(dinner(d));
+      }
+    }
+  });
+
+  test("exclusions apply: no milk recipe when milk is excluded", () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const plan = planWeek({
+        ...request,
+        seed,
+        exclusions: { allergens: ["milk"], diet: "omnivore" },
+      });
+      expect(uses(plan).has("d-milk")).toBe(false);
+    }
   });
 });
