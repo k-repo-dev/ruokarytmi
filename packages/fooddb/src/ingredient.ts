@@ -1,18 +1,7 @@
-import { ALLERGENS, type Allergen } from "@ruokarytmi/core";
+import { ALLERGENS, type Allergen, STORE_SECTIONS, type StoreSection } from "@ruokarytmi/core";
 import { z } from "zod";
 
-export { ALLERGENS, type Allergen } from "@ruokarytmi/core";
-
-/** Shopping-list sections, in store order (L4). */
-export const STORE_SECTIONS = [
-  "produce",
-  "dairyEggs",
-  "meatFish",
-  "breadDry",
-  "frozen",
-  "other",
-] as const;
-export type StoreSection = (typeof STORE_SECTIONS)[number];
+export { ALLERGENS, type Allergen, STORE_SECTIONS, type StoreSection } from "@ruokarytmi/core";
 
 export interface Names {
   fi: string;

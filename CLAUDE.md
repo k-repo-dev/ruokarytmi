@@ -148,6 +148,12 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Swap (#13): `swapCandidates` skips the current recipe and ignores the weekly variety cap. If
     any candidate is on target, only on-target ones (lowest objective first); else all by
     smallest gap. Swapping one meal of a batch pair unlinks both; the partner keeps its amounts.
+  - Shopping (#14): the range includes both ends; `from` after `to` gives an empty list, an
+    invalid date throws. Bought = edible grams × 100 / `ediblePct` + pieces × piece weight (as
+    bought), rounded up to 10 g once per item (float noise within 1e-9 doesn't add a step).
+  - Shopping (#14): staples go to `pantry` even when they have grams; a to-taste key also bought
+    with an amount is only an item. Sections: produce, meatFish, dairyEggs, breadDry, frozen,
+    other; empty sections and 0 g items are left out.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
