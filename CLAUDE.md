@@ -115,9 +115,10 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     label. A recipe needs at least one ranged protein or carb ingredient; keys are unique.
   - Recipes (#10): `recipeTags` includes to-taste ingredients' allergens. Grams are edible;
     a piece item counts pieces × piece grams × `ediblePct`/100; to-taste counts as 0.
-  - Day LP (#10): the objective weighs carb, fat and protein deviation at 4, 9 and 4 kcal/g
-    plus 0.5 per gram from base (P3, revised 25 Dec); protein also keeps its hard ±10 g limit.
-    The mockup day hits 176 / 176 g protein at 2,699 kcal (EU factors count fibre).
+  - Day LP (#10): the objective weighs deviation from target at protein 12/g, kcal 2/kcal,
+    fat 9/g and carbs 4/g, plus 0.5 per gram from base (P3, revised 25 Dec); the hard ±5% kcal
+    and ±10 g protein limits stay. The mockup day hits 2,620 kcal and 176 g protein exactly;
+    fat (oil) gives way, since fat and carbs both cost 1 per kcal and oil moves fewer grams.
   - Day LP (#10): a missing or non-option piece count throws. Only an `infeasible` LP gives
     `infeasible`; `iterationLimit` or `unbounded` throws an Error naming the status.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is

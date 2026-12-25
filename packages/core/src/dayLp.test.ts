@@ -47,13 +47,13 @@ describe("solveDay", () => {
     expect(r.totals.kcal).toBeCloseTo(1650, 6);
   });
 
-  test("protein weight 0 lets protein drift to the ±10 g limit, nearer base", () => {
+  test("with protein and kcal weights 0, protein drifts to the ±10 g limit, nearer base", () => {
     const meal = recipe([
       ranged("p", 0, 80, 200),
       ranged("f", 0, 40, 100),
       ranged("c", 0, 150, 300),
     ]);
-    const weights = { ...DEFAULT_WEIGHTS, proteinPerG: 0 };
+    const weights = { ...DEFAULT_WEIGHTS, proteinPerG: 0, kcalPerKcal: 0 };
     const r = solveDay(targets, [{ recipe: meal, pieces: {} }], lookup, weights);
     expect(r.status === "ok" && r.grams[0]?.p).toBeCloseTo(90, 6);
   });

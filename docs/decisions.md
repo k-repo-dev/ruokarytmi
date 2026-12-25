@@ -29,7 +29,7 @@ Every decision the issues refer to, as agreed during planning on 19–20 Decembe
 | F6–F7   | Grams internally; shopping adds the inedible part back; as-bought entries (F7b)                                                                                                               |
 | F8      | Manual EU-14 and diet tags, THL flags as cross-check; AI limited to tagged IDs; over-tags and diet tags on THL-unflagged foods go to review (revised 25 Dec)                                  |
 | F9–F12  | Attribution line; lazy static JSON; fixture tests; no-data foods as 0 kcal “to taste”                                                                                                         |
-| P1–P3   | Per-ingredient ranges with roles; 3–5 slots; hard tolerances, then minimise deviation and distance from base; protein deviation added to the objective, weight 4 (revised 25 Dec)             |
+| P1–P3   | Per-ingredient ranges with roles; 3–5 slots; hard tolerances, then minimise weighted deviation (protein 12/g, kcal 2/kcal, fat 9/g, carbs 4/g) and distance from base 0.5/g (revised 25 Dec)  |
 | P4      | Own simplex, mature solver as test reference                                                                                                                                                  |
 | P5–P8   | Per-day solving; 5 g and whole-piece rounding; gaps reported honestly; swaps re-solve the day                                                                                                 |
 | P9–P11  | Batch-cooking setting; seeded plans; property, differential and speed tests                                                                                                                   |
