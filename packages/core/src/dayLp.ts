@@ -21,10 +21,12 @@ export interface DayMeal {
 
 /**
  * `grams[m]` holds the edible grams of meal m's ranged ingredients, by key; piece and to-taste
- * ingredients are not in it. `totals` includes the pieces.
+ * ingredients are not in it. `totals` includes the pieces. `objective` is the LP objective value,
+ * for comparing solutions of the same day (#11).
  */
 export type DaySolution =
-  { status: "ok"; grams: Record<string, number>[]; totals: DayTotals } | { status: "infeasible" };
+  | { status: "ok"; grams: Record<string, number>[]; totals: DayTotals; objective: number }
+  | { status: "infeasible" };
 
 export interface DayWeights {
   /** Objective cost per gram of protein off target: 3 per kcal. */
@@ -194,5 +196,5 @@ export function solveDay(
     if (mealGrams) mealGrams[v.key] = g;
     totals = add(totals, v.per, g);
   });
-  return { status: "ok", grams, totals };
+  return { status: "ok", grams, totals, objective: result.objective };
 }
