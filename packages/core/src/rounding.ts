@@ -2,10 +2,11 @@ import {
   type DailyTargets,
   type DayMeal,
   type DaySolution,
+  type DayTotals,
   type DayWeights,
   solveDay,
 } from "./dayLp";
-import type { NutritionLookup, Recipe } from "./recipe";
+import { isRanged, type NutritionLookup, type Recipe } from "./recipe";
 
 /** A planned meal: the recipe and its chosen piece counts. */
 export type PlannedMealInput = DayMeal;
@@ -73,4 +74,77 @@ export function solveDayWithPieces(
     }
   }
   return best;
+}
+
+/** Rounding step for weighed amounts (P6). */
+export const STEP_G = 5;
+
+/**
+ * Rounds `g` to the nearest multiple of 5, halves up (2.5 → 5, 7.4 → 5), and keeps it inside
+ * `[minG, maxG]` by taking the nearest multiple that is. A range with no multiple of 5 (e.g.
+ * 12–12 or 21–24) keeps `g` as it is.
+ */
+export function roundToStep(g: number, minG: number, maxG: number): number {
+  const lo = Math.ceil(minG / STEP_G) * STEP_G;
+  const hi = Math.floor(maxG / STEP_G) * STEP_G;
+  if (lo > hi) return g;
+  return Math.min(hi, Math.max(lo, Math.round(g / STEP_G) * STEP_G));
+}
+
+export interface RoundedDay {
+  /** Edible grams of each meal's ranged ingredients, by key, as in `DaySolution`. */
+  grams: Record<string, number>[];
+  /** Piece counts per meal, as planned. */
+  pieces: Record<string, number>[];
+  /** Totals recomputed from the rounded grams and the pieces. */
+  totals: DayTotals;
+}
+
+/** Day totals from grams and pieces, the same way `solveDay` counts them. */
+export function dayTotals(
+  meals: PlannedMealInput[],
+  grams: Record<string, number>[],
+  lookup: NutritionLookup,
+): DayTotals {
+  const totals: DayTotals = { kcal: 0, proteinG: 0, fatG: 0, carbG: 0 };
+  const add = (key: string, g: number) => {
+    const n = lookup(key);
+    totals.kcal += n.kcalPerG * g;
+    totals.proteinG += n.proteinPerG * g;
+    totals.fatG += n.fatPerG * g;
+    totals.carbG += n.carbPerG * g;
+  };
+  meals.forEach(({ recipe, pieces }, m) => {
+    for (const ing of recipe.ingredients) {
+      if (isRanged(ing)) add(ing.key, grams[m]?.[ing.key] ?? 0);
+      else if ("pieces" in ing) {
+        const { pieceGrams = 0, ediblePct } = lookup(ing.key);
+        add(ing.key, ((pieces[ing.key] ?? 0) * pieceGrams * ediblePct) / 100);
+      }
+    }
+  });
+  return totals;
+}
+
+/**
+ * Rounds an `ok` day to amounts people can weigh (P6): each ranged amount with `roundToStep`;
+ * pieces stay as planned. Throws on an infeasible solution.
+ */
+export function roundDay(
+  solution: DaySolution,
+  meals: PlannedMealInput[],
+  lookup: NutritionLookup,
+): RoundedDay {
+  if (solution.status !== "ok") throw new Error("roundDay needs an ok day solution");
+  const grams = meals.map(({ recipe }, m) => {
+    const rounded: Record<string, number> = {};
+    for (const ing of recipe.ingredients) {
+      if (!isRanged(ing)) continue;
+      const g = solution.grams[m]?.[ing.key] ?? ing.baseG;
+      rounded[ing.key] = roundToStep(g, ing.minG, ing.maxG);
+    }
+    return rounded;
+  });
+  const pieces = meals.map((meal) => ({ ...meal.pieces }));
+  return { grams, pieces, totals: dayTotals(meals, grams, lookup) };
 }

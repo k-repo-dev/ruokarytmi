@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
-import type { DailyTargets } from "./dayLp";
+import type { DailyTargets, DaySolution } from "./dayLp";
 import type { NutritionLookup, Recipe, RecipeIngredient } from "./recipe";
-import { pieceCombinations, solveDayWithPieces } from "./rounding";
+import { pieceCombinations, roundDay, roundToStep, solveDayWithPieces } from "./rounding";
 
 const tags = { allergens: [], vegan: true, vegetarian: true };
 /** Per gram: [protein, fat, carbs]; "e" is an egg (60 g piece, 88% edible). */
@@ -100,5 +100,49 @@ describe("solveDayWithPieces", () => {
       solution: { status: "infeasible" },
       pieces: [{ e: 2 }],
     });
+  });
+});
+
+describe("roundToStep", () => {
+  test.each([
+    [2.5, 0, 100, 5],
+    [7.4, 0, 100, 5],
+    [7.5, 0, 100, 10],
+    [0, 0, 100, 0],
+    [12, 12, 12, 12],
+    [22.7, 21, 24, 22.7],
+    [24, 18, 24, 20],
+    [16, 16, 40, 20],
+    [133.33, 50, 300, 135],
+  ])("%d in [%d, %d] → %d", (g, min, max, expected) => {
+    expect(roundToStep(g, min, max)).toBe(expected);
+  });
+});
+
+describe("roundDay", () => {
+  const meal = recipe([
+    eggs([2, 3]),
+    { key: "p", role: "protein", minG: 0, baseG: 50, maxG: 200 },
+    { key: "f", role: "fat", minG: 12, baseG: 12, maxG: 12 },
+    { key: "salt", role: "toTaste" },
+  ]);
+  const meals = [{ recipe: meal, pieces: { e: 2 } }];
+
+  test("rounds ranged amounts, keeps pieces, recomputes totals", () => {
+    const solution: DaySolution = {
+      status: "ok",
+      grams: [{ p: 87.3, f: 12 }],
+      totals: { kcal: 0, proteinG: 0, fatG: 0, carbG: 0 },
+      objective: 0,
+    };
+    const r = roundDay(solution, meals, lookup);
+    expect(r.grams).toEqual([{ p: 85, f: 12 }]);
+    expect(r.pieces).toEqual([{ e: 2 }]);
+    // 85 g protein + 2 eggs (105.6 g × 0.125) = 98.2 g
+    expect(r.totals.proteinG).toBeCloseTo(98.2, 9);
+  });
+
+  test("throws on an infeasible solution", () => {
+    expect(() => roundDay({ status: "infeasible" }, meals, lookup)).toThrow(/ok day/);
   });
 });
