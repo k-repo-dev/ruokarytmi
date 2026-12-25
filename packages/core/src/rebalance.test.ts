@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { DAY_TOLERANCE } from "./dayLp";
-import { type DayPlan, type PlanRequest, planWeek } from "./planner";
+import { type DayPlan, gapScore, type PlanRequest, planWeek } from "./planner";
 import { LIBRARY, lookup } from "./planner.fixtures";
-import { type PlanContext, rebalanceDay, recipesOf } from "./rebalance";
+import { type PlanContext, rebalanceDay, recipesOf, swapCandidates } from "./rebalance";
 import { dayTotals } from "./rounding";
 
 const targets = { kcal: 2620, proteinG: 176, fatG: 73, carbG: 315 };
@@ -107,5 +107,74 @@ describe("rebalanceDay", () => {
     expect(() => rebalanceDay(day0, { locked: [], eaten: [] }, { ...ctx, recipes: [] })).toThrow(
       /unknown recipe/,
     );
+  });
+});
+
+describe("swapCandidates", () => {
+  const none = { locked: [], eaten: [] };
+  const lunch = 1;
+
+  test("up to 5 on-target candidates for the slot, never the current recipe, and each really is on target", () => {
+    const list = swapCandidates(day0, lunch, none, ctx);
+    expect(list.length).toBeGreaterThan(0);
+    expect(list.length).toBeLessThanOrEqual(5);
+    for (const { recipe, day } of list) {
+      expect(recipe.slots).toContain("lunch");
+      expect(recipe.id).not.toBe(day0.meals[lunch]?.recipeId);
+      expect(day.meals[lunch]?.recipeId).toBe(recipe.id);
+      expect(day.status).toEqual({ kind: "onTarget" });
+      const totals = recomputed(day);
+      expect(totals.kcal).toBeCloseTo(day.totals.kcal, 6);
+      expect(Math.abs(totals.kcal - targets.kcal)).toBeLessThanOrEqual(
+        targets.kcal * DAY_TOLERANCE.kcalShare + 1e-6,
+      );
+      expect(Math.abs(totals.proteinG - targets.proteinG)).toBeLessThanOrEqual(
+        DAY_TOLERANCE.proteinG + 1e-6,
+      );
+    }
+  });
+
+  test("the ranking is stable under the limit", () => {
+    const all = swapCandidates(day0, lunch, none, ctx, 100).map((c) => c.recipe.id);
+    expect(swapCandidates(day0, lunch, none, ctx, 2).map((c) => c.recipe.id)).toEqual(
+      all.slice(0, 2),
+    );
+    expect(swapCandidates(day0, lunch, none, ctx, 0)).toEqual([]);
+  });
+
+  test("fixed meals keep their exact amounts in every candidate day", () => {
+    for (const { day } of swapCandidates(day0, lunch, { locked: [3], eaten: [0] }, ctx)) {
+      expect(day.meals[0]).toBe(day0.meals[0]);
+      expect(day.meals[3]).toBe(day0.meals[3]);
+    }
+  });
+
+  test("exclusions apply: no candidate contains fish", () => {
+    const fishFree = {
+      ...ctx,
+      exclusions: { allergens: ["fish" as const], diet: "omnivore" as const },
+    };
+    const ids = swapCandidates(day0, lunch, none, fishFree, 100).map((c) => c.recipe.id);
+    expect(ids).not.toContain("salmon-rice");
+    expect(ids).not.toContain("salmon-potatoes");
+  });
+
+  test("none can reach the target: the closest ones, each with its gap, smallest gap first", () => {
+    const far = { ...ctx, targets: { ...targets, kcal: 5240, proteinG: 352 } };
+    const list = swapCandidates(day0, 2, { locked: [1, 3], eaten: [0] }, far);
+    expect(list.length).toBe(5);
+    const gaps = list.map(({ day }) => {
+      if (day.status.kind !== "gap") throw new Error("expected a gap");
+      return gapScore({ kcalOk: false, proteinOk: false, ...day.status });
+    });
+    expect(gaps).toEqual([...gaps].sort((a, b) => a - b));
+    expect(gaps.every(Number.isFinite)).toBe(true);
+  });
+
+  test("a locked or eaten meal can't be swapped", () => {
+    expect(() => swapCandidates(day0, lunch, { locked: [lunch], eaten: [] }, ctx)).toThrow(
+      /locked or eaten/,
+    );
+    expect(() => swapCandidates(day0, 9, none, ctx)).toThrow(/not a meal index/);
   });
 });
