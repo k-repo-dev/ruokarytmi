@@ -131,6 +131,17 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Rounding (#11): repair runs at most 6 steps of ±5 g inside ranges; "worst violation" is the
     larger overshoot past tolerance as a share of it (5% of kcal, 10 g protein). The move must
     shrink it; the first best move wins a tie. `check` is final and inclusive at the limits.
+  - Planner (#12): no recipe more than twice a week (picks earlier in the same day count); when
+    a slot has no recipe left under the cap, the least-used eligible one is allowed. A slot
+    with no eligible recipe is skipped; a day with none at all is a −100% gap.
+  - Planner (#12): `WeekPlan.emptySlots` lists each skipped slot once, in `req.slots` order
+    (two snacks → one "snack"), so the UI can explain the gap.
+  - Planner (#12): an LP-infeasible attempt falls back to rounded, repaired base amounts with
+    lower-middle pieces. "Closest" gap = smallest overshoot past tolerance as a share of it;
+    the earliest attempt wins a tie.
+  - Planner (#12): batch cooking pins day 1/3/5 dinners (exact grams and pieces) on days 2/4/6;
+    pinned uses count toward the cap. Dates are `startDate` + 0–6 days in UTC; an invalid
+    YYYY-MM-DD throws. `mulberry32(1)` starts 0.6270739405881613 (the reference output).
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
