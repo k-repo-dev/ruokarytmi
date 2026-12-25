@@ -317,8 +317,13 @@ describe("planWeek", () => {
       const { days } = planWeek({ ...request, batchCooking: true, seed });
       const dinner = (d: number) => days[d]?.meals.find((m) => m.slot === "dinner");
       for (const d of [0, 2, 4]) {
-        expect(dinner(d)).toBeDefined();
-        expect(dinner(d + 1)).toEqual(dinner(d));
+        const first = dinner(d);
+        const second = dinner(d + 1);
+        expect(first).toBeDefined();
+        // Identical apart from the link, which points each dinner at the other's day.
+        expect({ ...second, batchWith: undefined }).toEqual({ ...first, batchWith: undefined });
+        expect(first?.batchWith).toBe(days[d + 1]?.date);
+        expect(second?.batchWith).toBe(days[d]?.date);
       }
     }
   });
@@ -368,4 +373,18 @@ describe("planWeek: emptySlots", () => {
     });
     expect(plan.emptySlots).toEqual(["snack", "breakfast"]);
   });
+});
+
+test("batch cooking off: no meal is linked", () => {
+  const plan = planWeek({
+    targets: { kcal: 2620, proteinG: 176, fatG: 73, carbG: 315 },
+    slots: ["breakfast", "lunch", "snack", "dinner"],
+    recipes: LIBRARY,
+    exclusions: { allergens: [], diet: "omnivore" },
+    batchCooking: false,
+    seed: 1,
+    startDate: "2027-01-04",
+    lookup: fixtureLookup,
+  });
+  for (const day of plan.days) for (const m of day.meals) expect(m).not.toHaveProperty("batchWith");
 });

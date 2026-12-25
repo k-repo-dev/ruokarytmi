@@ -61,6 +61,8 @@ export interface PlannedMeal {
   recipeId: string;
   pieces: Record<string, number>;
   grams: Record<string, number>;
+  /** Batch cooking (P9): the date of the paired day with the identical meal. Set on both. */
+  batchWith?: string;
 }
 
 export interface DayPlan {
@@ -70,7 +72,7 @@ export interface DayPlan {
   status: DayStatus;
 }
 
-/** Attempts per day before the closest one is kept as a gap (P7). */
+/** SolvedMealss per day before the closest one is kept as a gap (P7). */
 export const MAX_DAY_ATTEMPTS = 20;
 
 export interface DayInput {
@@ -104,7 +106,7 @@ function pick(list: Recipe[], uses: Map<string, number>, rng: () => number): Rec
 }
 
 /** The recipe with every amount pinned to a planned meal's grams and pieces. */
-function pinned(recipe: Recipe, meal: PlannedMeal): Recipe {
+export function pinRecipe(recipe: Recipe, meal: PlannedMeal): Recipe {
   return {
     ...recipe,
     ingredients: recipe.ingredients.map((i) => {
@@ -118,14 +120,16 @@ function pinned(recipe: Recipe, meal: PlannedMeal): Recipe {
   };
 }
 
-interface Attempt {
+/** A solved, rounded and checked choice of recipes; `objective` is Infinity for a fallback. */
+export interface SolvedMeals {
   meals: PlannedMeal[];
   totals: DayTotals;
   check: DayCheck;
+  objective: number;
 }
 
 /** How far a day misses: the worse overshoot past tolerance, as a share of it; 0 = on target. */
-function gapScore(check: DayCheck): number {
+export function gapScore(check: DayCheck): number {
   const kcalTolPct = DAY_TOLERANCE.kcalShare * 100;
   return Math.max(
     Math.max(0, Math.abs(check.kcalDiffPct) - kcalTolPct) / kcalTolPct,
@@ -137,11 +141,11 @@ function gapScore(check: DayCheck): number {
  * Solves, rounds and checks one choice of recipes (#10, #11). If the LP is infeasible, the base
  * amounts are rounded and repaired instead, with each piece item at its lower-middle option.
  */
-function evaluate(
+export function solveMeals(
   picks: { slot: MealSlot; recipe: Recipe }[],
   targets: DailyTargets,
   lookup: NutritionLookup,
-): Attempt {
+): SolvedMeals {
   const { solution, pieces } = solveDayWithPieces(targets, picks, lookup);
   let solved: DaySolution = solution;
   let chosen = pieces;
@@ -164,6 +168,7 @@ function evaluate(
     })),
     totals: rounded.totals,
     check: rounded.check,
+    objective: solved.objective,
   };
 }
 
@@ -174,23 +179,23 @@ function evaluate(
  */
 export function planDay(input: DayInput): Omit<DayPlan, "date"> {
   const { targets, slots, eligible, lookup, rng, fixed } = input;
-  const attempt = (): Attempt => {
+  const attempt = (): SolvedMeals => {
     const uses = new Map(input.uses);
     const picks = slots.flatMap((slot) => {
       const recipe =
         fixed?.meal.slot === slot
-          ? pinned(fixed.recipe, fixed.meal)
+          ? pinRecipe(fixed.recipe, fixed.meal)
           : pick(eligible[slot] ?? [], uses, rng);
       if (!recipe) return [];
       uses.set(recipe.id, (uses.get(recipe.id) ?? 0) + 1);
       return [{ slot, recipe }];
     });
-    const result = evaluate(picks, targets, lookup);
+    const result = solveMeals(picks, targets, lookup);
     // The pinned meal is the batch-cooked one: keep it exactly as first planned.
     const meals = result.meals.map((m) => (fixed?.meal.slot === m.slot ? fixed.meal : m));
     return { ...result, meals };
   };
-  const onTarget = (a: Attempt) => a.check.kcalOk && a.check.proteinOk;
+  const onTarget = (a: SolvedMeals) => a.check.kcalOk && a.check.proteinOk;
 
   let best = attempt();
   let bestScore = gapScore(best.check);
@@ -275,7 +280,14 @@ export function planWeek(req: PlanRequest): WeekPlan {
       ...(dinner && recipe && { fixed: { recipe, meal: dinner } }),
     });
     for (const m of day.meals) uses.set(m.recipeId, (uses.get(m.recipeId) ?? 0) + 1);
-    days.push({ date: addDays(req.startDate, d), ...day });
+    const date = addDays(req.startDate, d);
+    if (dinner && recipe && previous) {
+      const link = (meals: PlannedMeal[], partner: string) =>
+        meals.map((m) => (m === dinner ? { ...m, batchWith: partner } : m));
+      previous.meals = link(previous.meals, date);
+      day.meals = link(day.meals, previous.date);
+    }
+    days.push({ date, ...day });
   }
   const emptySlots = [...new Set(req.slots)].filter((slot) => eligible[slot]?.length === 0);
   return { days, emptySlots };
