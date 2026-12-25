@@ -17,6 +17,9 @@ export interface Names {
  * - `allowPeeled`: why a peeled or shelled Fineli entry is right here (F7b).
  * - `allowDish`: why a Fineli DISH entry is right here, e.g. bread bought ready-made.
  * - `energyNote`: why a gap over ±2% to Fineli's own energy is acceptable.
+ * - `nutrientBasis`: for a food with an inedible part, whether Fineli's nutrients are per 100 g
+ *   as weighed (with skin, shell or stone) or per 100 g edible. Fineli does both: its banana
+ *   with skin is per weighed gram, its potato with skin per edible gram.
  */
 export interface Ingredient {
   key: string;
@@ -32,6 +35,7 @@ export interface Ingredient {
   allowPeeled?: string;
   allowDish?: string;
   energyNote?: string;
+  nutrientBasis?: "asWeighed" | "edible";
 }
 
 const text = z.string().trim().min(1);
@@ -53,6 +57,7 @@ const IngredientSchema = z.object({
   allowPeeled: text.exactOptional(),
   allowDish: text.exactOptional(),
   energyNote: text.exactOptional(),
+  nutrientBasis: z.enum(["asWeighed", "edible"]).exactOptional(),
 });
 
 /** Validates `data/ingredients.json`: field shapes and unique keys. */

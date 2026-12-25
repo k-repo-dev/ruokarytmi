@@ -139,7 +139,8 @@
         "sv": "ägg",
         "en": "egg"
       }
-    }
+    },
+    "nutrientBasis": "asWeighed"
   },
   {
     "key": "banana",
@@ -161,7 +162,8 @@
         "sv": "banan",
         "en": "banana"
       }
-    }
+    },
+    "nutrientBasis": "asWeighed"
   },
   {
     "key": "farmed-salmon",
@@ -199,7 +201,8 @@
         "sv": "potatis",
         "en": "potato"
       }
-    }
+    },
+    "nutrientBasis": "edible"
   },
   {
     "key": "cucumber",
@@ -381,7 +384,8 @@
         "sv": "äpple",
         "en": "apple"
       }
-    }
+    },
+    "nutrientBasis": "asWeighed"
   },
   {
     "key": "skimmed-milk",
