@@ -76,3 +76,164 @@ export function checkLp(lp: LinearProgram, opts: LpOptions = {}): void {
     throw new Error("epsilon must be between 0 and 1");
   }
 }
+
+/** A row in standard form over y ≥ 0, with `rhs ≥ 0` after flipping. */
+interface Row {
+  coeffs: number[];
+  op: LpConstraint["op"];
+  rhs: number;
+}
+
+function standardRows(lp: LinearProgram): Row[] {
+  lp.bounds.forEach((b, j) => {
+    if (b.lower !== 0 || b.upper !== Infinity) {
+      throw new Error(`bounds[${String(j)}]: only 0 to Infinity is supported yet`);
+    }
+  });
+  return lp.constraints.map((c) => {
+    if (c.op === "=") throw new Error("equality rows are not supported yet");
+    return flip({ coeffs: [...c.coeffs], op: c.op, rhs: c.rhs });
+  });
+}
+
+function flip(row: Row): Row {
+  if (row.rhs >= 0) return row;
+  const op = row.op === "<=" ? ">=" : row.op === ">=" ? "<=" : "=";
+  return { coeffs: row.coeffs.map((v) => -v), op, rhs: -row.rhs };
+}
+
+/**
+ * A dense simplex tableau. Columns: the n variables, one slack (`<=`, +1) or surplus (`>=`, −1)
+ * per inequality row, then one artificial per `>=` or `=` row; the last column is the rhs.
+ */
+class Tableau {
+  readonly t: number[][];
+  readonly basis: number[];
+  readonly width: number;
+  readonly artStart: number;
+  iterations = 0;
+
+  constructor(
+    rows: Row[],
+    readonly n: number,
+    readonly eps: number,
+    readonly maxIterations: number,
+  ) {
+    const slacks = rows.filter((r) => r.op !== "=").length;
+    const arts = rows.filter((r) => r.op !== "<=").length;
+    this.artStart = n + slacks;
+    this.width = this.artStart + arts;
+    this.t = [];
+    this.basis = [];
+    let s = n;
+    let a = this.artStart;
+    for (const r of rows) {
+      const row = new Array<number>(this.width + 1).fill(0);
+      r.coeffs.forEach((v, j) => (row[j] = v));
+      row[this.width] = r.rhs;
+      if (r.op !== "=") row[s] = r.op === "<=" ? 1 : -1;
+      if (r.op === "<=") this.basis.push(s);
+      else {
+        row[a] = 1;
+        this.basis.push(a++);
+      }
+      if (r.op !== "=") s++;
+      this.t.push(row);
+    }
+  }
+
+  /** The objective row for `cost`, in reduced costs; its last entry is −(objective value). */
+  costRow(cost: (j: number) => number): number[] {
+    const z = Array.from({ length: this.width + 1 }, (_, j) => (j < this.width ? cost(j) : 0));
+    this.t.forEach((row, i) => {
+      const cb = cost(this.basis[i] ?? 0);
+      if (cb !== 0) for (let j = 0; j <= this.width; j++) z[j] = (z[j] ?? 0) - cb * (row[j] ?? 0);
+    });
+    return z;
+  }
+
+  pivot(r: number, c: number, z: number[]): void {
+    const pr = this.t[r];
+    if (!pr) return;
+    const p = pr[c] ?? 1;
+    for (let j = 0; j <= this.width; j++) pr[j] = (pr[j] ?? 0) / p;
+    const eliminate = (row: number[]) => {
+      const f = row[c] ?? 0;
+      if (f !== 0) for (let j = 0; j <= this.width; j++) row[j] = (row[j] ?? 0) - f * (pr[j] ?? 0);
+    };
+    this.t.forEach((row, i) => {
+      if (i !== r) eliminate(row);
+    });
+    eliminate(z);
+    this.basis[r] = c;
+  }
+
+  /** Minimises `z` with Bland's rule over the columns below `limit`. */
+  run(z: number[], limit: number): "optimal" | "unbounded" | "iterationLimit" {
+    for (;;) {
+      let c = -1;
+      for (let j = 0; j < limit; j++) {
+        if ((z[j] ?? 0) < -this.eps) {
+          c = j;
+          break;
+        }
+      }
+      if (c < 0) return "optimal";
+      let r = -1;
+      let best = Infinity;
+      this.t.forEach((row, i) => {
+        const a = row[c] ?? 0;
+        if (a <= this.eps) return;
+        const ratio = Math.max(0, row[this.width] ?? 0) / a;
+        const tie = Math.abs(ratio - best) <= this.eps;
+        if (ratio < best - this.eps || (tie && (this.basis[i] ?? 0) < (this.basis[r] ?? 0))) {
+          best = ratio;
+          r = i;
+        }
+      });
+      if (r < 0) return "unbounded";
+      if (this.iterations >= this.maxIterations) return "iterationLimit";
+      this.iterations++;
+      this.pivot(r, c, z);
+    }
+  }
+}
+
+/**
+ * Solves `lp` with a dense two-phase simplex and Bland's rule (P4). Throws only on malformed
+ * input (see `checkLp`); infeasible, unbounded and iteration-limited problems are statuses.
+ */
+export function solveLp(lp: LinearProgram, opts: LpOptions = {}): LpResult {
+  checkLp(lp, opts);
+  const eps = opts.epsilon ?? 1e-9;
+  const n = lp.objective.length;
+  const rows = standardRows(lp);
+  const tab = new Tableau(rows, n, eps, opts.maxIterations ?? 10_000);
+
+  if (tab.artStart < tab.width) {
+    const z1 = tab.costRow((j) => (j >= tab.artStart ? 1 : 0));
+    const phase1 = tab.run(z1, tab.width);
+    if (phase1 === "iterationLimit") return { status: "iterationLimit" };
+    const scale = Math.max(1, ...rows.map((r) => r.rhs));
+    if (-(z1[tab.width] ?? 0) > eps * scale) return { status: "infeasible" };
+    // Drive artificials at zero out of the basis; a row with no other nonzero is redundant.
+    tab.basis.forEach((b, i) => {
+      if (b < tab.artStart) return;
+      const row = tab.t[i] ?? [];
+      const c = row.findIndex((v, j) => j < tab.artStart && Math.abs(v) > eps);
+      if (c >= 0) tab.pivot(i, c, z1);
+    });
+  }
+
+  const z2 = tab.costRow((j) => (j < n ? (lp.objective[j] ?? 0) : 0));
+  const phase2 = tab.run(z2, tab.artStart);
+  if (phase2 !== "optimal") return { status: phase2 };
+
+  const y = new Array<number>(n).fill(0);
+  tab.basis.forEach((b, i) => {
+    if (b < n) y[b] = tab.t[i]?.[tab.width] ?? 0;
+  });
+  const x = y.map((v, j) => v + (lp.bounds[j]?.lower ?? 0));
+  const objective = x.reduce((sum, v, j) => sum + v * (lp.objective[j] ?? 0), 0);
+  return { status: "optimal", x, objective };
+}
