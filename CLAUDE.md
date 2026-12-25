@@ -122,6 +122,15 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     first. The mockup day hits 2,620 kcal, 176 g protein and 73 g fat; carbs land at ~296 g.
   - Day LP (#10): a missing or non-option piece count throws. Only an `infeasible` LP gives
     `infeasible`; `iterationLimit` or `unbounded` throws an Error naming the status.
+  - Rounding (#11): a piece combination is one pieces record per meal, so the same item in two
+    meals varies independently. Up to 16 combinations are all solved and the lowest objective
+    wins (first on a tie); above 16, each item takes its lower-middle option ([2, 3] → 2).
+  - Rounding (#11): `roundToStep` rounds to 5 g, halves up (2.5 → 5, 7.4 → 5), clamped to the
+    nearest multiple inside the range; a range with no multiple of 5 (12–12, 21–24) keeps the
+    exact value, and repair never moves it.
+  - Rounding (#11): repair runs at most 6 steps of ±5 g inside ranges; "worst violation" is the
+    larger overshoot past tolerance as a share of it (5% of kcal, 10 g protein). The move must
+    shrink it; the first best move wins a tie. `check` is final and inclusive at the limits.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
