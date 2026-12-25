@@ -1,23 +1,7 @@
+import { ALLERGENS, type Allergen } from "@ruokarytmi/core";
 import { z } from "zod";
 
-/** The 14 allergens the EU requires to be declared (Regulation (EU) No 1169/2011, Annex II). */
-export const ALLERGENS = [
-  "gluten",
-  "crustaceans",
-  "eggs",
-  "fish",
-  "peanuts",
-  "soy",
-  "milk",
-  "nuts",
-  "celery",
-  "mustard",
-  "sesame",
-  "sulphites",
-  "lupin",
-  "molluscs",
-] as const;
-export type Allergen = (typeof ALLERGENS)[number];
+export { ALLERGENS, type Allergen } from "@ruokarytmi/core";
 
 /** Shopping-list sections, in store order (L4). */
 export const STORE_SECTIONS = [

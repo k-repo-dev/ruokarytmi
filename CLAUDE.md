@@ -111,6 +111,19 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Simplex (#9): `maxIterations` counts pivots over both phases; the pivots that drive zero
     artificials out after phase 1 don't count. A problem is infeasible when phase 1 ends
     above `epsilon × max(1, largest rhs)`. A redundant equality row is kept, not an error.
+  - Recipes (#10): every ranged ingredient is an LP variable, whatever its role; the role is a
+    label. A recipe needs at least one ranged protein or carb ingredient; keys are unique.
+  - Recipes (#10): `recipeTags` includes to-taste ingredients' allergens. Grams are edible;
+    a piece item counts pieces × piece grams × `ediblePct`/100; to-taste counts as 0.
+  - Day LP (#10): the objective weighs deviation from target at protein 12/g, kcal 2/kcal,
+    fat 12/g and carbs 4/g, plus 0.5 per gram from base (P3, revised 25 Dec); the hard ±5% kcal
+    and ±10 g protein limits stay. Per kcal: protein 3 > kcal 2 > fat 1.33 > carbs 1.
+  - Day LP (#10): fat outranks carbs because carbs are the remainder (E9), so carbs give way
+    first. The mockup day hits 2,620 kcal, 176 g protein and 73 g fat; carbs land at ~296 g.
+  - Day LP (#10): a missing or non-option piece count throws. Only an `infeasible` LP gives
+    `infeasible`; `iterationLimit` or `unbounded` throws an Error naming the status.
+  - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
+    not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
 ## Ground rules
 
