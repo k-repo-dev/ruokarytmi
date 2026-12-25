@@ -222,6 +222,8 @@ export interface PlanRequest {
 
 export interface WeekPlan {
   days: DayPlan[];
+  /** Slots with no eligible recipe for these exclusions; they are left out of every day. */
+  emptySlots: MealSlot[];
 }
 
 /** With batch cooking, the dinner of each of these days (0-based) repeats on the next day. */
@@ -243,6 +245,7 @@ function addDays(date: string, days: number): string {
  * No recipe is used more than twice in the week while the slot has other eligible recipes.
  * With batch cooking, the dinners of days 1, 3 and 5 repeat on days 2, 4 and 6 with identical
  * amounts. The same request always gives a deep-equal plan; only the seed changes it.
+ * `emptySlots` lists, once each and in `req.slots` order, the slots no recipe is eligible for.
  * Throws on a `startDate` that is not a valid YYYY-MM-DD date.
  */
 export function planWeek(req: PlanRequest): WeekPlan {
@@ -274,5 +277,6 @@ export function planWeek(req: PlanRequest): WeekPlan {
     for (const m of day.meals) uses.set(m.recipeId, (uses.get(m.recipeId) ?? 0) + 1);
     days.push({ date: addDays(req.startDate, d), ...day });
   }
-  return { days };
+  const emptySlots = [...new Set(req.slots)].filter((slot) => eligible[slot]?.length === 0);
+  return { days, emptySlots };
 }

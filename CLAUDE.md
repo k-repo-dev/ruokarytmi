@@ -134,6 +134,8 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Planner (#12): no recipe more than twice a week (picks earlier in the same day count); when
     a slot has no recipe left under the cap, the least-used eligible one is allowed. A slot
     with no eligible recipe is skipped; a day with none at all is a −100% gap.
+  - Planner (#12): `WeekPlan.emptySlots` lists each skipped slot once, in `req.slots` order
+    (two snacks → one "snack"), so the UI can explain the gap.
   - Planner (#12): an LP-infeasible attempt falls back to rounded, repaired base amounts with
     lower-middle pieces. "Closest" gap = smallest overshoot past tolerance as a share of it;
     the earliest attempt wins a tie.

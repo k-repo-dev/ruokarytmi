@@ -54,7 +54,10 @@ const request = fc
           ),
       )
       .map(([real, random]) => [...real, ...random]),
-    slots: fc.subarray(SLOTS, { minLength: 3 }), // P2: 3–5 slots a day
+    // P2: 3–5 slots a day; sometimes a second snack.
+    slots: fc
+      .tuple(fc.subarray(SLOTS, { minLength: 3 }), fc.boolean())
+      .map(([slots, twoSnacks]): MealSlot[] => (twoSnacks ? [...slots, "snack"] : slots)),
     allergens: fc.subarray<Allergen>(["gluten", "milk", "eggs", "fish", "soy"]),
     diet: fc.constantFrom<Diet>("omnivore", "vegetarian", "vegan"),
     batchCooking: fc.boolean(),
@@ -81,7 +84,7 @@ const request = fc
 const byId = (req: PlanRequest) => new Map(req.recipes.map((r) => [r.id, r]));
 
 describe("planWeek properties", () => {
-  test("no excluded allergen, the diet fits, on-target days meet the tolerances, and the same seed gives the same plan", async () => {
+  test("no excluded allergen, the diet fits, on-target days meet the tolerances, emptySlots matches the days, and the same seed gives the same plan", async () => {
     await fc.assert(
       fc.property(request, (req) => {
         const plan = planWeek(req);
@@ -116,6 +119,12 @@ describe("planWeek properties", () => {
             );
           }
         }
+        // A slot is listed in emptySlots exactly when no day has a meal in it (listed once).
+        for (const slot of new Set(req.slots)) {
+          const used = plan.days.some((d) => d.meals.some((m) => m.slot === slot));
+          expect(plan.emptySlots.includes(slot)).toBe(!used);
+        }
+        expect(new Set(plan.emptySlots).size).toBe(plan.emptySlots.length);
         expect(planWeek(req)).toEqual(plan);
       }),
       { numRuns: 40 },
@@ -154,8 +163,10 @@ describe("planWeek properties", () => {
             slots: [SLOTS[s] ?? "lunch"],
           })),
         );
+        // Each slot once: two snacks need 14 snack meals, more than 4–6 recipes × 2.
         const req: PlanRequest = {
           ...r,
+          slots: [...new Set(r.slots)],
           recipes,
           batchCooking: false,
           exclusions: { allergens: [], diet: "omnivore" },

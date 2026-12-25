@@ -9,6 +9,7 @@ import {
   planWeek,
   type WeekPlan,
 } from "./planner";
+import { LIBRARY, lookup as fixtureLookup } from "./planner.fixtures";
 import type { Allergen, IngredientTags, MealSlot, NutritionLookup, Recipe } from "./recipe";
 
 const take = (rng: () => number, n: number) => Array.from({ length: n }, () => rng());
@@ -331,5 +332,40 @@ describe("planWeek", () => {
       });
       expect(uses(plan).has("d-milk")).toBe(false);
     }
+  });
+});
+
+describe("planWeek: emptySlots", () => {
+  const request: PlanRequest = {
+    targets: { kcal: 2620, proteinG: 176, fatG: 73, carbG: 315 },
+    slots: ["breakfast", "lunch", "snack", "dinner"],
+    recipes: LIBRARY,
+    exclusions: { allergens: [], diet: "omnivore" },
+    batchCooking: false,
+    seed: 1,
+    startDate: "2027-01-04",
+    lookup: fixtureLookup,
+  };
+
+  test("every breakfast has milk or gluten: excluding both empties the breakfast slot", () => {
+    const plan = planWeek({
+      ...request,
+      exclusions: { allergens: ["milk", "gluten"], diet: "omnivore" },
+    });
+    expect(plan.emptySlots).toEqual(["breakfast"]);
+    for (const day of plan.days) expect(day.meals.some((m) => m.slot === "breakfast")).toBe(false);
+  });
+
+  test("nothing excluded: no empty slots", () => {
+    expect(planWeek(request).emptySlots).toEqual([]);
+  });
+
+  test("a slot requested twice is listed once, in request order", () => {
+    const plan = planWeek({
+      ...request,
+      slots: ["snack", "breakfast", "snack", "dinner"],
+      recipes: LIBRARY.filter((r) => r.slots.includes("dinner")),
+    });
+    expect(plan.emptySlots).toEqual(["snack", "breakfast"]);
   });
 });
