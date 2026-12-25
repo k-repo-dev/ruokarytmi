@@ -17,9 +17,10 @@ test("the mockup day (case A, 4 recipes) solves ok within the tolerances", () =>
     caseA.kcal * DAY_TOLERANCE.kcalShare,
   );
   expect(Math.abs(r.totals.proteinG - caseA.proteinG)).toBeLessThanOrEqual(DAY_TOLERANCE.proteinG);
-  // Protein and kcal are in the objective (P3, revised 25 Dec).
+  // Protein, kcal and fat are weighted above carbs (P3, revised 25 Dec).
   expect(Math.abs(r.totals.proteinG - caseA.proteinG)).toBeLessThanOrEqual(1);
   expect(Math.abs(r.totals.kcal - caseA.kcal)).toBeLessThanOrEqual(caseA.kcal * 0.01);
+  expect(Math.abs(r.totals.fatG - caseA.fatG)).toBeLessThanOrEqual(1); // fat outranks carbs (E9)
   meals.forEach(({ recipe }, m) => {
     for (const ing of recipe.ingredients) {
       if (!("minG" in ing)) continue;

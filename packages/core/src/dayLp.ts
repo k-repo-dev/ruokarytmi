@@ -31,7 +31,7 @@ export interface DayWeights {
   proteinPerG: number;
   /** Objective cost per kcal off target: 2 per kcal. */
   kcalPerKcal: number;
-  /** Objective cost per gram of fat off target: 1 per kcal. */
+  /** Objective cost per gram of fat off target: 1.33 per kcal. */
   fatPerG: number;
   /** Objective cost per gram of carbs off target: 1 per kcal. */
   carbPerG: number;
@@ -39,11 +39,14 @@ export interface DayWeights {
   baseDistancePerG: number;
 }
 
-/** Protein beats kcal, and kcal beats fat and carbs (P3, revised 25 Dec). */
+/**
+ * Protein beats kcal, kcal beats fat, and fat beats carbs (P3, revised 25 Dec). Fat outranks
+ * carbs because E9 sets fat deliberately and carbs are the remainder, so carbs give way first.
+ */
 export const DEFAULT_WEIGHTS: DayWeights = {
   proteinPerG: 12,
   kcalPerKcal: 2,
-  fatPerG: 9,
+  fatPerG: 12,
   carbPerG: 4,
   baseDistancePerG: 0.5,
 };
@@ -76,7 +79,7 @@ const ZERO: DayTotals = { kcal: 0, proteinG: 0, fatG: 0, carbG: 0 };
 /**
  * Solves one day (P1, P3): each ranged ingredient's grams within its range, kcal within ±5% and
  * protein within ±10 g of the targets, minimising the weighted deviations from the targets
- * (`DEFAULT_WEIGHTS`: protein 12/g, kcal 2/kcal, fat 9/g, carbs 4/g) + 0.5 × total distance
+ * (`DEFAULT_WEIGHTS`: protein 12/g, kcal 2/kcal, fat 12/g, carbs 4/g) + 0.5 × total distance
  * from the base amounts (g). Piece items are constants (count × piece grams × edible share);
  * to-taste items count as 0.
  *
