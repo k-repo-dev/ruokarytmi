@@ -84,16 +84,24 @@ interface Row {
   rhs: number;
 }
 
+/**
+ * Rewrites `lp` over y = x − lower ≥ 0: each row's rhs drops `coeffs · lower`, and each finite
+ * upper bound becomes a row `y_j <= upper − lower`. Rows with a negative rhs are flipped.
+ */
 function standardRows(lp: LinearProgram): Row[] {
+  const lower = lp.bounds.map((b) => b.lower);
+  const rows: Row[] = lp.constraints.map((c) => ({
+    coeffs: [...c.coeffs],
+    op: c.op,
+    rhs: c.coeffs.reduce((rhs, v, j) => rhs - v * (lower[j] ?? 0), c.rhs),
+  }));
   lp.bounds.forEach((b, j) => {
-    if (b.lower !== 0 || b.upper !== Infinity) {
-      throw new Error(`bounds[${String(j)}]: only 0 to Infinity is supported yet`);
-    }
+    if (b.upper === Infinity) return;
+    const coeffs = new Array<number>(lp.bounds.length).fill(0);
+    coeffs[j] = 1;
+    rows.push({ coeffs, op: "<=", rhs: b.upper - b.lower });
   });
-  return lp.constraints.map((c) => {
-    if (c.op === "=") throw new Error("equality rows are not supported yet");
-    return flip({ coeffs: [...c.coeffs], op: c.op, rhs: c.rhs });
-  });
+  return rows.map(flip);
 }
 
 function flip(row: Row): Row {
