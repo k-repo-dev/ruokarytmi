@@ -57,6 +57,8 @@ export interface Recipe {
   reviewed: Langs<boolean>;
   ingredients: RecipeIngredient[];
   source: "library" | "generated";
+  /** A photo's path; none yet, so the app shows a per-slot placeholder. */
+  image?: string;
 }
 
 /** Nutrition per edible gram and tags of a catalog ingredient; `ediblePct` is 0–100. */
@@ -108,6 +110,7 @@ export const RecipeSchema: z.ZodType<Recipe> = z
     reviewed: langs(z.boolean()),
     ingredients: z.array(RecipeIngredientSchema).min(1),
     source: z.enum(["library", "generated"]),
+    image: text.exactOptional(),
   })
   .superRefine((r, ctx) => {
     const keys = r.ingredients.map((i) => i.key);
