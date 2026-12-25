@@ -105,6 +105,12 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Ingredients (#8): `packages/fooddb/ingredients-review.md`, which a test keeps up to date,
     lists the tags THL doesn't confirm: untagged allergens without a free-of flag, over-tagged
     allergens, untagged vegan/vegetarian THL confirms, and diet tags on a food with no flags.
+  - Simplex (#9): `solveLp` throws only on malformed input (`checkLp`: lengths, non-finite
+    numbers except an `Infinity` upper bound, unknown op, `lower > upper`, bad options);
+    infeasible, unbounded and iteration-limited problems are statuses.
+  - Simplex (#9): `maxIterations` counts pivots over both phases; the pivots that drive zero
+    artificials out after phase 1 don't count. A problem is infeasible when phase 1 ends
+    above `epsilon × max(1, largest rhs)`. A redundant equality row is kept, not an error.
 
 ## Ground rules
 
