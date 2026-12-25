@@ -1,4 +1,5 @@
 import {
+  DAY_TOLERANCE,
   type DailyTargets,
   type DayMeal,
   type DaySolution,
@@ -98,6 +99,42 @@ export interface RoundedDay {
   pieces: Record<string, number>[];
   /** Totals recomputed from the rounded grams and the pieces. */
   totals: DayTotals;
+  /** The final check (P6): decides "on target" everywhere else in the app. */
+  check: DayCheck;
+}
+
+export interface DayCheck {
+  kcalOk: boolean;
+  proteinOk: boolean;
+  /** (kcal − target) ÷ target × 100. */
+  kcalDiffPct: number;
+  /** protein − target, in grams. */
+  proteinDiffG: number;
+}
+
+/** At most this many ±5 g moves after rounding (P6). */
+export const MAX_REPAIR_STEPS = 6;
+
+/** Checks `totals` against the day tolerances: kcal within ±5%, protein within ±10 g. */
+export function checkDay(totals: DayTotals, targets: DailyTargets): DayCheck {
+  const kcalDiff = totals.kcal - targets.kcal;
+  const proteinDiffG = totals.proteinG - targets.proteinG;
+  return {
+    kcalOk: Math.abs(kcalDiff) <= targets.kcal * DAY_TOLERANCE.kcalShare,
+    proteinOk: Math.abs(proteinDiffG) <= DAY_TOLERANCE.proteinG,
+    kcalDiffPct: (kcalDiff / targets.kcal) * 100,
+    proteinDiffG,
+  };
+}
+
+/** The worse of the kcal and protein overshoots, each as a share of its tolerance; 0 = ok. */
+function violation(totals: DayTotals, targets: DailyTargets): number {
+  const kcalTol = targets.kcal * DAY_TOLERANCE.kcalShare;
+  const kcal = Math.max(0, Math.abs(totals.kcal - targets.kcal) - kcalTol) / kcalTol;
+  const protein =
+    Math.max(0, Math.abs(totals.proteinG - targets.proteinG) - DAY_TOLERANCE.proteinG) /
+    DAY_TOLERANCE.proteinG;
+  return Math.max(kcal, protein);
 }
 
 /** Day totals from grams and pieces, the same way `solveDay` counts them. */
@@ -128,12 +165,16 @@ export function dayTotals(
 
 /**
  * Rounds an `ok` day to amounts people can weigh (P6): each ranged amount with `roundToStep`;
- * pieces stay as planned. Throws on an infeasible solution.
+ * pieces stay as planned. If the rounded day breaks a tolerance, up to 6 repair steps each
+ * move one amount by ±5 g, inside its range, choosing the move that shrinks the worst
+ * violation most (the first such move on a tie); amounts kept exact by `roundToStep` don't
+ * move. `check` is the final verdict. Throws on an infeasible solution.
  */
 export function roundDay(
   solution: DaySolution,
   meals: PlannedMealInput[],
   lookup: NutritionLookup,
+  targets: DailyTargets,
 ): RoundedDay {
   if (solution.status !== "ok") throw new Error("roundDay needs an ok day solution");
   const grams = meals.map(({ recipe }, m) => {
@@ -146,5 +187,39 @@ export function roundDay(
     return rounded;
   });
   const pieces = meals.map((meal) => ({ ...meal.pieces }));
-  return { grams, pieces, totals: dayTotals(meals, grams, lookup) };
+
+  const movable = meals.flatMap(({ recipe }, m) =>
+    recipe.ingredients.flatMap((ing) =>
+      isRanged(ing) && Math.ceil(ing.minG / STEP_G) <= Math.floor(ing.maxG / STEP_G)
+        ? [{ m, key: ing.key, minG: ing.minG, maxG: ing.maxG }]
+        : [],
+    ),
+  );
+  let totals = dayTotals(meals, grams, lookup);
+  for (let step = 0; step < MAX_REPAIR_STEPS; step++) {
+    const current = violation(totals, targets);
+    if (current === 0) break;
+    let best: { m: number; key: string; g: number; totals: DayTotals; v: number } | undefined;
+    for (const { m, key, minG, maxG } of movable) {
+      const now = grams[m]?.[key] ?? 0;
+      for (const delta of [-STEP_G, STEP_G]) {
+        const g = now + delta;
+        if (g < minG || g > maxG) continue;
+        const n = lookup(key);
+        const moved: DayTotals = {
+          kcal: totals.kcal + n.kcalPerG * delta,
+          proteinG: totals.proteinG + n.proteinPerG * delta,
+          fatG: totals.fatG + n.fatPerG * delta,
+          carbG: totals.carbG + n.carbPerG * delta,
+        };
+        const v = violation(moved, targets);
+        if (v < current && (!best || v < best.v)) best = { m, key, g, totals: moved, v };
+      }
+    }
+    if (!best) break;
+    const mealGrams = grams[best.m];
+    if (mealGrams) mealGrams[best.key] = best.g;
+    totals = dayTotals(meals, grams, lookup);
+  }
+  return { grams, pieces, totals, check: checkDay(totals, targets) };
 }

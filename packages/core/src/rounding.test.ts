@@ -127,6 +127,8 @@ describe("roundDay", () => {
     { key: "salt", role: "toTaste" },
   ]);
   const meals = [{ recipe: meal, pieces: { e: 2 } }];
+  // The rounded day (≈ 596 kcal, 98.2 g protein) is within tolerance, so no repair runs.
+  const targets: DailyTargets = { kcal: 600, proteinG: 98, fatG: 20, carbG: 0 };
 
   test("rounds ranged amounts, keeps pieces, recomputes totals", () => {
     const solution: DaySolution = {
@@ -135,7 +137,7 @@ describe("roundDay", () => {
       totals: { kcal: 0, proteinG: 0, fatG: 0, carbG: 0 },
       objective: 0,
     };
-    const r = roundDay(solution, meals, lookup);
+    const r = roundDay(solution, meals, lookup, targets);
     expect(r.grams).toEqual([{ p: 85, f: 12 }]);
     expect(r.pieces).toEqual([{ e: 2 }]);
     // 85 g protein + 2 eggs (105.6 g × 0.125) = 98.2 g
@@ -143,6 +145,69 @@ describe("roundDay", () => {
   });
 
   test("throws on an infeasible solution", () => {
-    expect(() => roundDay({ status: "infeasible" }, meals, lookup)).toThrow(/ok day/);
+    expect(() => roundDay({ status: "infeasible" }, meals, lookup, targets)).toThrow(/ok day/);
+  });
+});
+
+describe("repair loop and final check", () => {
+  const ok = (grams: Record<string, number>): DaySolution => ({
+    status: "ok",
+    grams: [grams],
+    totals: { kcal: 0, proteinG: 0, fatG: 0, carbG: 0 },
+    objective: 0,
+  });
+  const fatOnly = (maxG: number) => [
+    { recipe: recipe([{ key: "f", role: "fat", minG: 0, baseG: 100, maxG }]), pieces: {} },
+  ];
+  // 1000 kcal ± 50; fat is 9 kcal/g
+  const targets: DailyTargets = { kcal: 1000, proteinG: 0, fatG: 111, carbG: 0 };
+
+  test("naive rounding breaks kcal and one repair step fixes it", () => {
+    // 107.4 g → 966.6 kcal (ok); rounded to 105 g → 945 kcal (−5.5%); repaired to 110 g → 990
+    const r = roundDay(ok({ f: 107.4 }), fatOnly(200), lookup, targets);
+    expect(r.grams).toEqual([{ f: 110 }]);
+    expect(r.check).toEqual({ kcalOk: true, proteinOk: true, kcalDiffPct: -1, proteinDiffG: 0 });
+  });
+
+  test("a repair move never leaves the range", () => {
+    // max 105 g: 945 kcal can't be repaired upward
+    const r = roundDay(ok({ f: 104 }), fatOnly(105), lookup, targets);
+    expect(r.grams).toEqual([{ f: 105 }]);
+    expect(r.check.kcalOk).toBe(false);
+    expect(r.check.kcalDiffPct).toBeCloseTo(-5.5, 9);
+  });
+
+  test("at most 6 steps; the check reports what remains", () => {
+    // 50 g → 450 kcal; 6 × +5 g → 80 g → 720 kcal, still −28%
+    const r = roundDay(ok({ f: 50 }), fatOnly(200), lookup, targets);
+    expect(r.grams).toEqual([{ f: 80 }]);
+    expect(r.check).toMatchObject({ kcalOk: false, proteinOk: true });
+    expect(r.check.kcalDiffPct).toBeCloseTo(-28, 9);
+  });
+
+  test("the move that shrinks the worst violation wins: protein before kcal", () => {
+    // p: 4 kcal and 1 g protein per g; c: 4 kcal per g. Protein is 15 g under (worst), kcal ok.
+    const meals = [
+      {
+        recipe: recipe([
+          { key: "c", role: "carb", minG: 0, baseG: 100, maxG: 300 },
+          { key: "p", role: "protein", minG: 0, baseG: 100, maxG: 300 },
+        ]),
+        pieces: {},
+      },
+    ];
+    const t: DailyTargets = { kcal: 1000, proteinG: 100, fatG: 0, carbG: 150 };
+    const r = roundDay(ok({ c: 165, p: 85 }), meals, lookup, t);
+    expect(r.grams).toEqual([{ c: 165, p: 90 }]);
+    expect(r.check).toMatchObject({ kcalOk: true, proteinOk: true, proteinDiffG: -10 });
+  });
+
+  test("an exact amount (no multiple of 5 in range) is never moved", () => {
+    const meals = [
+      { recipe: recipe([{ key: "f", role: "fat", minG: 12, baseG: 12, maxG: 12 }]), pieces: {} },
+    ];
+    const r = roundDay(ok({ f: 12 }), meals, lookup, targets);
+    expect(r.grams).toEqual([{ f: 12 }]);
+    expect(r.check.kcalOk).toBe(false);
   });
 });
