@@ -143,7 +143,11 @@ describe("planWeek properties", () => {
         const dinner = (d: number) => days[d]?.meals.find((m) => m.slot === "dinner");
         for (const d of [0, 2, 4]) {
           const first = dinner(d);
-          if (first) expect(dinner(d + 1)).toEqual(first);
+          if (!first) continue;
+          const second = dinner(d + 1);
+          expect({ ...second, batchWith: undefined }).toEqual({ ...first, batchWith: undefined });
+          expect(first.batchWith).toBe(days[d + 1]?.date);
+          expect(second?.batchWith).toBe(days[d]?.date);
         }
       }),
       { numRuns: 40 },
