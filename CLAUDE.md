@@ -154,6 +154,14 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Shopping (#14): staples go to `pantry` even when they have grams; a to-taste key also bought
     with an amount is only an item. Sections: produce, meatFish, dairyEggs, breadDry, frozen,
     other; empty sections and 0 g items are left out.
+  - Library (#15): coverage counts vegan as vegetarian and every recipe as omnivore; "meat or
+    fish" = not vegetarian. Kcal bounds are checked per slot kind a recipe lists, at every
+    ranged minimum (smallest piece option) and every maximum.
+  - Library (#15): a range passes if it holds a multiple of 5 g or is one whole number (12–12).
+    The quality gate uses 4 slots, default protein, case D at maintenance (1,120 kcal).
+  - Catalog (#15): a Fineli food under 100% edible needs `nutrientBasis`; `asWeighed` divides
+    its nutrients by the edible share (banana, eggs, apple, orange, pear, dates); potatoes are
+    `edible`. A fully edible food may not have one.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
