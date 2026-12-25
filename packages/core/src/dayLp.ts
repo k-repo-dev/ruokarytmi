@@ -72,9 +72,12 @@ const ZERO: DayTotals = { kcal: 0, proteinG: 0, fatG: 0, carbG: 0 };
 /**
  * Solves one day (P1, P3): each ranged ingredient's grams within its range, kcal within ±5% and
  * protein within ±10 g of the targets, minimising 4 × carb deviation (g) + 9 × fat deviation
- * (g) + 4 × protein deviation (g) + 0.5 × total distance from the base amounts (g). Piece items are constants (count ×
- * piece grams × edible share); to-taste items count as 0. Throws if a piece count is missing
- * or not one of the recipe's options, or a piece ingredient has no piece weight.
+ * (g) + 4 × protein deviation (g) + 0.5 × total distance from the base amounts (g). Piece items
+ * are constants (count × piece grams × edible share); to-taste items count as 0.
+ *
+ * Returns `infeasible` only when the LP is infeasible. Throws if the solver stops at its
+ * iteration limit or reports unbounded (a solver bug, not a plan gap), if a piece count is
+ * missing or not one of the recipe's options, or if a piece ingredient has no piece weight.
  */
 export function solveDay(
   targets: DailyTargets,
@@ -168,7 +171,8 @@ export function solveDay(
   };
 
   const result = solveLp(lp);
-  if (result.status !== "optimal") return { status: "infeasible" };
+  if (result.status === "infeasible") return { status: "infeasible" };
+  if (result.status !== "optimal") throw new Error(`day LP solver failed: ${result.status}`);
 
   const grams: Record<string, number>[] = meals.map(() => ({}));
   let totals = fixed;
