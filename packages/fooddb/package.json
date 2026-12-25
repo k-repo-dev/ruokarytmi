@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "fineli:import": "tsx src/cli/fineli-import.ts",
-    "ingredients:review": "tsx src/cli/ingredients-review.ts"
+    "ingredients:review": "tsx src/cli/ingredients-review.ts",
+    "recipes:report": "tsx src/cli/recipes-report.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
