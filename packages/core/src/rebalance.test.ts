@@ -2,7 +2,15 @@ import { describe, expect, test } from "vitest";
 import { DAY_TOLERANCE } from "./dayLp";
 import { type DayPlan, gapScore, type PlanRequest, planWeek } from "./planner";
 import { LIBRARY, lookup } from "./planner.fixtures";
-import { type PlanContext, rebalanceDay, recipesOf, swapCandidates } from "./rebalance";
+import {
+  type PlanContext,
+  rebalanceDay,
+  recipesOf,
+  swapCandidates,
+  swapMeal,
+  swapMealInWeek,
+} from "./rebalance";
+import type { Recipe } from "./recipe";
 import { dayTotals } from "./rounding";
 
 const targets = { kcal: 2620, proteinG: 176, fatG: 73, carbG: 315 };
@@ -176,5 +184,104 @@ describe("swapCandidates", () => {
       /locked or eaten/,
     );
     expect(() => swapCandidates(day0, 9, none, ctx)).toThrow(/not a meal index/);
+  });
+});
+
+describe("swapMeal", () => {
+  const byId = (id: string) => {
+    const r = LIBRARY.find((x) => x.id === id);
+    if (!r) throw new Error(id);
+    return r;
+  };
+
+  test("an eaten meal's grams are unchanged after a swap", () => {
+    const lunch = day0.meals[1]?.recipeId === "lentil-rice" ? "salmon-rice" : "lentil-rice";
+    const r = swapMeal(day0, 1, byId(lunch), { locked: [], eaten: [0] }, ctx);
+    expect(r.meals[0]).toBe(day0.meals[0]);
+    expect(r.meals[1]?.recipeId).toBe(lunch);
+    expect(r.meals.map((m) => m.slot)).toEqual(day0.meals.map((m) => m.slot));
+  });
+
+  test("locking meals so the rest can't compensate gives a gap with numbers", () => {
+    const r = swapMeal(
+      day0,
+      2,
+      byId("eggs-apple"),
+      { locked: [0, 1, 3], eaten: [] },
+      { ...ctx, targets: { ...targets, kcal: 4000, proteinG: 300 } },
+    );
+    expect(r.status.kind).toBe("gap");
+    if (r.status.kind !== "gap") return;
+    expect(Number.isFinite(r.status.kcalDiffPct)).toBe(true);
+    expect(Number.isFinite(r.status.proteinDiffG)).toBe(true);
+  });
+
+  test("a recipe for another slot or with an excluded allergen throws", () => {
+    expect(() => swapMeal(day0, 1, byId("oats-quark"), { locked: [], eaten: [] }, ctx)).toThrow(
+      /not eligible/,
+    );
+    const noFish = {
+      ...ctx,
+      exclusions: { allergens: ["fish" as const], diet: "omnivore" as const },
+    };
+    expect(() => swapMeal(day0, 1, byId("salmon-rice"), { locked: [], eaten: [] }, noFish)).toThrow(
+      /not eligible/,
+    );
+  });
+});
+
+describe("swapMealInWeek: batch pairs", () => {
+  const batch = planWeek({ ...request, batchCooking: true });
+  const none = { locked: [], eaten: [] };
+  const dinnerIndex = (day: DayPlan) => day.meals.findIndex((m) => m.slot === "dinner");
+
+  function other(day: DayPlan): Recipe {
+    const current = day.meals[dinnerIndex(day)]?.recipeId;
+    const r = LIBRARY.find((x) => x.slots.includes("dinner") && x.id !== current);
+    if (!r) throw new Error("no other dinner");
+    return r;
+  }
+
+  test.each([
+    ["the first day", 0, 1],
+    ["the repeat day", 1, 0],
+  ])(
+    "swapping the dinner on %s unlinks the pair; the other day keeps its dinner",
+    (_, d, partner) => {
+      const day = dayOf(batch, d);
+      const recipe = other(day);
+      const week = swapMealInWeek(batch, d, dinnerIndex(day), recipe, none, ctx);
+      const swapped = week.days[d]?.meals[dinnerIndex(day)];
+      expect(swapped?.recipeId).toBe(recipe.id);
+      expect(swapped).not.toHaveProperty("batchWith");
+      const before = dayOf(batch, partner).meals[dinnerIndex(day)];
+      const after = week.days[partner]?.meals[dinnerIndex(day)];
+      expect(after).not.toHaveProperty("batchWith");
+      if (!before) throw new Error("no dinner before the swap");
+      const { slot, recipeId, pieces, grams } = before;
+      expect(after).toEqual({ slot, recipeId, pieces, grams });
+      expect(week.days[partner]?.totals).toEqual(dayOf(batch, partner).totals);
+      // Other pairs and days are untouched.
+      for (const i of [2, 3, 4, 5, 6]) expect(week.days[i]).toBe(batch.days[i]);
+      expect(week.emptySlots).toEqual(batch.emptySlots);
+    },
+  );
+
+  test("swapping a meal outside the pair keeps the link", () => {
+    const day = dayOf(batch, 1);
+    const lunch = day.meals.findIndex((m) => m.slot === "lunch");
+    const recipe = LIBRARY.find(
+      (x) => x.slots.includes("lunch") && x.id !== day.meals[lunch]?.recipeId,
+    );
+    if (!recipe) throw new Error("no lunch");
+    const week = swapMealInWeek(batch, 1, lunch, recipe, none, ctx);
+    expect(week.days[1]?.meals[dinnerIndex(day)]).toBe(day.meals[dinnerIndex(day)]);
+    expect(week.days[0]).toBe(batch.days[0]);
+  });
+
+  test("an index that is not a day throws", () => {
+    expect(() => swapMealInWeek(batch, 7, 0, other(dayOf(batch, 0)), none, ctx)).toThrow(
+      /not a day/,
+    );
   });
 });

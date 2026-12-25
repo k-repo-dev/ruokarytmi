@@ -7,6 +7,7 @@ import {
   pinRecipe,
   type SolvedMeals,
   solveMeals,
+  type WeekPlan,
 } from "./planner";
 import type { NutritionLookup, Recipe } from "./recipe";
 
@@ -134,4 +135,58 @@ export function swapCandidates(
       ? onTarget.sort((a, b) => a.solved.objective - b.solved.objective)
       : options.sort((a, b) => gapScore(a.solved.check) - gapScore(b.solved.check));
   return ranked.slice(0, Math.max(0, limit)).map(({ recipe, day: d }) => ({ recipe, day: d }));
+}
+
+/**
+ * Replaces the meal at `mealIndex` with `recipe` and re-solves the day around the locked, eaten
+ * and batch-linked meals (P8, D10). The new meal has no batch link; use `swapMealInWeek` to
+ * unlink its partner too. Throws when the recipe is not eligible for the meal's slot and the
+ * exclusions (D8), or the meal is locked or eaten.
+ */
+export function swapMeal(
+  day: DayPlan,
+  mealIndex: number,
+  recipe: Recipe,
+  fixed: FixedMeals,
+  ctx: PlanContext,
+): DayPlan {
+  checkIndex(day, mealIndex, "meal");
+  const slot = day.meals[mealIndex]?.slot;
+  if (!slot || eligibleRecipes([recipe], slot, ctx.exclusions, ctx.lookup).length === 0) {
+    throw new Error(`recipe ${recipe.id} is not eligible for meal ${String(mealIndex)}`);
+  }
+  return swapIn(day, mealIndex, recipe, fixed, ctx).day;
+}
+
+/**
+ * `swapMeal` on day `dayIndex` of a week. Swapping one meal of a batch pair (P9) unlinks the
+ * pair: the partner day keeps its meal and amounts, without the link.
+ */
+export function swapMealInWeek(
+  week: WeekPlan,
+  dayIndex: number,
+  mealIndex: number,
+  recipe: Recipe,
+  fixed: FixedMeals,
+  ctx: PlanContext,
+): WeekPlan {
+  const day = week.days[dayIndex];
+  if (!Number.isInteger(dayIndex) || !day) {
+    throw new Error(`day ${String(dayIndex)} is not a day of the week`);
+  }
+  const partner = day.meals[mealIndex]?.batchWith;
+  const swapped = swapMeal(day, mealIndex, recipe, fixed, ctx);
+  const days = week.days.map((d, i) => {
+    if (i === dayIndex) return swapped;
+    if (d.date !== partner) return d;
+    return {
+      ...d,
+      meals: d.meals.map((m) => {
+        if (m.batchWith !== day.date) return m;
+        const { slot, recipeId, pieces, grams } = m;
+        return { slot, recipeId, pieces, grams };
+      }),
+    };
+  });
+  return { ...week, days };
 }
