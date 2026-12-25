@@ -1,0 +1,80 @@
+{
+  "id": "turkey-couscous",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Kalkkunaa, kuskusia ja kasviksia",
+    "sv": "Kalkon med couscous och grönsaker",
+    "en": "Turkey with couscous and vegetables"
+  },
+  "steps": {
+    "fi": [
+      "Kaada kuskusin päälle 1,5-kertainen määrä kiehuvaa vettä, peitä ja anna seistä 5 minuuttia.",
+      "Leikkaa kalkkuna suikaleiksi ja paista öljyssä 6–8 minuuttia. Mausta suolalla ja pippurilla.",
+      "Tarjoa kuskusin, paprikakuutioiden ja kurkun kanssa."
+    ],
+    "sv": [
+      "Häll 1,5 gånger så mycket kokande vatten över couscousen, täck och låt stå i 5 minuter.",
+      "Skär kalkonen i strimlor och stek dem i oljan i 6–8 minuter. Smaksätt med salt och peppar.",
+      "Servera med couscousen, tärnad paprika och gurka."
+    ],
+    "en": [
+      "Pour 1.5 times its volume of boiling water over the couscous, cover and leave for 5 minutes.",
+      "Cut the turkey into strips and fry them in the oil for 6–8 minutes. Season with salt and pepper.",
+      "Serve with the couscous, diced bell pepper and cucumber."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "turkey-breast",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 180,
+      "maxG": 300
+    },
+    {
+      "key": "couscous",
+      "role": "carb",
+      "minG": 40,
+      "baseG": 70,
+      "maxG": 220
+    },
+    {
+      "key": "bell-pepper",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "cucumber",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 30
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

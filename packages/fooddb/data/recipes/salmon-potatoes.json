@@ -1,0 +1,69 @@
+{
+  "id": "salmon-potatoes",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Uunilohi, perunat ja salaatti",
+    "sv": "Ugnslax med potatis och sallad",
+    "en": "Oven salmon with potatoes and salad"
+  },
+  "steps": {
+    "fi": [
+      "Keitä perunoita 20 minuuttia.",
+      "Mausta lohi suolalla ja paista 200 asteessa 15–20 minuuttia.",
+      "Tarjoa perunoiden sekä kurkku-tomaattisalaatin kanssa."
+    ],
+    "sv": [
+      "Koka potatisen i 20 minuter.",
+      "Salta laxen och tillaga den i 200 grader i 15–20 minuter.",
+      "Servera med potatisen och en sallad av gurka och tomat."
+    ],
+    "en": [
+      "Boil the potatoes for 20 minutes.",
+      "Season the salmon with salt and bake at 200 °C for 15–20 minutes.",
+      "Serve with the potatoes and a salad of cucumber and tomato."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "farmed-salmon",
+      "role": "protein",
+      "minG": 80,
+      "baseG": 150,
+      "maxG": 250
+    },
+    {
+      "key": "potatoes",
+      "role": "carb",
+      "minG": 150,
+      "baseG": 300,
+      "maxG": 1000
+    },
+    {
+      "key": "cucumber",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "tomato",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "soy-potato-hash",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Soijarouhe-perunapytti",
+    "sv": "Pytt med sojafärs och potatis",
+    "en": "Soy mince and potato hash"
+  },
+  "steps": {
+    "fi": [
+      "Liota soijarouhetta kiehuvassa vedessä 10 minuuttia ja valuta.",
+      "Kuutioi perunat ja paista niitä öljyssä 15 minuuttia välillä käännellen.",
+      "Lisää hienonnettu sipuli, paprikakuutiot ja soijarouhe ja paista vielä 5 minuuttia. Mausta suolalla ja pippurilla."
+    ],
+    "sv": [
+      "Blötlägg sojafärsen i kokande vatten i 10 minuter och låt rinna av.",
+      "Tärna potatisen och stek den i oljan i 15 minuter, vänd då och då.",
+      "Tillsätt hackad lök, tärnad paprika och sojafärsen och stek i 5 minuter till. Smaksätt med salt och peppar."
+    ],
+    "en": [
+      "Soak the soy mince in boiling water for 10 minutes and drain it.",
+      "Dice the potatoes and fry them in the oil for 15 minutes, turning now and then.",
+      "Add the chopped onion, diced bell pepper and soy mince and fry for 5 more minutes. Season with salt and pepper."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "soy-mince",
+      "role": "protein",
+      "minG": 20,
+      "baseG": 50,
+      "maxG": 100
+    },
+    {
+      "key": "potatoes",
+      "role": "carb",
+      "minG": 150,
+      "baseG": 300,
+      "maxG": 1000
+    },
+    {
+      "key": "onion",
+      "role": "fixed",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 100
+    },
+    {
+      "key": "bell-pepper",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 30
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

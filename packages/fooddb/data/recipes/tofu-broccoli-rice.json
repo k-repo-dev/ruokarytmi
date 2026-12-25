@@ -1,0 +1,76 @@
+{
+  "id": "tofu-broccoli-rice",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Tofu-parsakaaliwokki ja riisi",
+    "sv": "Wok med tofu och broccoli samt ris",
+    "en": "Tofu and broccoli stir-fry with rice"
+  },
+  "steps": {
+    "fi": [
+      "Keitä riisi pakkauksen ohjeen mukaan.",
+      "Kuutioi tofu ja paista kuutiot öljyssä kullanruskeiksi, noin 8 minuuttia.",
+      "Lisää parsakaali, paprikasuikaleet ja hienonnettu valkosipuli ja paista vielä 4–5 minuuttia. Tarjoa riisin kanssa."
+    ],
+    "sv": [
+      "Koka riset enligt förpackningen.",
+      "Skär tofun i tärningar och stek dem gyllene i oljan, cirka 8 minuter.",
+      "Tillsätt broccoli, strimlad paprika och hackad vitlök och woka i 4–5 minuter. Servera med riset."
+    ],
+    "en": [
+      "Cook the rice as the package says.",
+      "Cut the tofu into cubes and fry them in the oil until golden, about 8 minutes.",
+      "Add the broccoli, sliced bell pepper and chopped garlic and stir-fry for 4–5 minutes. Serve with the rice."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "firm-tofu",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 400
+    },
+    {
+      "key": "white-rice",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 70,
+      "maxG": 250
+    },
+    {
+      "key": "broccoli",
+      "role": "fixed",
+      "minG": 100,
+      "baseG": 150,
+      "maxG": 250
+    },
+    {
+      "key": "bell-pepper",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 30
+    },
+    {
+      "key": "garlic",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

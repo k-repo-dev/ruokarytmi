@@ -1,0 +1,90 @@
+{
+  "id": "lentil-tomato-stew",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Linssi-tomaattipata ja riisi",
+    "sv": "Lins- och tomatgryta med ris",
+    "en": "Lentil and tomato stew with rice"
+  },
+  "steps": {
+    "fi": [
+      "Keitä riisi pakkauksen ohjeen mukaan.",
+      "Kuullota hienonnettua sipulia, valkosipulia ja porkkanakuutioita öljyssä 5 minuuttia.",
+      "Lisää huuhdotut linssit, tomaattimurska ja 3 dl vettä 100 g linssejä kohden. Hauduta 25–30 minuuttia, kunnes linssit ovat pehmeitä.",
+      "Mausta suolalla ja tarjoa riisin kanssa."
+    ],
+    "sv": [
+      "Koka riset enligt förpackningen.",
+      "Fräs hackad lök, vitlök och tärnad morot i oljan i 5 minuter.",
+      "Tillsätt de sköljda linserna, krossade tomater och 3 dl vatten per 100 g linser. Låt sjuda i 25–30 minuter tills linserna är mjuka.",
+      "Smaksätt med salt och servera med riset."
+    ],
+    "en": [
+      "Cook the rice as the package says.",
+      "Fry the chopped onion, garlic and diced carrot in the oil for 5 minutes.",
+      "Add the rinsed lentils, crushed tomatoes and 3 dl of water per 100 g of lentils. Simmer for 25–30 minutes, until the lentils are soft.",
+      "Season with salt and serve with the rice."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "green-lentils",
+      "role": "protein",
+      "minG": 40,
+      "baseG": 80,
+      "maxG": 150
+    },
+    {
+      "key": "white-rice",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 70,
+      "maxG": 250
+    },
+    {
+      "key": "crushed-tomatoes",
+      "role": "fixed",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 300
+    },
+    {
+      "key": "onion",
+      "role": "fixed",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 100
+    },
+    {
+      "key": "carrot",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 30
+    },
+    {
+      "key": "garlic",
+      "role": "toTaste"
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

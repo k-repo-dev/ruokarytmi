@@ -1,0 +1,73 @@
+{
+  "id": "beef-bolognese",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Jauhelihabolognese ja täysjyväpasta",
+    "sv": "Köttfärsbolognese med fullkornspasta",
+    "en": "Beef bolognese with wholegrain pasta"
+  },
+  "steps": {
+    "fi": [
+      "Keitä pasta pakkauksen ohjeen mukaan.",
+      "Ruskista jauheliha ja hienonnettu sipuli pannulla 8 minuuttia.",
+      "Lisää tomaattimurska ja hauduta 10 minuuttia. Mausta suolalla ja pippurilla ja tarjoa pastan kanssa."
+    ],
+    "sv": [
+      "Koka pastan enligt förpackningen.",
+      "Bryn köttfärsen och den hackade löken i en panna i 8 minuter.",
+      "Tillsätt krossade tomater och låt sjuda i 10 minuter. Smaksätt med salt och peppar och servera med pastan."
+    ],
+    "en": [
+      "Cook the pasta as the package says.",
+      "Brown the minced beef and chopped onion in a pan for 8 minutes.",
+      "Add the crushed tomatoes and simmer for 10 minutes. Season with salt and pepper and serve on the pasta."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "minced-beef",
+      "role": "protein",
+      "minG": 60,
+      "baseG": 120,
+      "maxG": 200
+    },
+    {
+      "key": "wholegrain-pasta",
+      "role": "carb",
+      "minG": 40,
+      "baseG": 80,
+      "maxG": 250
+    },
+    {
+      "key": "crushed-tomatoes",
+      "role": "fixed",
+      "minG": 150,
+      "baseG": 250,
+      "maxG": 400
+    },
+    {
+      "key": "onion",
+      "role": "fixed",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 100
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}
