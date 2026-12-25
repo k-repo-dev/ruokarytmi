@@ -35,7 +35,7 @@ Every decision the issues refer to, as agreed during planning on 19–20 Decembe
 | P9–P11  | Batch-cooking setting; seeded plans; property, differential and speed tests                                                                                                                   |
 | R1–R4   | Derived tags; ≥ 5 recipes per slot per diet; library written by you with AI help; per-language reviewed flags                                                                                 |
 | R5–R7   | AI drafts from allowed IDs only, then code validates and scales; retry once then library; English then machine translation, labelled                                                          |
-| R8–R11  | No personal data in prompts, per-visitor limit; allergen text scan; raw weights; library lint and fixture tests                                                                               |
+| R8–R11  | No personal data in prompts, per-visitor limit; allergen text scan; raw weights, no Fineli BAK/BOIL/BOILDR/FRIE/GRIL/ROAS unless allowDish (revised 25 Dec); library lint and fixture tests   |
 | L1–L6   | Date range; round up to 10 g; pantry box; store sections; persistent ticks; copy, print, share                                                                                                |
 | G1–G7   | Weight + eaten ticks; 7-day average; ≥ 3 weigh-ins to recompute; expected vs actual; > 1%/week for 2 weeks warning; export and delete; ranges Week to All                                     |
 | U1–U8   | react-i18next; browser language; Intl formatting; locale test; Tailwind + headless; React Router + IndexedDB; 7 screens; WCAG 2.2 AA with axe                                                 |
