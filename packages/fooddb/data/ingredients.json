@@ -461,5 +461,463 @@
     "allergens": [],
     "vegan": true,
     "vegetarian": true
+  },
+  {
+    "key": "soy-drink",
+    "fineliId": 30207,
+    "names": {
+      "fi": "Soijajuoma, kalsiumilla",
+      "sv": "Sojadryck, kalciumberikad",
+      "en": "Soy drink, calcium-fortified"
+    },
+    "section": "dairyEggs",
+    "staple": false,
+    "allergens": [
+      "soy"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "tempeh",
+    "fineliId": 31249,
+    "names": {
+      "fi": "Tempeh",
+      "sv": "Tempeh",
+      "en": "Tempeh"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [
+      "soy"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "soy-mince",
+    "fineliId": 33499,
+    "names": {
+      "fi": "Soijarouhe",
+      "sv": "Sojafärs, torkad",
+      "en": "Soy mince, dried"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [
+      "soy"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "soy-protein",
+    "fineliId": 11700,
+    "names": {
+      "fi": "Soijaproteiini, 58 % proteiinia",
+      "sv": "Sojaprotein, 58 % protein",
+      "en": "Soy protein, 58% protein"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [
+      "soy"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "chickpeas",
+    "fineliId": 31218,
+    "names": {
+      "fi": "Kikherneet, kuivatut",
+      "sv": "Kikärtor, torkade",
+      "en": "Chickpeas, dried"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "cookedFactor": 2.2
+  },
+  {
+    "key": "quinoa",
+    "fineliId": 31175,
+    "names": {
+      "fi": "Kvinoa",
+      "sv": "Quinoa",
+      "en": "Quinoa"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "cookedFactor": 2.5
+  },
+  {
+    "key": "couscous",
+    "fineliId": 29208,
+    "names": {
+      "fi": "Kuskus",
+      "sv": "Couscous",
+      "en": "Couscous"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [
+      "gluten"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "cookedFactor": 2.3
+  },
+  {
+    "key": "barley-flakes",
+    "fineliId": 152,
+    "names": {
+      "fi": "Ohrahiutaleet",
+      "sv": "Kornflingor",
+      "en": "Barley flakes"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [
+      "gluten"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "pearl-barley",
+    "fineliId": 151,
+    "names": {
+      "fi": "Ohrasuurimot",
+      "sv": "Korngryn",
+      "en": "Pearl barley"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [
+      "gluten"
+    ],
+    "vegan": true,
+    "vegetarian": true,
+    "cookedFactor": 2.6
+  },
+  {
+    "key": "peanuts",
+    "fineliId": 378,
+    "names": {
+      "fi": "Maapähkinät",
+      "sv": "Jordnötter",
+      "en": "Peanuts"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [
+      "peanuts"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "almonds",
+    "fineliId": 379,
+    "names": {
+      "fi": "Mantelit",
+      "sv": "Mandlar",
+      "en": "Almonds"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [
+      "nuts"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "walnuts",
+    "fineliId": 376,
+    "names": {
+      "fi": "Saksanpähkinät",
+      "sv": "Valnötter",
+      "en": "Walnuts"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [
+      "nuts"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "sunflower-seeds",
+    "fineliId": 11212,
+    "names": {
+      "fi": "Auringonkukansiemenet, kuoritut",
+      "sv": "Solrosfrön, skalade",
+      "en": "Sunflower seeds, shelled"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "allowPeeled": "Sunflower seeds are sold shelled; the shelled weight is the weight bought."
+  },
+  {
+    "key": "dates",
+    "fineliId": 28937,
+    "names": {
+      "fi": "Taatelit, kuivatut",
+      "sv": "Dadlar, torkade",
+      "en": "Dates, dried"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "nutrientBasis": "asWeighed"
+  },
+  {
+    "key": "coconut-milk",
+    "fineliId": 29014,
+    "names": {
+      "fi": "Kookosmaito",
+      "sv": "Kokosmjölk",
+      "en": "Coconut milk"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "crushed-tomatoes",
+    "fineliId": 398,
+    "names": {
+      "fi": "Tomaattimurska",
+      "sv": "Krossade tomater",
+      "en": "Crushed tomatoes"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "garlic",
+    "fineliId": 393,
+    "names": {
+      "fi": "Valkosipuli",
+      "sv": "Vitlök",
+      "en": "Garlic"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "spinach",
+    "fineliId": 33456,
+    "names": {
+      "fi": "Pinaatti",
+      "sv": "Spenat",
+      "en": "Spinach"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "bell-pepper",
+    "fineliId": 386,
+    "names": {
+      "fi": "Paprika, punainen",
+      "sv": "Paprika, röd",
+      "en": "Red bell pepper"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "broccoli",
+    "fineliId": 324,
+    "names": {
+      "fi": "Parsakaali",
+      "sv": "Broccoli",
+      "en": "Broccoli"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "mushrooms",
+    "fineliId": 345,
+    "names": {
+      "fi": "Herkkusienet",
+      "sv": "Champinjoner",
+      "en": "Mushrooms"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "orange",
+    "fineliId": 28924,
+    "names": {
+      "fi": "Appelsiini",
+      "sv": "Apelsin",
+      "en": "Orange"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 200,
+      "names": {
+        "fi": "appelsiini",
+        "sv": "apelsin",
+        "en": "orange"
+      }
+    },
+    "nutrientBasis": "asWeighed"
+  },
+  {
+    "key": "pear",
+    "fineliId": 28917,
+    "names": {
+      "fi": "Päärynä",
+      "sv": "Päron",
+      "en": "Pear"
+    },
+    "section": "produce",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true,
+    "piece": {
+      "grams": 180,
+      "names": {
+        "fi": "päärynä",
+        "sv": "päron",
+        "en": "pear"
+      }
+    },
+    "nutrientBasis": "asWeighed"
+  },
+  {
+    "key": "skyr",
+    "fineliId": 34585,
+    "names": {
+      "fi": "Skyr, maustamaton",
+      "sv": "Skyr, naturell",
+      "en": "Skyr, plain"
+    },
+    "section": "dairyEggs",
+    "staple": false,
+    "allergens": [
+      "milk"
+    ],
+    "vegan": false,
+    "vegetarian": true
+  },
+  {
+    "key": "light-cheese",
+    "fineliId": 644,
+    "names": {
+      "fi": "Juusto, kevyt, 10 % rasvaa",
+      "sv": "Ost, lätt, 10 % fett",
+      "en": "Cheese, light, 10% fat"
+    },
+    "section": "dairyEggs",
+    "staple": false,
+    "allergens": [
+      "milk"
+    ],
+    "vegan": false,
+    "vegetarian": true
+  },
+  {
+    "key": "smoked-ham",
+    "fineliId": 775,
+    "names": {
+      "fi": "Kinkkuleike, saunapalvi",
+      "sv": "Skinkpålägg, basturökt",
+      "en": "Ham, smoked, sliced"
+    },
+    "section": "meatFish",
+    "staple": false,
+    "allergens": [],
+    "vegan": false,
+    "vegetarian": false
+  },
+  {
+    "key": "tuna",
+    "fineliId": 11067,
+    "names": {
+      "fi": "Tonnikala vedessä, säilyke",
+      "sv": "Tonfisk i vatten, konserv",
+      "en": "Tuna in water, canned"
+    },
+    "section": "meatFish",
+    "staple": false,
+    "allergens": [
+      "fish"
+    ],
+    "vegan": false,
+    "vegetarian": false
+  },
+  {
+    "key": "turkey-breast",
+    "fineliId": 11551,
+    "names": {
+      "fi": "Kalkkunan rintafilee",
+      "sv": "Kalkonbröstfilé",
+      "en": "Turkey breast fillet"
+    },
+    "section": "meatFish",
+    "staple": false,
+    "allergens": [],
+    "vegan": false,
+    "vegetarian": false
+  },
+  {
+    "key": "saithe",
+    "fineliId": 826,
+    "names": {
+      "fi": "Seiti, pakaste",
+      "sv": "Gråsej, fryst",
+      "en": "Saithe, frozen"
+    },
+    "section": "frozen",
+    "staple": false,
+    "allergens": [
+      "fish"
+    ],
+    "vegan": false,
+    "vegetarian": false
   }
 ]
