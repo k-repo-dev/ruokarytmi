@@ -1,0 +1,58 @@
+{
+  "id": "soy-berry-shake",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Marjainen soijapirtelö",
+    "sv": "Bärshake med sojadryck",
+    "en": "Berry soy shake"
+  },
+  "steps": {
+    "fi": [
+      "Soseuta soijajuoma, mustikat, kaurahiutaleet ja soijaproteiini tasaiseksi."
+    ],
+    "sv": [
+      "Mixa sojadryck, blåbär, havregryn och sojaprotein slätt."
+    ],
+    "en": [
+      "Blend the soy drink, blueberries, oat flakes and soy protein until smooth."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "soy-drink",
+      "role": "protein",
+      "minG": 150,
+      "baseG": 250,
+      "maxG": 400
+    },
+    {
+      "key": "blueberries",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "oat-flakes",
+      "role": "carb",
+      "minG": 0,
+      "baseG": 15,
+      "maxG": 40
+    },
+    {
+      "key": "soy-protein",
+      "role": "protein",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 25
+    }
+  ],
+  "source": "library"
+}

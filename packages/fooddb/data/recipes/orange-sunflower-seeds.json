@@ -1,0 +1,44 @@
+{
+  "id": "orange-sunflower-seeds",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Appelsiini ja auringonkukansiemenet",
+    "sv": "Apelsin och solrosfrön",
+    "en": "Orange and sunflower seeds"
+  },
+  "steps": {
+    "fi": [
+      "Kuori appelsiini ja jaa lohkoiksi. Tarjoa auringonkukansiementen kanssa."
+    ],
+    "sv": [
+      "Skala apelsinen och dela den i klyftor. Servera med solrosfröna."
+    ],
+    "en": [
+      "Peel and segment the orange. Serve with the sunflower seeds."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "orange",
+      "role": "carb",
+      "minG": 100,
+      "baseG": 150,
+      "maxG": 300
+    },
+    {
+      "key": "sunflower-seeds",
+      "role": "protein",
+      "minG": 10,
+      "baseG": 20,
+      "maxG": 40
+    }
+  ],
+  "source": "library"
+}

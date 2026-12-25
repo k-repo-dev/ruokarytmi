@@ -1,0 +1,68 @@
+{
+  "id": "overnight-oats-peanuts",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Yön yli -kaura banaanilla ja maapähkinöillä",
+    "sv": "Övernattshavre med banan och jordnötter",
+    "en": "Overnight oats with banana and peanuts"
+  },
+  "steps": {
+    "fi": [
+      "Sekoita kaurahiutaleet, soijajuoma ja soijaproteiini purkissa ja anna seistä jääkaapissa yön yli.",
+      "Lisää aamulla pinnalle banaaniviipaleet ja rouhitut maapähkinät."
+    ],
+    "sv": [
+      "Blanda havregryn, sojadryck och sojaprotein i en burk och låt stå i kylen över natten.",
+      "Toppa på morgonen med skivad banan och hackade jordnötter."
+    ],
+    "en": [
+      "Mix the oat flakes, soy drink and soy protein in a jar and leave in the fridge overnight.",
+      "In the morning, top with sliced banana and chopped peanuts."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "oat-flakes",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 150
+    },
+    {
+      "key": "soy-drink",
+      "role": "protein",
+      "minG": 150,
+      "baseG": 200,
+      "maxG": 350
+    },
+    {
+      "key": "soy-protein",
+      "role": "protein",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 30
+    },
+    {
+      "key": "banana",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "peanuts",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 15,
+      "maxG": 35
+    }
+  ],
+  "source": "library"
+}

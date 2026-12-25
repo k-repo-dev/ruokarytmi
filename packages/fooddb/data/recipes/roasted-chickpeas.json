@@ -1,0 +1,51 @@
+{
+  "id": "roasted-chickpeas",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Paahdetut kikherneet",
+    "sv": "Rostade kikärtor",
+    "en": "Roasted chickpeas"
+  },
+  "steps": {
+    "fi": [
+      "Liota kikherneitä yön yli ja keitä niitä 45 minuuttia. Valuta ja kuivaa.",
+      "Sekoita öljyyn ja suolaan ja paahda 200 asteessa 25–30 minuuttia rapeiksi. Tee kerralla useamman päivän annos."
+    ],
+    "sv": [
+      "Blötlägg kikärtorna över natten och koka dem i 45 minuter. Låt rinna av och torka dem.",
+      "Vänd dem i oljan och saltet och rosta i 200 grader i 25–30 minuter tills de är krispiga. Gör en sats för flera dagar."
+    ],
+    "en": [
+      "Soak the chickpeas overnight and boil them for 45 minutes. Drain and pat dry.",
+      "Toss with the oil and salt and roast at 200 °C for 25–30 minutes, until crisp. Make a batch for several days."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "chickpeas",
+      "role": "protein",
+      "minG": 30,
+      "baseG": 50,
+      "maxG": 90
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 10
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

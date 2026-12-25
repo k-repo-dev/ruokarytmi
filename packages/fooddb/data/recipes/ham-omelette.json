@@ -1,0 +1,76 @@
+{
+  "id": "ham-omelette",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Kinkku-paprikamunakas ja ruisleipä",
+    "sv": "Omelett med skinka och paprika samt rågbröd",
+    "en": "Ham and pepper omelette with rye bread"
+  },
+  "steps": {
+    "fi": [
+      "Vatkaa kananmunat ripauksen suolaa kanssa. Kuutioi kinkku ja paprika.",
+      "Paista paprikaa öljyssä 2 minuuttia, lisää kinkku ja kaada joukkoon munat.",
+      "Kypsennä miedolla lämmöllä, kunnes munakas hyytyy. Tarjoa ruisleivän kanssa."
+    ],
+    "sv": [
+      "Vispa äggen med en nypa salt. Tärna skinkan och paprikan.",
+      "Stek paprikan i oljan i 2 minuter, tillsätt skinkan och häll i äggen.",
+      "Låt stelna på låg värme. Servera med rågbrödet."
+    ],
+    "en": [
+      "Whisk the eggs with a pinch of salt. Dice the ham and bell pepper.",
+      "Fry the pepper in the oil for 2 minutes, add the ham and pour in the eggs.",
+      "Cook on low heat until set. Serve with the rye bread."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "eggs",
+      "role": "fixed",
+      "pieces": [
+        2,
+        3
+      ]
+    },
+    {
+      "key": "smoked-ham",
+      "role": "protein",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 120
+    },
+    {
+      "key": "rye-bread",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 200
+    },
+    {
+      "key": "bell-pepper",
+      "role": "fixed",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 100
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 10
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "ham-cheese-rye",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Ruisleipää kinkun ja juuston kanssa",
+    "sv": "Rågbröd med skinka och ost",
+    "en": "Rye bread with ham and cheese"
+  },
+  "steps": {
+    "fi": [
+      "Lisää ruisleivän päälle juusto ja kinkku.",
+      "Tarjoa kurkku- ja tomaattiviipaleiden kanssa."
+    ],
+    "sv": [
+      "Lägg osten och skinkan på rågbrödet.",
+      "Servera med skivad gurka och tomat."
+    ],
+    "en": [
+      "Top the rye bread with the cheese and ham.",
+      "Serve with sliced cucumber and tomato."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "rye-bread",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 200
+    },
+    {
+      "key": "smoked-ham",
+      "role": "protein",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 150
+    },
+    {
+      "key": "light-cheese",
+      "role": "protein",
+      "minG": 0,
+      "baseG": 20,
+      "maxG": 50
+    },
+    {
+      "key": "cucumber",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "tomato",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    }
+  ],
+  "source": "library"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "barley-porridge-apple",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Ohrapuuro omenalla ja saksanpähkinöillä",
+    "sv": "Korngröt med äpple och valnötter",
+    "en": "Barley porridge with apple and walnuts"
+  },
+  "steps": {
+    "fi": [
+      "Kuumenna soijajuoma ja ohrahiutaleet kiehuvaksi ja keitä 5 minuuttia sekoittaen.",
+      "Sekoita joukkoon soijaproteiini. Lisää pinnalle omenakuutiot ja rouhitut saksanpähkinät."
+    ],
+    "sv": [
+      "Koka upp sojadrycken och kornflingorna och låt sjuda i 5 minuter under omrörning.",
+      "Rör ner sojaproteinet. Toppa med tärnat äpple och hackade valnötter."
+    ],
+    "en": [
+      "Bring the soy drink and barley flakes to a boil and simmer for 5 minutes, stirring.",
+      "Stir in the soy protein. Top with the diced apple and chopped walnuts."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "barley-flakes",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 150
+    },
+    {
+      "key": "soy-drink",
+      "role": "protein",
+      "minG": 150,
+      "baseG": 250,
+      "maxG": 400
+    },
+    {
+      "key": "soy-protein",
+      "role": "protein",
+      "minG": 0,
+      "baseG": 15,
+      "maxG": 40
+    },
+    {
+      "key": "apple",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 200
+    },
+    {
+      "key": "walnuts",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 25
+    }
+  ],
+  "source": "library"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "eggs-cottage-rye",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Keitetyt kananmunat, raejuusto ja ruisleipä",
+    "sv": "Kokta ägg, keso och rågbröd",
+    "en": "Boiled eggs, cottage cheese and rye bread"
+  },
+  "steps": {
+    "fi": [
+      "Keitä kananmunia 8 minuuttia ja jäähdytä ne kylmässä vedessä.",
+      "Tarjoa ruisleivän, raejuuston ja kurkkuviipaleiden kanssa."
+    ],
+    "sv": [
+      "Koka äggen i 8 minuter och kyl dem i kallt vatten.",
+      "Servera med rågbröd, keso och skivad gurka."
+    ],
+    "en": [
+      "Boil the eggs for 8 minutes and cool them in cold water.",
+      "Serve with the rye bread, cottage cheese and sliced cucumber."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "eggs",
+      "role": "fixed",
+      "pieces": [
+        2,
+        3
+      ]
+    },
+    {
+      "key": "rye-bread",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 200
+    },
+    {
+      "key": "cottage-cheese",
+      "role": "protein",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 250
+    },
+    {
+      "key": "cucumber",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    }
+  ],
+  "source": "library"
+}

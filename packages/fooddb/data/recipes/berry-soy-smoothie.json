@@ -1,0 +1,65 @@
+{
+  "id": "berry-soy-smoothie",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Marja-banaanismoothie soijajuomasta",
+    "sv": "Bär- och banansmoothie med sojadryck",
+    "en": "Berry and banana soy smoothie"
+  },
+  "steps": {
+    "fi": [
+      "Soseuta soijajuoma, banaani, mustikat, kaurahiutaleet ja soijaproteiini tasaiseksi."
+    ],
+    "sv": [
+      "Mixa sojadryck, banan, blåbär, havregryn och sojaprotein slätt."
+    ],
+    "en": [
+      "Blend the soy drink, banana, blueberries, oat flakes and soy protein until smooth."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "soy-drink",
+      "role": "protein",
+      "minG": 200,
+      "baseG": 300,
+      "maxG": 500
+    },
+    {
+      "key": "banana",
+      "role": "carb",
+      "minG": 60,
+      "baseG": 120,
+      "maxG": 200
+    },
+    {
+      "key": "blueberries",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 200
+    },
+    {
+      "key": "oat-flakes",
+      "role": "carb",
+      "minG": 0,
+      "baseG": 20,
+      "maxG": 60
+    },
+    {
+      "key": "soy-protein",
+      "role": "protein",
+      "minG": 10,
+      "baseG": 25,
+      "maxG": 50
+    }
+  ],
+  "source": "library"
+}

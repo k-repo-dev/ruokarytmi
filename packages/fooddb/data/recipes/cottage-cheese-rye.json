@@ -1,0 +1,51 @@
+{
+  "id": "cottage-cheese-rye",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Ruisleipää raejuuston ja kurkun kanssa",
+    "sv": "Rågbröd med keso och gurka",
+    "en": "Rye bread with cottage cheese and cucumber"
+  },
+  "steps": {
+    "fi": [
+      "Lisää ruisleivän päälle raejuusto ja kurkkuviipaleet."
+    ],
+    "sv": [
+      "Lägg keso och skivad gurka på rågbrödet."
+    ],
+    "en": [
+      "Top the rye bread with the cottage cheese and sliced cucumber."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "rye-bread",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 30,
+      "maxG": 60
+    },
+    {
+      "key": "cottage-cheese",
+      "role": "protein",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 200
+    },
+    {
+      "key": "cucumber",
+      "role": "fixed",
+      "minG": 30,
+      "baseG": 50,
+      "maxG": 100
+    }
+  ],
+  "source": "library"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "banana-almonds",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Banaani ja mantelit",
+    "sv": "Banan och mandlar",
+    "en": "Banana and almonds"
+  },
+  "steps": {
+    "fi": [
+      "Tarjoa banaani mantelien kanssa."
+    ],
+    "sv": [
+      "Servera bananen med mandlarna."
+    ],
+    "en": [
+      "Serve the banana with the almonds."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "banana",
+      "role": "carb",
+      "minG": 60,
+      "baseG": 100,
+      "maxG": 250
+    },
+    {
+      "key": "almonds",
+      "role": "protein",
+      "minG": 10,
+      "baseG": 15,
+      "maxG": 35
+    }
+  ],
+  "source": "library"
+}

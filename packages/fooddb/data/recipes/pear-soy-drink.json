@@ -1,0 +1,51 @@
+{
+  "id": "pear-soy-drink",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Päärynä ja lasillinen soijajuomaa",
+    "sv": "Päron och ett glas sojadryck",
+    "en": "Pear and a glass of soy drink"
+  },
+  "steps": {
+    "fi": [
+      "Tarjoa päärynä lasillisen soijajuomaa kanssa."
+    ],
+    "sv": [
+      "Servera päronet med ett glas sojadryck."
+    ],
+    "en": [
+      "Serve the pear with a glass of soy drink."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "pear",
+      "role": "carb",
+      "minG": 100,
+      "baseG": 150,
+      "maxG": 300
+    },
+    {
+      "key": "soy-drink",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 250,
+      "maxG": 400
+    },
+    {
+      "key": "soy-protein",
+      "role": "protein",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 25
+    }
+  ],
+  "source": "library"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "quark-oats-berries",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Rahkaa kauran, marjojen ja mantelien kera",
+    "sv": "Kvarg med havre, bär och mandlar",
+    "en": "Quark with oats, berries and almonds"
+  },
+  "steps": {
+    "fi": [
+      "Lusikoi rahka kulhoon ja sekoita joukkoon hunaja.",
+      "Lisää pinnalle kaurahiutaleet, mustikat ja rouhitut mantelit."
+    ],
+    "sv": [
+      "Lägg kvargen i en skål och rör ner honungen.",
+      "Toppa med havregryn, blåbär och hackade mandlar."
+    ],
+    "en": [
+      "Spoon the quark into a bowl and mix in the honey.",
+      "Top with the oat flakes, blueberries and chopped almonds."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "quark",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 350
+    },
+    {
+      "key": "oat-flakes",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 110
+    },
+    {
+      "key": "blueberries",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "honey",
+      "role": "fixed",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 20
+    },
+    {
+      "key": "almonds",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 25
+    }
+  ],
+  "source": "library"
+}

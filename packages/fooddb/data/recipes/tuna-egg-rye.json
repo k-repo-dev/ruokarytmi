@@ -1,0 +1,76 @@
+{
+  "id": "tuna-egg-rye",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Ruisleipää tonnikalan ja kananmunan kanssa",
+    "sv": "Rågbröd med tonfisk och ägg",
+    "en": "Rye bread with tuna and egg"
+  },
+  "steps": {
+    "fi": [
+      "Keitä kananmunia 8 minuuttia, jäähdytä ja viipaloi.",
+      "Valuta tonnikala ja mausta se mustapippurilla. Lisää ruisleivän päälle tonnikala ja kananmuna.",
+      "Tarjoa kurkku- ja tomaattiviipaleiden kanssa."
+    ],
+    "sv": [
+      "Koka äggen i 8 minuter, kyl och skiva dem.",
+      "Låt tonfisken rinna av och smaksätt med svartpeppar. Lägg tonfisk och ägg på rågbrödet.",
+      "Servera med skivad gurka och tomat."
+    ],
+    "en": [
+      "Boil the eggs for 8 minutes, cool and slice them.",
+      "Drain the tuna and season it with black pepper. Top the rye bread with the tuna and egg.",
+      "Serve with sliced cucumber and tomato."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "rye-bread",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 200
+    },
+    {
+      "key": "tuna",
+      "role": "protein",
+      "minG": 40,
+      "baseG": 80,
+      "maxG": 160
+    },
+    {
+      "key": "eggs",
+      "role": "fixed",
+      "pieces": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "cucumber",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "tomato",
+      "role": "fixed",
+      "minG": 0,
+      "baseG": 50,
+      "maxG": 100
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}
