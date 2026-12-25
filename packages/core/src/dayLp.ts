@@ -31,11 +31,18 @@ export interface DayWeights {
   carbPerG: number;
   /** Objective cost per gram of fat off target (kcal). */
   fatPerG: number;
+  /** Objective cost per gram of protein off target (kcal). */
+  proteinPerG: number;
   /** Taste weight per gram an ingredient moves from its base amount. */
   baseDistancePerG: number;
 }
 
-export const DEFAULT_WEIGHTS: DayWeights = { carbPerG: 4, fatPerG: 9, baseDistancePerG: 0.5 };
+export const DEFAULT_WEIGHTS: DayWeights = {
+  carbPerG: 4,
+  fatPerG: 9,
+  proteinPerG: 4,
+  baseDistancePerG: 0.5,
+};
 
 /** Hard limits of a day plan (D9, P3). */
 export const DAY_TOLERANCE = { kcalShare: 0.05, proteinG: 10 } as const;
@@ -65,7 +72,7 @@ const ZERO: DayTotals = { kcal: 0, proteinG: 0, fatG: 0, carbG: 0 };
 /**
  * Solves one day (P1, P3): each ranged ingredient's grams within its range, kcal within ±5% and
  * protein within ±10 g of the targets, minimising 4 × carb deviation (g) + 9 × fat deviation
- * (g) + 0.5 × total distance from the base amounts (g). Piece items are constants (count ×
+ * (g) + 4 × protein deviation (g) + 0.5 × total distance from the base amounts (g). Piece items are constants (count ×
  * piece grams × edible share); to-taste items count as 0. Throws if a piece count is missing
  * or not one of the recipe's options, or a piece ingredient has no piece weight.
  */
@@ -96,12 +103,13 @@ export function solveDay(
     }
   });
 
-  // Columns: k grams, then k distances from base, then carb and fat deviation.
+  // Columns: k grams, then k distances from base, then carb, fat and protein deviation.
   const k = vars.length;
   const dc = 2 * k;
   const df = dc + 1;
+  const dp = dc + 2;
   const row = (entries: [number, number][], op: LpConstraint["op"], rhs: number) => {
-    const coeffs = new Array<number>(2 * k + 2).fill(0);
+    const coeffs = new Array<number>(2 * k + 3).fill(0);
     for (const [j, v] of entries) coeffs[j] = (coeffs[j] ?? 0) + v;
     return { coeffs, op, rhs };
   };
@@ -121,6 +129,7 @@ export function solveDay(
       ...new Array<number>(k).fill(weights.baseDistancePerG),
       weights.carbPerG,
       weights.fatPerG,
+      weights.proteinPerG,
     ],
     constraints: [
       row(kcal, ">=", targets.kcal * (1 - kcalShare) - fixed.kcal),
@@ -131,6 +140,8 @@ export function solveDay(
       row([[dc, 1], ...carb], ">=", targets.carbG - fixed.carbG),
       row([[df, 1], ...neg(fat)], ">=", fixed.fatG - targets.fatG),
       row([[df, 1], ...fat], ">=", targets.fatG - fixed.fatG),
+      row([[dp, 1], ...neg(protein)], ">=", fixed.proteinG - targets.proteinG),
+      row([[dp, 1], ...protein], ">=", targets.proteinG - fixed.proteinG),
       ...vars.flatMap((v, j) => [
         row(
           [
@@ -152,7 +163,7 @@ export function solveDay(
     ],
     bounds: [
       ...vars.map((v) => v.bound),
-      ...new Array<LpBound>(k + 2).fill({ lower: 0, upper: Infinity }),
+      ...new Array<LpBound>(k + 3).fill({ lower: 0, upper: Infinity }),
     ],
   };
 

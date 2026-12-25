@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { type DailyTargets, solveDay } from "./dayLp";
+import { type DailyTargets, DEFAULT_WEIGHTS, solveDay } from "./dayLp";
 import type { NutritionLookup, Recipe } from "./recipe";
 
 const tags = { allergens: [], vegan: true, vegetarian: true };
@@ -32,7 +32,7 @@ const ranged = (key: string, minG: number, baseG: number, maxG: number) =>
 const targets: DailyTargets = { kcal: 1650, proteinG: 100, fatG: 50, carbG: 200 };
 
 describe("solveDay", () => {
-  test("hits fat and carbs; protein only needs to be within ±10 g, so it stays nearer base", () => {
+  test("hits every macro exactly when the ranges allow it", () => {
     const meal = recipe([
       ranged("p", 0, 80, 200),
       ranged("f", 0, 40, 100),
@@ -41,10 +41,21 @@ describe("solveDay", () => {
     const r = solveDay(targets, [{ recipe: meal, pieces: {} }], lookup);
     expect(r.status).toBe("ok");
     if (r.status !== "ok") return;
-    expect(r.grams[0]?.p).toBeCloseTo(90, 6); // base 80; the objective has no protein term
+    expect(r.grams[0]?.p).toBeCloseTo(100, 6);
     expect(r.grams[0]?.f).toBeCloseTo(50, 6);
     expect(r.grams[0]?.c).toBeCloseTo(200, 6);
-    expect(r.totals.kcal).toBeCloseTo(1610, 6);
+    expect(r.totals.kcal).toBeCloseTo(1650, 6);
+  });
+
+  test("protein weight 0 lets protein drift to the ±10 g limit, nearer base", () => {
+    const meal = recipe([
+      ranged("p", 0, 80, 200),
+      ranged("f", 0, 40, 100),
+      ranged("c", 0, 150, 300),
+    ]);
+    const weights = { ...DEFAULT_WEIGHTS, proteinPerG: 0 };
+    const r = solveDay(targets, [{ recipe: meal, pieces: {} }], lookup, weights);
+    expect(r.status === "ok" && r.grams[0]?.p).toBeCloseTo(90, 6);
   });
 
   test("stays at the base amounts when they already hit the targets", () => {

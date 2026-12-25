@@ -17,6 +17,8 @@ test("the mockup day (case A, 4 recipes) solves ok within the tolerances", () =>
     caseA.kcal * DAY_TOLERANCE.kcalShare,
   );
   expect(Math.abs(r.totals.proteinG - caseA.proteinG)).toBeLessThanOrEqual(DAY_TOLERANCE.proteinG);
+  // Protein is in the objective (P3, revised 25 Dec): closer than the −9 g it reached without.
+  expect(Math.abs(r.totals.proteinG - caseA.proteinG)).toBeLessThan(9);
   meals.forEach(({ recipe }, m) => {
     for (const ing of recipe.ingredients) {
       if (!("minG" in ing)) continue;
