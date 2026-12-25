@@ -142,6 +142,12 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Planner (#12): batch cooking pins day 1/3/5 dinners (exact grams and pieces) on days 2/4/6;
     pinned uses count toward the cap. Dates are `startDate` + 0–6 days in UTC; an invalid
     YYYY-MM-DD throws. `mulberry32(1)` starts 0.6270739405881613 (the reference output).
+  - Swap (#13): meals are identified by index in the day. Locked, eaten and batch-linked
+    (`batchWith`) meals enter the LP pinned and come back as the same object. A locked or eaten
+    meal can't be swapped; a recipe outside the slot or the exclusions throws (D8).
+  - Swap (#13): `swapCandidates` skips the current recipe and ignores the weekly variety cap. If
+    any candidate is on target, only on-target ones (lowest objective first); else all by
+    smallest gap. Swapping one meal of a batch pair unlinks both; the partner keeps its amounts.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
