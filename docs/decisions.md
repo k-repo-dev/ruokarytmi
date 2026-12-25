@@ -27,7 +27,7 @@ Every decision the issues refer to, as agreed during planning on 19–20 Decembe
 | F1–F4   | Manual zip → committed JSON; 7 nutrients + alcohol; FOOD-type ingredients only; curated short names                                                                                           |
 | F5      | kcal from Fineli grams with EU factors                                                                                                                                                        |
 | F6–F7   | Grams internally; shopping adds the inedible part back; as-bought entries (F7b)                                                                                                               |
-| F8      | Manual EU-14 and diet tags, THL flags as cross-check; AI limited to tagged IDs                                                                                                                |
+| F8      | Manual EU-14 and diet tags, THL flags as cross-check; AI limited to tagged IDs; over-tags and diet tags on THL-unflagged foods go to review (revised 25 Dec)                                  |
 | F9–F12  | Attribution line; lazy static JSON; fixture tests; no-data foods as 0 kcal “to taste”                                                                                                         |
 | P1–P3   | Per-ingredient ranges with roles; 3–5 slots; hard tolerances, then minimise deviation and distance from base                                                                                  |
 | P4      | Own simplex, mature solver as test reference                                                                                                                                                  |

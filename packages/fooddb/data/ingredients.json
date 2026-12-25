@@ -9,7 +9,9 @@
     },
     "section": "breadDry",
     "staple": false,
-    "allergens": [],
+    "allergens": [
+      "gluten"
+    ],
     "vegan": true,
     "vegetarian": true
   },

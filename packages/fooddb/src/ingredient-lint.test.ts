@@ -54,9 +54,8 @@ describe("lintCatalog", () => {
   });
 
   test("a no-data food (cinnamon, 11184) only as a staple (F12)", () => {
-    // No data also means no THL diet flags, so a vegan tag would fail the THL check (see PR).
-    expect(rules({ fineliId: 11184, ...plain })).toEqual(["no-data"]);
-    expect(rules({ fineliId: 11184, ...plain, staple: true })).toEqual([]);
+    expect(rules({ fineliId: 11184 })).toEqual(["no-data"]);
+    expect(rules({ fineliId: 11184, staple: true })).toEqual([]);
   });
 
   test.each([
@@ -72,12 +71,14 @@ describe("lintCatalog", () => {
   test("THL cross-check fails only on contradictions", () => {
     expect(rules({ fineliId: 622 })).toEqual(["thl-vegan"]); // quark tagged vegan
     expect(rules({ fineliId: 11565, allowPeeled: "x", vegan: false })).toEqual(["thl-vegetarian"]);
-    expect(rules({ allergens: ["milk"] })).toEqual(["thl-allergen"]); // rice is MILKFREE
-    expect(rules({ allergens: ["gluten", "soy", "eggs"] })).toEqual([
-      "thl-allergen",
-      "thl-allergen",
-      "thl-allergen",
-    ]);
+  });
+
+  test("over-tagging an allergen THL flags as absent does not fail", () => {
+    expect(rules({ allergens: ["milk", "gluten", "soy", "eggs"] })).toEqual([]); // rice
+  });
+
+  test("a food with no THL flags at all (cinnamon, 11184) does not fail the diet tags", () => {
+    expect(rules({ fineliId: 11184, staple: true })).toEqual([]); // tagged vegan and vegetarian
   });
 });
 
@@ -95,6 +96,20 @@ describe("reviewNotes", () => {
     expect(notes(plain)).toEqual([
       "not tagged vegan, but THL flags VEGAN",
       "not tagged vegetarian, but THL flags it vegetarian",
+    ]);
+  });
+
+  test("an allergen tagged where THL flags it free (oats tagged gluten)", () => {
+    expect(notes({ fineliId: 153, allergens: ["gluten"] })).toEqual([
+      "tagged gluten, but THL flags GLUTFREE",
+    ]);
+  });
+
+  test("a diet tag on a food THL gives no flags", () => {
+    const diet = notes({ fineliId: 11184, staple: true }).filter((m) => m.includes("diet flags"));
+    expect(diet).toEqual([
+      "tagged vegan; THL has no diet flags for this food",
+      "tagged vegetarian; THL has no diet flags for this food",
     ]);
   });
 

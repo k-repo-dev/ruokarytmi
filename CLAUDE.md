@@ -97,10 +97,14 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Ingredients (#8): a Fineli name with "WITHOUT SKIN", "WITHOUT SHELL", "KUORITTU" or
     "KUORETON" needs `allowPeeled` (F7b); EU-factor kcal must be within ±2% of Fineli's
     energy unless `energyNote` says why.
-  - Ingredients (#8): the THL check fails only on contradictions (vegan without `VEGAN`;
-    vegetarian without `VEGAN`/`LACOVEGE`/`LACVEGE`; milk, eggs, gluten or soy tagged where
-    THL flags it free). Unconfirmed tags go to `packages/fooddb/ingredients-review.md`,
-    which a test keeps up to date.
+  - Ingredients (#8): the THL check fails only on vegan without `VEGAN` and vegetarian
+    without `VEGAN`/`LACOVEGE`/`LACVEGE`, and only when the food has some THL flags; a food
+    with an empty `specdiet` (cinnamon, 11184) never fails it (revised 25 Dec).
+  - Ingredients (#8): tagging milk, eggs, gluten or soy where THL flags it free doesn't fail:
+    over-tagging is the safe direction (oats are tagged gluten despite `GLUTFREE`).
+  - Ingredients (#8): `packages/fooddb/ingredients-review.md`, which a test keeps up to date,
+    lists the tags THL doesn't confirm: untagged allergens without a free-of flag, over-tagged
+    allergens, untagged vegan/vegetarian THL confirms, and diet tags on a food with no flags.
 
 ## Ground rules
 
