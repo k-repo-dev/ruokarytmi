@@ -239,3 +239,80 @@ describe("solveLp: bounds and equality rows", () => {
     expect(r).toEqual({ status: "infeasible" });
   });
 });
+
+describe("solveLp: hand-checked cases", () => {
+  test("textbook: Wyndor Glass (Hillier and Lieberman) → x = 2, y = 6, profit 36", () => {
+    // max 3x + 5y s.t. x <= 4, 2y <= 12, 3x + 2y <= 18
+    const r = solveLp({
+      objective: [-3, -5],
+      constraints: [
+        { coeffs: [1, 0], op: "<=", rhs: 4 },
+        { coeffs: [0, 2], op: "<=", rhs: 12 },
+        { coeffs: [3, 2], op: "<=", rhs: 18 },
+      ],
+      bounds: free(2),
+    });
+    expect(r).toMatchObject({ status: "optimal", x: [2, 6], objective: -36 });
+  });
+
+  test("equality-constrained: x + y + z = 10, x − y = 2 → (6, 4, 0), 14", () => {
+    // min x + 2y + 3z; on the rows, objective = 14 + 1.5z, so z = 0
+    const r = solveLp({
+      objective: [1, 2, 3],
+      constraints: [
+        { coeffs: [1, 1, 1], op: "=", rhs: 10 },
+        { coeffs: [1, -1, 0], op: "=", rhs: 2 },
+      ],
+      bounds: free(3),
+    });
+    expect(r.status).toBe("optimal");
+    if (r.status !== "optimal") return;
+    expect(r.objective).toBeCloseTo(14, 9);
+    r.x.forEach((v, j) => {
+      expect(v).toBeCloseTo([6, 4, 0][j] ?? NaN, 9);
+    });
+  });
+
+  test("infeasible: x + y <= 1 and x + y >= 3", () => {
+    const r = solveLp({
+      objective: [1, 1],
+      constraints: [
+        { coeffs: [1, 1], op: "<=", rhs: 1 },
+        { coeffs: [1, 1], op: ">=", rhs: 3 },
+      ],
+      bounds: free(2),
+    });
+    expect(r).toEqual({ status: "infeasible" });
+  });
+
+  test("unbounded: min −x − y with |x − y| <= 1", () => {
+    const r = solveLp({
+      objective: [-1, -1],
+      constraints: [
+        { coeffs: [1, -1], op: "<=", rhs: 1 },
+        { coeffs: [-1, 1], op: "<=", rhs: 1 },
+      ],
+      bounds: free(2),
+    });
+    expect(r).toEqual({ status: "unbounded" });
+  });
+
+  test("Beale's cycling example (1955) terminates at −1/20", () => {
+    // min −3/4 x4 + 150 x5 − 1/50 x6 + 6 x7; the largest-coefficient rule cycles on it
+    const r = solveLp({
+      objective: [-3 / 4, 150, -1 / 50, 6],
+      constraints: [
+        { coeffs: [1 / 4, -60, -1 / 25, 9], op: "<=", rhs: 0 },
+        { coeffs: [1 / 2, -90, -1 / 50, 3], op: "<=", rhs: 0 },
+        { coeffs: [0, 0, 1, 0], op: "<=", rhs: 1 },
+      ],
+      bounds: free(4),
+    });
+    expect(r.status).toBe("optimal");
+    if (r.status !== "optimal") return;
+    expect(r.objective).toBeCloseTo(-1 / 20, 12);
+    r.x.forEach((v, j) => {
+      expect(v).toBeCloseTo([1 / 25, 0, 1, 0][j] ?? NaN, 12);
+    });
+  });
+});
