@@ -1,5 +1,12 @@
 import { describe, expect, test } from "vitest";
-import { type Recipe, RecipeSchema, unknownKeys } from "./recipe";
+import {
+  type IngredientTags,
+  type NutritionLookup,
+  type Recipe,
+  RecipeSchema,
+  recipeTags,
+  unknownKeys,
+} from "./recipe";
 
 const oats: Recipe = {
   id: "overnight-oats",
@@ -68,4 +75,49 @@ describe("RecipeSchema", () => {
 test("unknownKeys lists the keys the catalog lacks", () => {
   const catalog = new Set(["oat-flakes", "salt"]);
   expect(unknownKeys(oats, (k) => catalog.has(k))).toEqual(["eggs"]);
+});
+
+describe("recipeTags", () => {
+  const tags = {
+    "oat-flakes": { allergens: ["gluten"], vegan: true, vegetarian: true },
+    eggs: { allergens: ["eggs"], vegan: false, vegetarian: true },
+    salt: { allergens: [], vegan: true, vegetarian: true },
+    mustard: { allergens: ["mustard"], vegan: true, vegetarian: true },
+    ham: { allergens: [], vegan: false, vegetarian: false },
+  } satisfies Record<string, IngredientTags>;
+  const lookup: NutritionLookup = (key) => {
+    const t = (tags as Record<string, IngredientTags | undefined>)[key];
+    if (!t) throw new Error(`unknown key ${key}`);
+    return { kcalPerG: 0, proteinPerG: 0, fatPerG: 0, carbPerG: 0, tags: t, ediblePct: 100 };
+  };
+  const withKeys = (...keys: string[]): Recipe => ({
+    ...oats,
+    ingredients: keys.map((key) => ({ key, role: "toTaste" })),
+  });
+
+  test("allergens are the union, in ALLERGENS order", () => {
+    expect(recipeTags(withKeys("eggs", "oat-flakes", "eggs"), lookup).allergens).toEqual([
+      "gluten",
+      "eggs",
+    ]);
+  });
+
+  test("a to-taste ingredient's allergens count", () => {
+    expect(recipeTags(withKeys("salt", "mustard"), lookup)).toEqual({
+      allergens: ["mustard"],
+      vegan: true,
+      vegetarian: true,
+    });
+  });
+
+  test("vegan and vegetarian only if every ingredient is", () => {
+    expect(recipeTags(withKeys("oat-flakes", "eggs"), lookup)).toMatchObject({
+      vegan: false,
+      vegetarian: true,
+    });
+    expect(recipeTags(withKeys("oat-flakes", "ham"), lookup)).toMatchObject({
+      vegan: false,
+      vegetarian: false,
+    });
+  });
 });

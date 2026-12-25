@@ -126,3 +126,17 @@ export const RecipeSchema: z.ZodType<Recipe> = z
 export function unknownKeys(recipe: Recipe, known: (key: string) => boolean): string[] {
   return recipe.ingredients.map((i) => i.key).filter((k) => !known(k));
 }
+
+/**
+ * A recipe's tags (R1): every allergen of every ingredient, to-taste ones included, in
+ * `ALLERGENS` order; vegan or vegetarian only if every ingredient is.
+ */
+export function recipeTags(recipe: Recipe, lookup: NutritionLookup): IngredientTags {
+  const tags = recipe.ingredients.map((i) => lookup(i.key).tags);
+  const present = new Set(tags.flatMap((t) => t.allergens));
+  return {
+    allergens: ALLERGENS.filter((a) => present.has(a)),
+    vegan: tags.every((t) => t.vegan),
+    vegetarian: tags.every((t) => t.vegetarian),
+  };
+}
