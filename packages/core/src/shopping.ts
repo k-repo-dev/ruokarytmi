@@ -1,4 +1,16 @@
 import type { WeekPlan } from "./planner";
+import type { Recipe } from "./recipe";
+
+/** Shopping-list sections, in store order (L4). */
+export const STORE_SECTIONS = [
+  "produce",
+  "meatFish",
+  "dairyEggs",
+  "breadDry",
+  "frozen",
+  "other",
+] as const;
+export type StoreSection = (typeof STORE_SECTIONS)[number];
 
 /** A date range, both ends included, as YYYY-MM-DD. */
 export interface DateRange {
@@ -73,4 +85,73 @@ export function boughtAmount(key: string, eaten: EatenAmount, facts: ShoppingFac
   // The tolerance keeps float noise (264 / 0.88 = 300.00000000000006) from adding a step.
   const grams = Math.max(0, Math.ceil(asBought / BUY_STEP_G - 1e-9) * BUY_STEP_G);
   return eaten.pieces > 0 ? { grams, pieces: eaten.pieces } : { grams };
+}
+
+/** Shopping data of a catalog ingredient, with its store section and whether it is a staple (L3). */
+export interface CatalogFacts extends ShoppingFacts {
+  section: StoreSection;
+  staple: boolean;
+}
+
+/** Shopping data per ingredient key; throws on a key that is not in the catalog. */
+export type CatalogLookup = (key: string) => CatalogFacts;
+
+export interface ShoppingItem extends BoughtAmount {
+  key: string;
+}
+
+export interface ShoppingList {
+  /** Non-empty sections in store order; items sorted by key (the UI re-sorts by name). */
+  sections: { section: StoreSection; items: ShoppingItem[] }[];
+  /** Staples and to-taste ingredients, sorted by key, without amounts (L3). */
+  pantry: string[];
+}
+
+/**
+ * The shopping list for the plan's days in `range`, both ends included (L1–L4): amounts as
+ * bought by store section, and the pantry. `recipes` supply the to-taste ingredients, which the
+ * plan doesn't store. A to-taste key that is also bought with an amount is listed only as an
+ * item. Throws on an invalid date, an unknown recipe id or an unknown ingredient key.
+ */
+export function buildShoppingList(
+  plan: WeekPlan,
+  range: DateRange,
+  recipes: Recipe[],
+  lookup: CatalogLookup,
+): ShoppingList {
+  const eaten = eatenAmounts(plan, range);
+  const byId = new Map(recipes.map((r) => [r.id, r]));
+  const pantry = new Set<string>();
+  for (const day of plan.days) {
+    if (day.date < range.from || day.date > range.to) continue;
+    for (const meal of day.meals) {
+      const recipe = byId.get(meal.recipeId);
+      if (!recipe) throw new Error(`unknown recipe ${meal.recipeId}`);
+      for (const ing of recipe.ingredients) {
+        if (ing.role === "toTaste" && !eaten.has(ing.key)) pantry.add(ing.key);
+      }
+    }
+  }
+  const bySection = new Map<StoreSection, ShoppingItem[]>();
+  for (const [key, amount] of eaten) {
+    const facts = lookup(key);
+    if (facts.staple) {
+      pantry.add(key);
+      continue;
+    }
+    const bought = boughtAmount(key, amount, facts);
+    if (bought.grams === 0 && bought.pieces === undefined) continue;
+    const items = bySection.get(facts.section) ?? [];
+    items.push({ key, ...bought });
+    bySection.set(facts.section, items);
+  }
+  for (const key of pantry) lookup(key);
+  const byKey = (a: { key: string }, b: { key: string }) => (a.key < b.key ? -1 : 1);
+  return {
+    sections: STORE_SECTIONS.flatMap((section) => {
+      const items = bySection.get(section);
+      return items ? [{ section, items: items.sort(byKey) }] : [];
+    }),
+    pantry: [...pantry].sort(),
+  };
 }

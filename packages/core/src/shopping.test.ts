@@ -1,7 +1,15 @@
 import * as fc from "fast-check";
 import { describe, expect, test } from "vitest";
 import type { DayPlan, PlannedMeal, WeekPlan } from "./planner";
-import { boughtAmount, eatenAmounts } from "./shopping";
+import type { Recipe } from "./recipe";
+import {
+  boughtAmount,
+  buildShoppingList,
+  type CatalogFacts,
+  type CatalogLookup,
+  eatenAmounts,
+  STORE_SECTIONS,
+} from "./shopping";
 
 function meal(grams: Record<string, number>, pieces: Record<string, number> = {}): PlannedMeal {
   return { slot: "dinner", recipeId: "r", grams, pieces };
@@ -135,5 +143,137 @@ describe("boughtAmount", () => {
         },
       ),
     );
+  });
+});
+
+describe("buildShoppingList", () => {
+  const facts: Record<string, CatalogFacts> = {
+    potatoes: { section: "produce", staple: false, ediblePct: 85, pieceGrams: 70 },
+    banana: { section: "produce", staple: false, ediblePct: 67, pieceGrams: 190 },
+    apple: { section: "produce", staple: false, ediblePct: 87, pieceGrams: 200 },
+    salmon: { section: "meatFish", staple: false, ediblePct: 100 },
+    quark: { section: "dairyEggs", staple: false, ediblePct: 100 },
+    eggs: { section: "dairyEggs", staple: false, ediblePct: 88, pieceGrams: 60 },
+    rice: { section: "breadDry", staple: false, ediblePct: 100 },
+    peas: { section: "frozen", staple: false, ediblePct: 100 },
+    oil: { section: "other", staple: true, ediblePct: 100 },
+    salt: { section: "other", staple: true, ediblePct: 100 },
+    dill: { section: "produce", staple: false, ediblePct: 100 },
+  };
+  const lookup: CatalogLookup = (key) => {
+    const f = facts[key];
+    if (!f) throw new Error(`unknown ingredient key ${key}`);
+    return f;
+  };
+  const recipe = (id: string, toTaste: string[]): Recipe => ({
+    id,
+    slots: ["dinner"],
+    names: { fi: id, sv: id, en: id },
+    steps: { fi: ["-"], sv: ["-"], en: ["-"] },
+    reviewed: { fi: false, sv: false, en: false },
+    ingredients: [
+      { key: "rice", role: "carb", minG: 0, baseG: 100, maxG: 200 },
+      ...toTaste.map((key) => ({ key, role: "toTaste" as const })),
+    ],
+    source: "library",
+  });
+  const recipes = [recipe("salmon-dinner", ["salt", "dill"]), recipe("plain", [])];
+  const m = (
+    recipeId: string,
+    grams: Record<string, number>,
+    pieces: Record<string, number> = {},
+  ): PlannedMeal => ({
+    slot: "dinner",
+    recipeId,
+    grams,
+    pieces,
+  });
+  const plan: WeekPlan = {
+    emptySlots: [],
+    days: [
+      day("2027-01-04", [
+        m("salmon-dinner", { salmon: 150, potatoes: 400, oil: 10, peas: 80 }),
+        m("plain", { quark: 200, rice: 0 }, { banana: 2, eggs: 2 }),
+      ]),
+      day("2027-01-05", [m("plain", { rice: 90, apple: 87 })]),
+      day("2027-01-06", [m("salmon-dinner", { dill: 5 })]),
+    ],
+  };
+
+  test("the first day: sections in store order, items by key, pantry with staples and to-taste", () => {
+    expect(
+      buildShoppingList(plan, { from: "2027-01-04", to: "2027-01-04" }, recipes, lookup),
+    ).toEqual({
+      sections: [
+        {
+          section: "produce",
+          items: [
+            { key: "banana", grams: 380, pieces: 2 },
+            { key: "potatoes", grams: 480 },
+          ],
+        },
+        { section: "meatFish", items: [{ key: "salmon", grams: 150 }] },
+        {
+          section: "dairyEggs",
+          items: [
+            { key: "eggs", grams: 120, pieces: 2 },
+            { key: "quark", grams: 200 },
+          ],
+        },
+        { section: "frozen", items: [{ key: "peas", grams: 80 }] },
+      ],
+      pantry: ["dill", "oil", "salt"],
+    });
+  });
+
+  test("a to-taste key that is also bought with an amount is only an item", () => {
+    const list = buildShoppingList(plan, { from: "2027-01-04", to: "2027-01-06" }, recipes, lookup);
+    expect(list.pantry).toEqual(["oil", "salt"]);
+    expect(list.sections[0]?.items.find((i) => i.key === "dill")).toEqual({
+      key: "dill",
+      grams: 10,
+    });
+    expect(list.sections.find((s) => s.section === "breadDry")?.items).toEqual([
+      { key: "rice", grams: 90 },
+    ]);
+  });
+
+  test("a range of one later day leaves the other days out", () => {
+    expect(
+      buildShoppingList(plan, { from: "2027-01-05", to: "2027-01-05" }, recipes, lookup),
+    ).toEqual({
+      sections: [
+        { section: "produce", items: [{ key: "apple", grams: 100 }] },
+        { section: "breadDry", items: [{ key: "rice", grams: 90 }] },
+      ],
+      pantry: [],
+    });
+  });
+
+  test("empty range → empty list", () => {
+    expect(
+      buildShoppingList(plan, { from: "2027-02-01", to: "2027-02-07" }, recipes, lookup),
+    ).toEqual({ sections: [], pantry: [] });
+  });
+
+  test("throws on an unknown recipe or ingredient", () => {
+    const range = { from: "2027-01-04", to: "2027-01-06" };
+    expect(() => buildShoppingList(plan, range, [], lookup)).toThrow(/unknown recipe/);
+    const bad: WeekPlan = {
+      emptySlots: [],
+      days: [day("2027-01-04", [m("plain", { caviar: 10 })])],
+    };
+    expect(() => buildShoppingList(bad, range, recipes, lookup)).toThrow(/unknown ingredient/);
+  });
+
+  test("STORE_SECTIONS is the store order of the issue", () => {
+    expect(STORE_SECTIONS).toEqual([
+      "produce",
+      "meatFish",
+      "dairyEggs",
+      "breadDry",
+      "frozen",
+      "other",
+    ]);
   });
 });
