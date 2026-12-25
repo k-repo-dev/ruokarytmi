@@ -7,6 +7,7 @@ export type LintRule =
   | "archived"
   | "no-data"
   | "as-bought"
+  | "cooked"
   | "thl-vegan"
   | "thl-vegetarian"
   | "energy";
@@ -24,6 +25,8 @@ export interface ReviewNote {
 }
 
 const PEELED_MARKERS = ["WITHOUT SKIN", "WITHOUT SHELL", "KUORITTU", "KUORETON"];
+/** Fineli process codes (process_EN.csv) for heat-cooked foods (R10). */
+export const COOKED_PROCESS_CODES = ["BAK", "BOIL", "BOILDR", "FRIE", "GRIL", "ROAS"];
 const VEGETARIAN_FLAGS = ["VEGAN", "LACOVEGE", "LACVEGE"];
 /** THL's "free of" flag for each allergen it flags. */
 const FREE_FLAG: Partial<Record<Allergen, string>> = {
@@ -35,7 +38,7 @@ const FREE_FLAG: Partial<Record<Allergen, string>> = {
 const ENERGY_TOLERANCE = 0.02;
 
 /**
- * Checks the catalog against Fineli (F4, F7b, F8, F12): every rule in #8. Returns every issue
+ * Checks the catalog against Fineli (F4, F7b, F8, F12, R10): every rule in #8 and #10. Returns every issue
  * found; an empty list means the catalog passes. `fineliKcal` is Fineli's own energy per id.
  */
 export function lintCatalog(
@@ -66,6 +69,10 @@ export function lintCatalog(
     const marker = PEELED_MARKERS.find((m) => names.includes(m));
     if (marker && !ing.allowPeeled) {
       fail("as-bought", `${label} is peeled or shelled ("${marker}"); give allowPeeled`);
+    }
+
+    if (COOKED_PROCESS_CODES.includes(food.process) && !ing.allowDish) {
+      fail("cooked", `${label} is cooked (${food.process}); weights must be raw (R10)`);
     }
 
     if (flags.size > 0) {

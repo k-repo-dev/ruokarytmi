@@ -45,8 +45,17 @@ describe("lintCatalog", () => {
   });
 
   test("a DISH needs allowDish (rye bread, 1036)", () => {
-    expect(rules({ fineliId: 1036 })).toEqual(["not-food"]);
+    expect(rules({ fineliId: 1036 })).toEqual(["not-food", "cooked"]);
     expect(rules({ fineliId: 1036, allowDish: "Bought ready-made" })).toEqual([]);
+  });
+
+  test("raw rule (R10): a cooked Fineli entry fails; allowDish exempts it", () => {
+    expect(rules({ fineliId: 395 })).toEqual(["cooked"]); // BEAN, WHITE BEAN, BOILED (BOIL)
+    expect(rules({ fineliId: 1036, allowDish: "Bought ready-made" })).toEqual([]); // rye bread, BAK
+  });
+
+  test("raw rule: juices (MASH) are not cooked", () => {
+    expect(rules({ fineliId: 434 })).toEqual([]); // ORANGE JUICE, UNSWEETENED (MASH)
   });
 
   test("an (ARC) entry is never allowed (501)", () => {
