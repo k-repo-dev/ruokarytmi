@@ -1,3 +1,11 @@
+import {
+  type ActivityLevel,
+  type FormulaSex,
+  parseDecimalInput,
+  type Profile,
+  ProfileSchema,
+} from "@ruokarytmi/core";
+
 /** A yes/no answer, `null` until given. */
 export type Answer = boolean | null;
 
@@ -8,10 +16,19 @@ export interface Draft {
     pregnantOrBreastfeeding: Answer;
     edHistoryOrMedical: Answer;
   };
+  /** Numbers as typed, so "79,6" can be shown back as typed. */
+  body: {
+    sex: FormulaSex | null;
+    age: string;
+    height: string;
+    weight: string;
+    activity: ActivityLevel | null;
+  };
 }
 
 export const EMPTY_DRAFT: Draft = {
   eligibility: { isAdult: null, pregnantOrBreastfeeding: null, edHistoryOrMedical: null },
+  body: { sex: null, age: "", height: "", weight: "", activity: null },
 };
 
 /** Why the user can't leave a step yet: an i18n key, or null when they can. */
@@ -24,4 +41,37 @@ export function checkEligibility(d: Draft): StepCheck {
     return "onboarding.eligibility.unanswered";
   }
   return null;
+}
+
+export const BODY_FIELDS = ["sex", "ageYears", "heightCm", "weightKg", "activity"] as const;
+export type BodyField = (typeof BODY_FIELDS)[number];
+
+/**
+ * The profile the body step describes, at maintenance, or an i18n key per field that is
+ * missing or out of range (`profile.<field>.<range|integer|invalid>`, #4).
+ */
+export function bodyProfile(
+  d: Draft,
+): { ok: true; profile: Profile } | { ok: false; errors: Partial<Record<BodyField, string>> } {
+  const candidate = {
+    sex: d.body.sex,
+    ageYears: parseDecimalInput(d.body.age),
+    heightCm: parseDecimalInput(d.body.height),
+    weightKg: parseDecimalInput(d.body.weight),
+    activity: d.body.activity,
+    goal: 0,
+    pregnantOrBreastfeeding: d.eligibility.pregnantOrBreastfeeding === true,
+  };
+  const result = ProfileSchema.safeParse(candidate);
+  if (result.success) return { ok: true, profile: result.data };
+  const errors: Partial<Record<BodyField, string>> = {};
+  for (const issue of result.error.issues) {
+    const field = BODY_FIELDS.find((f) => f === issue.path[0]);
+    if (field && !errors[field]) errors[field] = issue.message;
+  }
+  return { ok: false, errors };
+}
+
+export function checkBody(d: Draft): StepCheck {
+  return bodyProfile(d).ok ? null : "onboarding.body.fix";
 }

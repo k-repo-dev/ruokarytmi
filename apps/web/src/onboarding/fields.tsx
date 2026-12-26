@@ -1,5 +1,14 @@
 import type { ReactNode } from "react";
-import { Label, RadioButton, RadioField, RadioGroup, Text } from "react-aria-components";
+import {
+  FieldError,
+  Input,
+  Label,
+  RadioButton,
+  RadioField,
+  RadioGroup,
+  Text,
+  TextField,
+} from "react-aria-components";
 
 export const card =
   "relative flex flex-col gap-0.5 rounded-2xl border border-line bg-white px-4 py-3 data-[selected]:border-accent data-[selected]:bg-[#fdf5f6] data-[selected]:ring-1 data-[selected]:ring-accent data-[disabled]:opacity-60";
@@ -26,11 +35,14 @@ export function Choice<T extends string>(props: {
   value: T | null;
   onChange: (value: T) => void;
   columns?: 1 | 2;
+  /** Shown under the options when set. */
+  error?: string | undefined;
 }) {
-  const { label, description, options, value, onChange, columns = 2 } = props;
+  const { label, description, options, value, onChange, columns = 2, error } = props;
   return (
     <RadioGroup
       value={value}
+      isInvalid={error !== undefined}
       onChange={(v) => {
         const picked = options.find((o) => o.value === v);
         if (picked) onChange(picked.value);
@@ -72,6 +84,7 @@ export function Choice<T extends string>(props: {
           </RadioField>
         ))}
       </div>
+      <FieldError className="font-bold text-accent">{error}</FieldError>
     </RadioGroup>
   );
 }
@@ -107,5 +120,38 @@ export function Note({ children, tone = "info" }: { children: ReactNode; tone?: 
     >
       {children}
     </p>
+  );
+}
+
+/** A number typed as text, so a decimal comma works (#4 `parseDecimalInput`). */
+export function NumberText(props: {
+  label: string;
+  unit: string;
+  value: string;
+  onChange: (value: string) => void;
+  error?: string | undefined;
+  decimals?: boolean;
+}) {
+  const { label, unit, value, onChange, error, decimals = false } = props;
+  return (
+    <TextField
+      value={value}
+      onChange={onChange}
+      isInvalid={error !== undefined}
+      className="flex flex-col gap-1.5"
+    >
+      <Label className="font-bold">{label}</Label>
+      <span className="flex items-center gap-2">
+        <Input
+          inputMode={decimals ? "decimal" : "numeric"}
+          autoComplete="off"
+          className="min-h-11 w-28 rounded-xl border border-line bg-white px-3 text-lg outline-accent outline-offset-2 focus-visible:outline-2 data-[invalid]:border-accent"
+        />
+        <span className="text-muted" aria-hidden="true">
+          {unit}
+        </span>
+      </span>
+      <FieldError className="text-sm font-bold text-accent">{error}</FieldError>
+    </TextField>
   );
 }

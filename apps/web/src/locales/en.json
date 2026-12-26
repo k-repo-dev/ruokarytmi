@@ -64,6 +64,65 @@
     "blocked": {
       "title": "Ruokarytmi is for adults",
       "text": "The calculations are made for adults, so the app can’t make a plan for you. A school nurse, doctor or dietitian can help with eating at your age."
+    },
+    "body": {
+      "title": "Body and activity",
+      "fix": "Check the highlighted answers.",
+      "sex": "Sex for the formula",
+      "sexHelp": "The energy formula takes sex as one input. Choose “Average” if neither fits you or you’d rather not say.",
+      "sexes": {
+        "female": "Female",
+        "male": "Male",
+        "average": "Average"
+      },
+      "age": "Age",
+      "years": "years",
+      "height": "Height",
+      "weight": "Weight",
+      "activity": "Activity level",
+      "activities": {
+        "sedentary": {
+          "label": "Sedentary",
+          "example": "Desk job, little exercise"
+        },
+        "light": {
+          "label": "Lightly active",
+          "example": "Desk job, training 1–2× a week"
+        },
+        "moderate": {
+          "label": "Moderately active",
+          "example": "Desk job, training 3–4× a week"
+        },
+        "active": {
+          "label": "Active",
+          "example": "On your feet at work, or training 5× a week"
+        },
+        "veryActive": {
+          "label": "Very active",
+          "example": "Physical job plus training"
+        }
+      }
+    }
+  },
+  "profile": {
+    "sex": {
+      "invalid": "Choose one."
+    },
+    "ageYears": {
+      "range": "Age must be 18–100 years.",
+      "integer": "Enter your age in whole years.",
+      "invalid": "Enter your age."
+    },
+    "heightCm": {
+      "range": "Height must be 130–230 cm.",
+      "invalid": "Enter your height in centimetres."
+    },
+    "weightKg": {
+      "range": "Weight must be 35–250 kg.",
+      "invalid": "Enter your weight in kilograms, e.g. 79.6."
+    },
+    "activity": {
+      "invalid": "Choose your activity level."
     }
   }
 }

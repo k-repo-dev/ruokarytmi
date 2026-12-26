@@ -9,7 +9,7 @@ const o = en.onboarding;
 async function choose(page: Page, group: string, option: string) {
   const radios = page.getByRole("radiogroup", { name: group });
   await radios.getByText(option, { exact: true }).click();
-  await expect(radios.getByRole("radio", { name: option })).toBeChecked();
+  await expect(radios.getByRole("radio", { name: option, exact: true })).toBeChecked();
 }
 
 async function answer(page: Page, question: string, choice: "Yes" | "No") {
@@ -83,4 +83,43 @@ test("welcome and eligibility work with the keyboard alone", async ({ page }) =>
       .getByRole("radiogroup", { name: o.eligibility.medical })
       .getByRole("radio", { name: "No" }),
   ).toBeChecked();
+});
+
+/** Welcome and eligibility answered "adult, not pregnant, no history". */
+async function toBodyStep(page: Page) {
+  await page.goto("/onboarding");
+  await page.getByRole("button", { name: o.continue }).click();
+  await answer(page, o.eligibility.adult, "Yes");
+  await answer(page, o.eligibility.pregnant, "No");
+  await answer(page, o.eligibility.medical, "No");
+  await page.getByRole("button", { name: o.continue }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(o.body.title);
+}
+
+test("body: errors show per field after Continue; 79,6 kg is accepted", async ({ page }) => {
+  await toBodyStep(page);
+  await page.getByRole("button", { name: o.continue }).click();
+  await expect(page.getByRole("alert").filter({ hasText: o.body.fix })).toBeVisible();
+  for (const message of [
+    en.profile.sex.invalid,
+    en.profile.ageYears.invalid,
+    en.profile.heightCm.invalid,
+    en.profile.weightKg.invalid,
+    en.profile.activity.invalid,
+  ]) {
+    await expect(page.getByText(message)).toBeVisible();
+  }
+  await expectNoAxeViolations(page);
+
+  await choose(page, o.body.sex, o.body.sexes.male);
+  await page.getByRole("textbox", { name: o.body.age }).fill("17");
+  await page.getByRole("textbox", { name: o.body.height }).fill("180");
+  await page.getByRole("textbox", { name: o.body.weight }).fill("79,6");
+  await choose(page, o.body.activity, o.body.activities.moderate.label);
+  await expect(page.getByText(en.profile.ageYears.range)).toBeVisible();
+  await expect(page.getByText(en.profile.weightKg.invalid)).toHaveCount(0);
+  await expect(page.getByText(o.body.activities.moderate.example)).toBeVisible();
+
+  await page.getByRole("textbox", { name: o.body.age }).fill("30");
+  await expect(page.getByText(en.profile.ageYears.range)).toHaveCount(0);
 });

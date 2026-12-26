@@ -64,6 +64,65 @@
     "blocked": {
       "title": "Ruokarytmi on aikuisille",
       "text": "Laskelmat on tehty aikuisille, joten sovellus ei voi tehdä sinulle suunnitelmaa. Kouluterveydenhoitaja, lääkäri tai ravitsemusterapeutti voi auttaa syömisessä sinun iässäsi."
+    },
+    "body": {
+      "title": "Keho ja aktiivisuus",
+      "fix": "Tarkista merkityt vastaukset.",
+      "sex": "Sukupuoli kaavaa varten",
+      "sexHelp": "Energiankulutuksen kaava käyttää sukupuolta yhtenä lähtötietona. Valitse ”Keskiarvo”, jos kumpikaan ei sovi tai et halua kertoa.",
+      "sexes": {
+        "female": "Nainen",
+        "male": "Mies",
+        "average": "Keskiarvo"
+      },
+      "age": "Ikä",
+      "years": "vuotta",
+      "height": "Pituus",
+      "weight": "Paino",
+      "activity": "Aktiivisuustaso",
+      "activities": {
+        "sedentary": {
+          "label": "Vähän liikkuva",
+          "example": "Istumatyö, vähän liikuntaa"
+        },
+        "light": {
+          "label": "Kevyesti aktiivinen",
+          "example": "Istumatyö, treeniä 1–2 kertaa viikossa"
+        },
+        "moderate": {
+          "label": "Kohtalaisen aktiivinen",
+          "example": "Istumatyö, treeniä 3–4 kertaa viikossa"
+        },
+        "active": {
+          "label": "Aktiivinen",
+          "example": "Seisova työ tai treeniä 5 kertaa viikossa"
+        },
+        "veryActive": {
+          "label": "Erittäin aktiivinen",
+          "example": "Fyysinen työ ja lisäksi treeniä"
+        }
+      }
+    }
+  },
+  "profile": {
+    "sex": {
+      "invalid": "Valitse yksi."
+    },
+    "ageYears": {
+      "range": "Iän pitää olla 18–100 vuotta.",
+      "integer": "Anna ikä kokonaisina vuosina.",
+      "invalid": "Anna ikäsi."
+    },
+    "heightCm": {
+      "range": "Pituuden pitää olla 130–230 cm.",
+      "invalid": "Anna pituutesi senttimetreinä."
+    },
+    "weightKg": {
+      "range": "Painon pitää olla 35–250 kg.",
+      "invalid": "Anna painosi kiloina, esim. 79,6."
+    },
+    "activity": {
+      "invalid": "Valitse aktiivisuustasosi."
     }
   }
 }

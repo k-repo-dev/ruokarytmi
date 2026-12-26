@@ -64,6 +64,65 @@
     "blocked": {
       "title": "Ruokarytmi är för vuxna",
       "text": "Beräkningarna är gjorda för vuxna, så appen kan inte göra en plan åt dig. Skolhälsovården, en läkare eller en dietist kan hjälpa till med att äta i din ålder."
+    },
+    "body": {
+      "title": "Kropp och aktivitet",
+      "fix": "Kontrollera de markerade svaren.",
+      "sex": "Kön för formeln",
+      "sexHelp": "Energiformeln använder kön som en av uppgifterna. Välj ”Genomsnitt” om inget av dem passar dig eller om du hellre inte säger.",
+      "sexes": {
+        "female": "Kvinna",
+        "male": "Man",
+        "average": "Genomsnitt"
+      },
+      "age": "Ålder",
+      "years": "år",
+      "height": "Längd",
+      "weight": "Vikt",
+      "activity": "Aktivitetsnivå",
+      "activities": {
+        "sedentary": {
+          "label": "Stillasittande",
+          "example": "Kontorsjobb, lite motion"
+        },
+        "light": {
+          "label": "Lätt aktiv",
+          "example": "Kontorsjobb, träning 1–2 gånger i veckan"
+        },
+        "moderate": {
+          "label": "Måttligt aktiv",
+          "example": "Kontorsjobb, träning 3–4 gånger i veckan"
+        },
+        "active": {
+          "label": "Aktiv",
+          "example": "Står upp i jobbet, eller träning 5 gånger i veckan"
+        },
+        "veryActive": {
+          "label": "Mycket aktiv",
+          "example": "Fysiskt jobb och träning"
+        }
+      }
+    }
+  },
+  "profile": {
+    "sex": {
+      "invalid": "Välj ett alternativ."
+    },
+    "ageYears": {
+      "range": "Åldern ska vara 18–100 år.",
+      "integer": "Ange åldern i hela år.",
+      "invalid": "Ange din ålder."
+    },
+    "heightCm": {
+      "range": "Längden ska vara 130–230 cm.",
+      "invalid": "Ange din längd i centimeter."
+    },
+    "weightKg": {
+      "range": "Vikten ska vara 35–250 kg.",
+      "invalid": "Ange din vikt i kilo, t.ex. 79,6."
+    },
+    "activity": {
+      "invalid": "Välj din aktivitetsnivå."
     }
   }
 }

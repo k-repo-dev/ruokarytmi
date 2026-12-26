@@ -2,7 +2,8 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { Blocked } from "./Blocked";
-import { checkEligibility, type Draft, EMPTY_DRAFT, type StepCheck } from "./draft";
+import { BodyStep } from "./BodyStep";
+import { checkBody, checkEligibility, type Draft, EMPTY_DRAFT, type StepCheck } from "./draft";
 import { EligibilityStep } from "./EligibilityStep";
 import { WelcomeStep } from "./WelcomeStep";
 
@@ -13,7 +14,8 @@ const button =
 
 interface Step {
   key: string;
-  render: (draft: Draft, setDraft: (next: Draft) => void) => ReactNode;
+  /** `attempted`: the user pressed Continue on this step and it wasn't ready. */
+  render: (draft: Draft, setDraft: (next: Draft) => void, attempted: boolean) => ReactNode;
   check: (draft: Draft) => StepCheck;
 }
 
@@ -31,6 +33,19 @@ const STEPS: Step[] = [
     ),
     check: checkEligibility,
   },
+  {
+    key: "body",
+    render: (draft, setDraft, attempted) => (
+      <BodyStep
+        draft={draft}
+        attempted={attempted}
+        update={(change) => {
+          setDraft({ ...draft, body: { ...draft.body, ...change } });
+        }}
+      />
+    ),
+    check: checkBody,
+  },
 ];
 
 /** The five onboarding steps (D4, E1–E7), from nothing to the first week plan. */
@@ -40,6 +55,7 @@ export function Onboarding() {
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [blocked, setBlocked] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [attempted, setAttempted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
 
@@ -61,6 +77,7 @@ export function Onboarding() {
   };
   const back = () => {
     setError(null);
+    setAttempted(false);
     if (blocked) setBlocked(false);
     else setIndex((i) => Math.max(0, i - 1));
   };
@@ -72,8 +89,10 @@ export function Onboarding() {
     }
     if (problem) {
       setError(problem);
+      setAttempted(true);
       return;
     }
+    setAttempted(false);
     setIndex((i) => Math.min(STEPS.length - 1, i + 1));
   };
 
@@ -101,7 +120,7 @@ export function Onboarding() {
         >
           {title}
         </h1>
-        {blocked ? <Blocked /> : step.render(draft, change)}
+        {blocked ? <Blocked /> : step.render(draft, change, attempted)}
         {error && (
           <p role="alert" className="font-bold text-accent">
             {t(error)}
