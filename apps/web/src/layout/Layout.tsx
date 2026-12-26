@@ -15,7 +15,7 @@ export function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-line bg-ground">
-        <div className="mx-auto flex max-w-5xl items-center gap-2 px-3 py-3 md:gap-4 md:px-4">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 gap-y-2 px-3 py-3 md:gap-4 md:px-4">
           <NavLink
             to="/today"
             className="font-display text-lg font-extrabold text-accent md:text-xl"

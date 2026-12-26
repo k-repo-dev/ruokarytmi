@@ -74,14 +74,20 @@ test("the language switch persists across reloads", async ({ page }) => {
 });
 
 for (const language of Object.keys(LOCALES)) {
-  test(`no route scrolls sideways in ${language}`, async ({ page }) => {
+  test(`no route scrolls sideways in ${language}`, async ({ page }, info) => {
     await useLanguage(page, language as keyof typeof LOCALES);
-    for (const p of PAGES) {
-      await page.goto(p.path);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(overflow, p.path).toBe(0);
+    // The phone project also checks a narrow 360 px phone.
+    const widths = info.project.name === "phone" ? [page.viewportSize()?.width ?? 412, 360] : [0];
+    for (const width of widths) {
+      if (width > 0) await page.setViewportSize({ width, height: 800 });
+      for (const p of PAGES) {
+        await page.goto(p.path);
+        await page.evaluate(() => document.fonts.ready);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, `${p.path} at ${String(width || "desktop")} px`).toBe(0);
+      }
     }
   });
 }
