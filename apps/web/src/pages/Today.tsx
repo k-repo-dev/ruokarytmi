@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useRevalidator } from "react-router";
 import { planFirstWeek } from "../plan";
-import { SINGLE_KEY, storage } from "../storage";
+import { type PlanRecord, SINGLE_KEY, storage } from "../storage";
 import { catalog, nutritionLookup } from "@ruokarytmi/fooddb";
+import { pickLanguage } from "../language";
 import { dateOf, findDay, isoWeek, neighbours } from "../today/day";
 import type { TodayData } from "../today/data";
+import { applySwap, fixedOf, planContext, setFixed } from "../today/actions";
+import { MealActions } from "../today/MealActions";
 import { MealCard } from "../today/MealCard";
 import { TargetsCard } from "../today/TargetsCard";
 import { TodayFooter } from "../today/TodayFooter";
@@ -25,15 +28,33 @@ export function Today() {
   const revalidator = useRevalidator();
   const [failed, setFailed] = useState(false);
   const [planning, setPlanning] = useState(false);
-  const lang = i18n.language;
   const ref = findDay(data.plans, data.date);
+  const ctx = useMemo(
+    () =>
+      data.targets && data.settings
+        ? planContext(data.targets, data.settings, data.recipes, nutritionLookup)
+        : null,
+    [data.targets, data.settings, data.recipes],
+  );
+  const lang = pickLanguage(i18n.language, []);
+
+  /** Saves a changed plan record, then reloads the page data. */
+  const save = (record: PlanRecord) => {
+    setFailed(false);
+    storage
+      .put("plans", record)
+      .then(() => revalidator.revalidate())
+      .catch(() => {
+        setFailed(true);
+      });
+  };
   const { previous, next } = neighbours(data.plans, data.date);
   const when = dateOf(data.date);
   const weekday = (d: string, style: "long" | "short") =>
-    new Intl.DateTimeFormat(lang, { weekday: style, timeZone: "UTC" }).format(dateOf(d));
+    new Intl.DateTimeFormat(i18n.language, { weekday: style, timeZone: "UTC" }).format(dateOf(d));
   const title = data.date === data.today ? t("page.today") : weekday(data.date, "long");
   const dateLine = t("today.dateLine", {
-    date: new Intl.DateTimeFormat(lang, {
+    date: new Intl.DateTimeFormat(i18n.language, {
       weekday: "long",
       day: "numeric",
       month: "long",
@@ -92,7 +113,8 @@ export function Today() {
             {ref.day.meals.map((meal, i) => {
               const recipe = data.recipes.find((r) => r.id === meal.recipeId);
               if (!recipe) return null;
-              const eaten = ref.record.fixed[ref.day.date]?.eaten.includes(i) ?? false;
+              const fixed = fixedOf(ref.record, ref.day.date);
+              const date = ref.day.date;
               return (
                 <MealCard
                   key={`${String(i)}-${meal.recipeId}`}
@@ -100,7 +122,35 @@ export function Today() {
                   recipe={recipe}
                   catalog={CATALOG}
                   lookup={nutritionLookup}
-                  eaten={eaten}
+                  eaten={fixed.eaten.includes(i)}
+                  actions={
+                    <MealActions
+                      day={ref.day}
+                      mealIndex={i}
+                      fixed={fixed}
+                      ctx={ctx}
+                      recipe={recipe}
+                      mealName={recipe.names[lang]}
+                      saved={data.saved.some((r) => r.id === recipe.id)}
+                      onEaten={(on) => {
+                        save(setFixed(ref.record, date, "eaten", i, on));
+                      }}
+                      onLocked={(on) => {
+                        save(setFixed(ref.record, date, "locked", i, on));
+                      }}
+                      onSwap={(chosen) => {
+                        if (ctx) save(applySwap(ref.record, ref.dayIndex, i, chosen, ctx));
+                      }}
+                      onSave={() => {
+                        storage
+                          .put("savedRecipes", recipe)
+                          .then(() => revalidator.revalidate())
+                          .catch(() => {
+                            setFailed(true);
+                          });
+                      }}
+                    />
+                  }
                 />
               );
             })}
@@ -135,6 +185,11 @@ export function Today() {
             </p>
           )}
         </section>
+      )}
+      {failed && ref && (
+        <p role="alert" className="font-bold text-accent">
+          {t("data.failed")}
+        </p>
       )}
       <TodayFooter />
     </div>

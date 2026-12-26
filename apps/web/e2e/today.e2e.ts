@@ -1,26 +1,57 @@
 import { expect, type Page, test } from "@playwright/test";
 import en from "../src/locales/en.json" with { type: "json" };
 import { expectNoAxeViolations } from "./axe";
-import { getRecords, putRecords, seedOnboarded } from "./seed";
+import { getRecords, ONBOARDED, putRecords, seedOnboarded } from "./seed";
 
 const T = en.today;
 
+interface StoredMeal {
+  slot: string;
+  recipeId: string;
+  grams: Record<string, number>;
+  pieces: Record<string, number>;
+  batchWith?: string;
+}
+
 interface StoredPlan {
   weekStart: string;
-  plan: { days: { date: string; totals: object; status: object }[] };
+  plan: { days: { date: string; totals: { kcal: number }; status: object; meals: StoredMeal[] }[] };
+  fixed: Record<string, { locked: number[]; eaten: number[] }>;
+}
+
+async function storedPlan(page: Page): Promise<StoredPlan> {
+  const [plan] = (await getRecords(page, "plans")) as StoredPlan[];
+  if (!plan) throw new Error("no plan saved");
+  return plan;
+}
+
+const mealCards = (page: Page) => page.getByRole("region", { name: T.meals }).getByRole("article");
+
+/** Swaps a meal for the first candidate and waits until the stored meal has changed. */
+async function swapFirst(page: Page, mealIndex: number) {
+  const before = (await storedPlan(page)).plan.days[0]?.meals[mealIndex]?.recipeId;
+  await mealCards(page).nth(mealIndex).getByRole("button", { name: T.actions.swap }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("listitem").first().getByRole("button").click();
+  await expect(dialog).toBeHidden();
+  await expect
+    .poll(async () => (await storedPlan(page)).plan.days[0]?.meals[mealIndex]?.recipeId)
+    .not.toBe(before);
 }
 
 /** Case A onboarded, with a week planned from today through the empty state's button. */
-async function planned(page: Page): Promise<StoredPlan> {
+async function planned(page: Page, settings: object = {}): Promise<StoredPlan> {
   await seedOnboarded(page);
+  await putRecords(page, [
+    ["settings", "current", { ...(ONBOARDED.settings as object), ...settings }],
+  ]);
   await page.goto("/today");
   await expect(page.getByRole("heading", { name: T.empty.title })).toBeVisible();
   await expectNoAxeViolations(page);
   await page.getByRole("button", { name: T.empty.plan }).click();
   await expect(page.getByRole("region", { name: T.card.label })).toBeVisible();
-  const [plan] = (await getRecords(page, "plans")) as StoredPlan[];
-  if (!plan) throw new Error("no plan saved");
-  return plan;
+  return storedPlan(page);
 }
 
 test("the targets card shows the day against the targets, and axe passes", async ({ page }) => {
@@ -98,4 +129,93 @@ test("meal cards show the recipe, chips, ingredient rows and steps; the footer h
     page.getByText(/^Nutrition data: Fineli®.*release 20\.0, CC BY 4\.0$/),
   ).toBeVisible();
   await expectNoAxeViolations(page);
+});
+
+test("eaten persists across a reload", async ({ page }) => {
+  await planned(page);
+  const eaten = mealCards(page).first().getByRole("checkbox", { name: T.actions.eaten });
+  await eaten.click({ force: true });
+  await expect(eaten).toBeChecked();
+  await expect.poll(async () => (await storedPlan(page)).fixed).not.toEqual({});
+  await page.reload();
+  await expect(
+    mealCards(page).first().getByRole("checkbox", { name: T.actions.eaten }),
+  ).toBeChecked();
+  await expect(mealCards(page).first()).toContainText(T.meal.eaten.toUpperCase(), {
+    ignoreCase: true,
+  });
+  await expect(mealCards(page).first().getByRole("button", { name: T.actions.swap })).toHaveCount(
+    0,
+  );
+});
+
+test("a swap changes the meal and the totals but not an eaten meal", async ({ page }) => {
+  const plan = await planned(page);
+  const before = plan.plan.days[0];
+  if (!before) throw new Error("no day");
+  await mealCards(page)
+    .first()
+    .getByRole("checkbox", { name: T.actions.eaten })
+    .click({ force: true });
+  await expect.poll(async () => (await storedPlan(page)).fixed[before.date]?.eaten).toEqual([0]);
+  await expect(mealCards(page).first().getByRole("button", { name: T.actions.swap })).toHaveCount(
+    0,
+  );
+  const eatenText = await mealCards(page).first().textContent();
+
+  await swapFirst(page, 1);
+  const after = (await storedPlan(page)).plan.days[0];
+  expect(after?.meals[0]).toEqual(before.meals[0]);
+  expect(after?.meals[1]?.recipeId).not.toBe(before.meals[1]?.recipeId);
+  expect(after?.totals.kcal).not.toBe(before.totals.kcal);
+  await expect(mealCards(page).first()).toHaveText(eatenText ?? "");
+});
+
+test("a locked meal survives a swap elsewhere", async ({ page }) => {
+  const plan = await planned(page);
+  const before = plan.plan.days[0];
+  if (!before) throw new Error("no day");
+  const lock = mealCards(page).first().getByRole("button", { name: T.actions.lock });
+  await lock.click();
+  await expect(
+    mealCards(page).first().getByRole("button", { name: T.actions.locked }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(mealCards(page).first().getByRole("button", { name: T.actions.swap })).toHaveCount(
+    0,
+  );
+  await swapFirst(page, 1);
+  expect((await storedPlan(page)).plan.days[0]?.meals[0]).toEqual(before.meals[0]);
+});
+
+test("swapping a batch-cooked dinner unlinks both days", async ({ page }) => {
+  const plan = await planned(page, { batchCooking: true });
+  const dinner = plan.plan.days[0]?.meals.findIndex((m) => m.slot === "dinner") ?? -1;
+  expect(plan.plan.days[0]?.meals[dinner]?.batchWith).toBe(plan.plan.days[1]?.date);
+  await swapFirst(page, dinner);
+  const after = await storedPlan(page);
+  for (const day of after.plan.days.slice(0, 2)) {
+    expect(day.meals.every((m) => m.batchWith === undefined)).toBe(true);
+  }
+});
+
+test("swap works with the keyboard alone, and the dialog passes axe", async ({ page }) => {
+  const plan = await planned(page);
+  const swap = mealCards(page).nth(1).getByRole("button", { name: T.actions.swap });
+  await swap.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expectNoAxeViolations(page);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(swap).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(dialog.getByRole("listitem").first().getByRole("button")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeHidden();
+  await expect
+    .poll(async () => (await storedPlan(page)).plan.days[0]?.meals[1]?.recipeId)
+    .not.toBe(plan.plan.days[0]?.meals[1]?.recipeId);
 });

@@ -299,6 +299,19 @@
       "weights": "Ei lääketieteellinen neuvo. Painot ovat raakoina tai kuivina.",
       "mayContain": "Allergeenimerkinnät koskevat ainesosia, eivät ”saattaa sisältää” -jäämiä; tarkista pakkauksen merkinnät, jos sinulla on vakava allergia.",
       "fineli": "Ravintoainetiedot: Fineli®, Terveyden ja hyvinvoinnin laitos (THL), julkaisu {{release}}, CC BY 4.0"
+    },
+    "actions": {
+      "eaten": "Syöty",
+      "lock": "Lukitse",
+      "locked": "Lukittu",
+      "swap": "Vaihda",
+      "save": "Tallenna"
+    },
+    "swap": {
+      "title": "Vaihda: {{meal}}",
+      "numbers": "{{kcal}} kcal · {{protein}} g proteiinia",
+      "offTarget": "päivä ei tavoitteessa",
+      "none": "Mikään muu resepti ei sovi tähän ateriaan."
     }
   }
 }

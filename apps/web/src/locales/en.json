@@ -299,6 +299,19 @@
       "weights": "Not medical advice. Weights are raw or dry.",
       "mayContain": "Allergen tags cover ingredients, not ‘may contain’ traces; check the package label if you have a severe allergy.",
       "fineli": "Nutrition data: Fineli®, Finnish Institute for Health and Welfare (THL), release {{release}}, CC BY 4.0"
+    },
+    "actions": {
+      "eaten": "Eaten",
+      "lock": "Lock",
+      "locked": "Locked",
+      "swap": "Swap",
+      "save": "Save"
+    },
+    "swap": {
+      "title": "Swap {{meal}}",
+      "numbers": "{{kcal}} kcal · {{protein}} g protein",
+      "offTarget": "day off target",
+      "none": "No other recipe fits this meal."
     }
   }
 }

@@ -299,6 +299,19 @@
       "weights": "Inte medicinska råd. Vikterna är råa eller torra.",
       "mayContain": "Allergenmärkningen gäller ingredienser, inte spår av typen ”kan innehålla”; kontrollera förpackningens märkning om du har en svår allergi.",
       "fineli": "Näringsdata: Fineli®, Institutet för hälsa och välfärd (THL), version {{release}}, CC BY 4.0"
+    },
+    "actions": {
+      "eaten": "Äten",
+      "lock": "Lås",
+      "locked": "Låst",
+      "swap": "Byt",
+      "save": "Spara"
+    },
+    "swap": {
+      "title": "Byt ut {{meal}}",
+      "numbers": "{{kcal}} kcal · {{protein}} g protein",
+      "offTarget": "dagen utanför målet",
+      "none": "Inget annat recept passar den här måltiden."
     }
   }
 }
