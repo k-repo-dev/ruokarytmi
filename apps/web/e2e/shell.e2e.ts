@@ -5,8 +5,13 @@ import sv from "../src/locales/sv.json" with { type: "json" };
 import { LANGUAGE_STORAGE_KEY } from "../src/language";
 import { PAGES } from "../src/routes";
 import { expectNoAxeViolations } from "./axe";
+import { seedOnboarded } from "./seed";
 
 const LOCALES = { fi, sv, en };
+
+test.beforeEach(async ({ page }) => {
+  await seedOnboarded(page);
+});
 
 /** Starts the page with a saved language, as if chosen on an earlier visit. */
 async function useLanguage(page: Page, language: keyof typeof LOCALES): Promise<void> {
@@ -58,6 +63,7 @@ test("tabs and the header links navigate", async ({ page }, info) => {
 test("the browser language picks the UI language: Swedish for sv-FI", async ({ browser }) => {
   const context = await browser.newContext({ locale: "sv-FI" });
   const page = await context.newPage();
+  await seedOnboarded(page);
   await page.goto("/week");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(sv.page.week);
   await context.close();

@@ -173,6 +173,41 @@
       "carbs": "Kolhydrater (resten)",
       "firstWeek": "Första veckan ({{goal}})",
       "note": "Baserat på Mifflin-St Jeor-formeln. Det är en uppskattning: appen jämför den med dina vägningar varje vecka. Inte medicinska råd."
+    },
+    "food": {
+      "title": "Mat",
+      "meals": "Måltider",
+      "slotsNow_one": "{{count}} måltid om dagen. Välj 3–5 totalt, mellanmål inräknade.",
+      "slotsNow_other": "{{count}} måltider om dagen. Välj 3–5 totalt, mellanmål inräknade.",
+      "slotCount": "Välj 3–5 måltider om dagen, mellanmål inräknade.",
+      "snacks": "Mellanmål om dagen",
+      "snackCounts": {
+        "0": "Inga",
+        "1": "Ett",
+        "2": "Två"
+      },
+      "diet": "Kost",
+      "diets": {
+        "omnivore": {
+          "label": "Blandkost",
+          "detail": "Kött-, fisk- och vegetariska rätter"
+        },
+        "vegetarian": {
+          "label": "Vegetarisk",
+          "detail": "Inget kött eller fisk; mejeriprodukter och ägg går bra"
+        },
+        "vegan": {
+          "label": "Vegansk",
+          "detail": "Endast växtbaserat"
+        }
+      },
+      "allergens": "Uteslut dessa allergener",
+      "mayContain": "Allergenmärkningen gäller ingredienser, inte spår av typen ”kan innehålla”. Vid svår allergi, kontrollera förpackningens märkning.",
+      "batch": "Laga mat för två dagar",
+      "batchDetail": "Laga middag för två dagar åt gången: dag 1, 3 och 5 äts middagen igen nästa dag.",
+      "create": "Skapa min plan",
+      "creating": "Planen skapas…",
+      "failed": "Planen kunde inte sparas. Försök igen."
     }
   },
   "profile": {
@@ -199,5 +234,30 @@
   "units": {
     "kcal": "{{value}} kcal",
     "g": "{{value}} g"
+  },
+  "slots": {
+    "breakfast": "Frukost",
+    "lunch": "Lunch",
+    "dinner": "Middag",
+    "snack": "Mellanmål"
+  },
+  "allergens": {
+    "gluten": "Spannmål som innehåller gluten",
+    "crustaceans": "Kräftdjur",
+    "eggs": "Ägg",
+    "fish": "Fisk",
+    "peanuts": "Jordnötter",
+    "soy": "Soja",
+    "milk": "Mjölk",
+    "nuts": "Nötter",
+    "celery": "Selleri",
+    "mustard": "Senap",
+    "sesame": "Sesam",
+    "sulphites": "Sulfiter",
+    "lupin": "Lupin",
+    "molluscs": "Blötdjur"
+  },
+  "today": {
+    "targets": "Veckans mål: {{kcal}} kcal om dagen · protein {{protein}} g · fett {{fat}} g · kolhydrater {{carbs}} g"
   }
 }

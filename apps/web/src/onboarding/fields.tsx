@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 import {
+  CheckboxButton,
+  CheckboxField,
+  CheckboxGroup,
   FieldError,
   Input,
   Label,
@@ -153,5 +156,95 @@ export function NumberText(props: {
       </span>
       <FieldError className="text-sm font-bold text-accent">{error}</FieldError>
     </TextField>
+  );
+}
+
+function CheckMark({ isSelected }: { isSelected: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`mt-0.5 flex size-5 flex-none items-center justify-center rounded-md border-2 ${isSelected ? "border-accent bg-accent text-white" : "border-muted"}`}
+    >
+      {isSelected && (
+        <svg
+          viewBox="0 0 12 10"
+          className="size-3"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+        >
+          <path d="M1 5l3.5 3.5L11 1" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+/** One checkbox as an option card, alone or inside `Checks`. */
+export function Check(props: {
+  label: string;
+  detail?: string | undefined;
+  value?: string;
+  isSelected?: boolean;
+  onChange?: (selected: boolean) => void;
+}) {
+  const { label, detail, value, isSelected, onChange } = props;
+  return (
+    <CheckboxField
+      {...(value === undefined ? {} : { value })}
+      {...(isSelected === undefined ? {} : { isSelected })}
+      {...(onChange === undefined ? {} : { onChange })}
+      className={card}
+    >
+      <CheckboxButton className={cardButton}>
+        {({ isSelected: selected }) => (
+          <>
+            <CheckMark isSelected={selected} />
+            {label}
+          </>
+        )}
+      </CheckboxButton>
+      {detail && (
+        <Text slot="description" className="pl-8 text-sm text-muted">
+          {detail}
+        </Text>
+      )}
+    </CheckboxField>
+  );
+}
+
+/** A labelled group of checkbox cards. */
+export function Checks<T extends string>(props: {
+  label: string;
+  description?: ReactNode;
+  options: { value: T; label: string }[];
+  value: T[];
+  onChange: (value: T[]) => void;
+  columns?: 2 | 3;
+  error?: string | undefined;
+}) {
+  const { label, description, options, value, onChange, columns = 2, error } = props;
+  return (
+    <CheckboxGroup
+      value={value}
+      isInvalid={error !== undefined}
+      onChange={(next) => {
+        onChange(options.filter((o) => next.includes(o.value)).map((o) => o.value));
+      }}
+      className="flex flex-col gap-2"
+    >
+      <Label className="font-display text-lg font-extrabold">{label}</Label>
+      {description && (
+        <Text slot="description" className="text-sm text-muted">
+          {description}
+        </Text>
+      )}
+      <div className={`grid gap-2.5 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}>
+        {options.map((o) => (
+          <Check key={o.value} value={o.value} label={o.label} />
+        ))}
+      </div>
+      <FieldError className="font-bold text-accent">{error}</FieldError>
+    </CheckboxGroup>
   );
 }

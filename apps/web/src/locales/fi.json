@@ -173,6 +173,41 @@
       "carbs": "Hiilihydraatit (loput)",
       "firstWeek": "Ensimmäinen viikko ({{goal}})",
       "note": "Perustuu Mifflin-St Jeorin kaavaan. Se on arvio: sovellus tarkistaa sen punnitustesi perusteella joka viikko. Ei lääketieteellinen neuvo."
+    },
+    "food": {
+      "title": "Ruoka",
+      "meals": "Ateriat",
+      "slotsNow_one": "{{count}} ateria päivässä. Valitse yhteensä 3–5, välipalat mukaan lukien.",
+      "slotsNow_other": "{{count}} ateriaa päivässä. Valitse yhteensä 3–5, välipalat mukaan lukien.",
+      "slotCount": "Valitse 3–5 ateriaa päivässä, välipalat mukaan lukien.",
+      "snacks": "Välipaloja päivässä",
+      "snackCounts": {
+        "0": "Ei yhtään",
+        "1": "Yksi",
+        "2": "Kaksi"
+      },
+      "diet": "Ruokavalio",
+      "diets": {
+        "omnivore": {
+          "label": "Sekaruoka",
+          "detail": "Liha-, kala- ja kasvisruoat"
+        },
+        "vegetarian": {
+          "label": "Kasvisruoka",
+          "detail": "Ei lihaa eikä kalaa; maitotuotteet ja kananmuna käyvät"
+        },
+        "vegan": {
+          "label": "Vegaaninen",
+          "detail": "Vain kasvikunnan tuotteita"
+        }
+      },
+      "allergens": "Jätä pois nämä allergeenit",
+      "mayContain": "Allergeenimerkinnät koskevat ainesosia, eivät ”saattaa sisältää” -jäämiä. Jos sinulla on vakava allergia, tarkista pakkauksen merkinnät.",
+      "batch": "Ruoanlaitto kerralla kahdeksi päiväksi",
+      "batchDetail": "Tee päivällinen kahdeksi päiväksi: 1., 3. ja 5. päivän päivällinen syödään uudelleen seuraavana päivänä.",
+      "create": "Luo suunnitelmani",
+      "creating": "Suunnitelmaa luodaan…",
+      "failed": "Suunnitelmaa ei voitu tallentaa. Yritä uudelleen."
     }
   },
   "profile": {
@@ -199,5 +234,30 @@
   "units": {
     "kcal": "{{value}} kcal",
     "g": "{{value}} g"
+  },
+  "slots": {
+    "breakfast": "Aamiainen",
+    "lunch": "Lounas",
+    "dinner": "Päivällinen",
+    "snack": "Välipala"
+  },
+  "allergens": {
+    "gluten": "Gluteenia sisältävät viljat",
+    "crustaceans": "Äyriäiset",
+    "eggs": "Kananmuna",
+    "fish": "Kala",
+    "peanuts": "Maapähkinä",
+    "soy": "Soija",
+    "milk": "Maito",
+    "nuts": "Pähkinät",
+    "celery": "Selleri",
+    "mustard": "Sinappi",
+    "sesame": "Seesami",
+    "sulphites": "Sulfiitit",
+    "lupin": "Lupiini",
+    "molluscs": "Nilviäiset"
+  },
+  "today": {
+    "targets": "Tämän viikon tavoite: {{kcal}} kcal päivässä · proteiini {{protein}} g · rasva {{fat}} g · hiilihydraatit {{carbs}} g"
   }
 }

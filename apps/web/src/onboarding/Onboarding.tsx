@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 import { Blocked } from "./Blocked";
 import { BodyStep } from "./BodyStep";
 import {
@@ -12,8 +13,11 @@ import {
   type StepCheck,
 } from "./draft";
 import { EligibilityStep } from "./EligibilityStep";
+import { checkFood } from "./food";
+import { FoodStep } from "./FoodStep";
 import { checkGoal } from "./goal";
 import { GoalStep } from "./GoalStep";
+import { saveOnboarding } from "./save";
 import { WelcomeStep } from "./WelcomeStep";
 
 export const STEP_COUNT = 5;
@@ -75,6 +79,19 @@ const STEPS: Step[] = [
       return body.ok ? checkGoal(draft.goal, body.profile) : "onboarding.body.fix";
     },
   },
+  {
+    key: "food",
+    render: (draft, setDraft, attempted) => (
+      <FoodStep
+        food={draft.food}
+        attempted={attempted}
+        update={(change) => {
+          setDraft({ ...draft, food: { ...draft.food, ...change } });
+        }}
+      />
+    ),
+    check: (draft) => checkFood(draft.food),
+  },
 ];
 
 /** The five onboarding steps (D4, E1–E7), from nothing to the first week plan. */
@@ -85,6 +102,9 @@ export function Onboarding() {
   const [blocked, setBlocked] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [attempted, setAttempted] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const navigate = useNavigate();
+  const last = index === STEPS.length - 1;
   const heading = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
 
@@ -122,7 +142,17 @@ export function Onboarding() {
       return;
     }
     setAttempted(false);
-    setIndex((i) => Math.min(STEPS.length - 1, i + 1));
+    if (!last) {
+      setIndex((i) => i + 1);
+      return;
+    }
+    setSaving(true);
+    saveOnboarding(draft)
+      .then(() => navigate("/today", { replace: true }))
+      .catch(() => {
+        setSaving(false);
+        setError("onboarding.food.failed");
+      });
   };
 
   return (
@@ -164,8 +194,16 @@ export function Onboarding() {
             <span />
           )}
           {!blocked && (
-            <Button onPress={next} className={`${button} border-accent bg-accent text-white`}>
-              {t("onboarding.continue")}
+            <Button
+              onPress={next}
+              isPending={saving}
+              className={`${button} border-accent bg-accent text-white data-[pending]:opacity-80`}
+            >
+              {last
+                ? saving
+                  ? t("onboarding.food.creating")
+                  : t("onboarding.food.create")
+                : t("onboarding.continue")}
             </Button>
           )}
         </div>

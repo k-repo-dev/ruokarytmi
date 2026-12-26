@@ -173,6 +173,41 @@
       "carbs": "Carbs (the rest)",
       "firstWeek": "First week ({{goal}})",
       "note": "Based on the Mifflin-St Jeor equation. It’s an estimate: the app checks it against your weigh-ins every week. Not medical advice."
+    },
+    "food": {
+      "title": "Food",
+      "meals": "Meals",
+      "slotsNow_one": "{{count}} meal a day. Choose 3 to 5 in all, snacks included.",
+      "slotsNow_other": "{{count}} meals a day. Choose 3 to 5 in all, snacks included.",
+      "slotCount": "Choose 3 to 5 meals a day, snacks included.",
+      "snacks": "Snacks a day",
+      "snackCounts": {
+        "0": "None",
+        "1": "One",
+        "2": "Two"
+      },
+      "diet": "Diet",
+      "diets": {
+        "omnivore": {
+          "label": "Everything",
+          "detail": "Meat, fish and vegetarian dishes"
+        },
+        "vegetarian": {
+          "label": "Vegetarian",
+          "detail": "No meat or fish; dairy and eggs are fine"
+        },
+        "vegan": {
+          "label": "Vegan",
+          "detail": "Plant-based only"
+        }
+      },
+      "allergens": "Leave out these allergens",
+      "mayContain": "Allergen tags cover ingredients, not ‘may contain’ traces. With a severe allergy, check the package label.",
+      "batch": "Batch cooking",
+      "batchDetail": "Cook dinner for two days at once: the 1st, 3rd and 5th days’ dinners are eaten again the next day.",
+      "create": "Create my plan",
+      "creating": "Creating your plan…",
+      "failed": "The plan couldn’t be saved. Try again."
     }
   },
   "profile": {
@@ -199,5 +234,30 @@
   "units": {
     "kcal": "{{value}} kcal",
     "g": "{{value}} g"
+  },
+  "slots": {
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "snack": "Snack"
+  },
+  "allergens": {
+    "gluten": "Cereals with gluten",
+    "crustaceans": "Crustaceans",
+    "eggs": "Eggs",
+    "fish": "Fish",
+    "peanuts": "Peanuts",
+    "soy": "Soy",
+    "milk": "Milk",
+    "nuts": "Tree nuts",
+    "celery": "Celery",
+    "mustard": "Mustard",
+    "sesame": "Sesame",
+    "sulphites": "Sulphites",
+    "lupin": "Lupin",
+    "molluscs": "Molluscs"
+  },
+  "today": {
+    "targets": "This week’s target: {{kcal}} kcal a day · protein {{protein}} g · fat {{fat}} g · carbs {{carbs}} g"
   }
 }
