@@ -16,7 +16,7 @@ describe("schema", () => {
 
   test("an empty database migrates to version 1 with all seven stores", async () => {
     const name = freshName();
-    const storage = createStorage(name);
+    const storage = createStorage({ name });
     expect(await storage.list("weighIns")).toEqual([]);
     await storage.close();
     const db = await openDB(name);
@@ -29,7 +29,7 @@ describe("schema", () => {
 
 describe("round trip", () => {
   test.each(STORE_NAMES)("%s: put, get, list and remove", async (store: StoreName) => {
-    const storage = createStorage(freshName());
+    const storage = createStorage({ name: freshName() });
     const record = SAMPLES[store];
     const key = (STORES[store] as (r: typeof record) => string | string[])(record);
     await storage.put(store, record);
@@ -41,7 +41,7 @@ describe("round trip", () => {
   });
 
   test("single-record stores keep one record; keyed stores keep one per key", async () => {
-    const storage = createStorage(freshName());
+    const storage = createStorage({ name: freshName() });
     await storage.put("phase", SAMPLES.phase);
     await storage.put("phase", { ...SAMPLES.phase, weekIndex: 0 });
     expect(await storage.list("phase")).toEqual([{ ...SAMPLES.phase, weekIndex: 0 }]);
@@ -56,7 +56,7 @@ describe("round trip", () => {
   });
 
   test("a shopping tick is keyed by range and item", async () => {
-    const storage = createStorage(freshName());
+    const storage = createStorage({ name: freshName() });
     const tick = SAMPLES.shoppingTicks;
     await storage.put("shoppingTicks", tick);
     await storage.put("shoppingTicks", { ...tick, to: "2026-12-30" });

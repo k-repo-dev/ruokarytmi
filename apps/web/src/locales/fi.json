@@ -1,6 +1,12 @@
 {
-  "app": { "name": "Ruokarytmi" },
-  "nav": { "main": "Päävalikko", "more": "Lisää", "tabs": "Välilehdet" },
+  "app": {
+    "name": "Ruokarytmi"
+  },
+  "nav": {
+    "main": "Päävalikko",
+    "more": "Lisää",
+    "tabs": "Välilehdet"
+  },
   "page": {
     "onboarding": "Aloitus",
     "today": "Tänään",
@@ -10,5 +16,16 @@
     "saved": "Tallennetut",
     "settings": "Asetukset"
   },
-  "language": { "label": "Kieli", "fi": "Suomi", "sv": "Svenska", "en": "English" }
+  "language": {
+    "label": "Kieli",
+    "fi": "Suomi",
+    "sv": "Svenska",
+    "en": "English"
+  },
+  "common": {
+    "close": "Sulje"
+  },
+  "storage": {
+    "unreadable": "Osaa tallennetuista tiedoista ei voitu lukea."
+  }
 }

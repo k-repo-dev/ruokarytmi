@@ -1,6 +1,12 @@
 {
-  "app": { "name": "Ruokarytmi" },
-  "nav": { "main": "Huvudmeny", "more": "Mer", "tabs": "Flikar" },
+  "app": {
+    "name": "Ruokarytmi"
+  },
+  "nav": {
+    "main": "Huvudmeny",
+    "more": "Mer",
+    "tabs": "Flikar"
+  },
   "page": {
     "onboarding": "Kom igång",
     "today": "I dag",
@@ -10,5 +16,16 @@
     "saved": "Sparade",
     "settings": "Inställningar"
   },
-  "language": { "label": "Språk", "fi": "Suomi", "sv": "Svenska", "en": "English" }
+  "language": {
+    "label": "Språk",
+    "fi": "Suomi",
+    "sv": "Svenska",
+    "en": "English"
+  },
+  "common": {
+    "close": "Stäng"
+  },
+  "storage": {
+    "unreadable": "En del sparade uppgifter kunde inte läsas."
+  }
 }

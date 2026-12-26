@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { NavLink, Outlet } from "react-router";
 import { SIDE_PAGES, TAB_PAGES } from "../routes";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { StorageNoticeBanner } from "./StorageNoticeBanner";
 
 const link = ({ isActive }: { isActive: boolean }) =>
   `rounded-full px-2 py-1.5 text-sm font-semibold md:px-3 md:text-base ${isActive ? "bg-honey text-ink" : "text-muted hover:text-ink"}`;
@@ -47,6 +48,7 @@ export function Layout() {
           <LanguageSwitch />
         </div>
       </header>
+      <StorageNoticeBanner />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-24 md:pb-6">
         <Outlet />
       </main>
