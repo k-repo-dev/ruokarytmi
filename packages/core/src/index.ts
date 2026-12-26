@@ -1,6 +1,8 @@
 export const PACKAGE_NAME = "@ruokarytmi/core";
 export * from "./energy";
 export * from "./macros";
+export * from "./profile";
+export * from "./transitions";
 export * from "./recipe";
 export * from "./dayLp";
 export * from "./rounding";
