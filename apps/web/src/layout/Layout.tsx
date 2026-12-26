@@ -1,0 +1,62 @@
+import { NavLink, Outlet } from "react-router";
+import { LABEL } from "../labels";
+import { SIDE_PAGES, TAB_PAGES } from "../routes";
+
+const link = ({ isActive }: { isActive: boolean }) =>
+  `rounded-full px-3 py-1.5 font-semibold ${isActive ? "bg-honey text-ink" : "text-muted hover:text-ink"}`;
+
+/**
+ * The app frame (U5): from 768 px a top bar with every page; below it a header with Saved and
+ * Settings, and a bottom tab bar with Today, Week, Shopping and Progress.
+ */
+export function Layout() {
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <header className="border-b border-line bg-ground">
+        <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3">
+          <NavLink to="/today" className="font-display text-xl font-extrabold text-accent">
+            Ruokarytmi
+          </NavLink>
+          <nav aria-label="Main" data-testid="top-bar" className="ml-auto hidden gap-1 md:flex">
+            {[...TAB_PAGES, ...SIDE_PAGES].map((p) => (
+              <NavLink key={p.key} to={p.path} className={link}>
+                {LABEL[p.key]}
+              </NavLink>
+            ))}
+          </nav>
+          <nav
+            aria-label="More"
+            data-testid="phone-header"
+            className="ml-auto flex gap-1 md:hidden"
+          >
+            {SIDE_PAGES.map((p) => (
+              <NavLink key={p.key} to={p.path} className={link}>
+                {LABEL[p.key]}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-24 md:pb-6">
+        <Outlet />
+      </main>
+      <nav
+        aria-label="Tabs"
+        data-testid="tab-bar"
+        className="fixed inset-x-0 bottom-0 grid grid-cols-4 border-t border-line bg-ground md:hidden"
+      >
+        {TAB_PAGES.map((p) => (
+          <NavLink
+            key={p.key}
+            to={p.path}
+            className={({ isActive }) =>
+              `py-3 text-center text-sm font-semibold ${isActive ? "text-accent" : "text-muted"}`
+            }
+          >
+            {LABEL[p.key]}
+          </NavLink>
+        ))}
+      </nav>
+    </div>
+  );
+}

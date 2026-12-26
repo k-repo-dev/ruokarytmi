@@ -1,7 +1,19 @@
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
+import { Layout } from "./layout/Layout";
+import { Placeholder } from "./pages/Placeholder";
+import { PAGES } from "./routes";
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { index: true, element: <Navigate to="/today" replace /> },
+      ...PAGES.map((p) => ({ path: p.path, element: <Placeholder page={p.key} /> })),
+      { path: "*", element: <Navigate to="/today" replace /> },
+    ],
+  },
+]);
+
 export function App() {
-  return (
-    <main className="mx-auto max-w-3xl p-6">
-      <h1 className="font-display text-3xl font-extrabold text-accent">Ruokarytmi</h1>
-    </main>
-  );
+  return <RouterProvider router={router} />;
 }
