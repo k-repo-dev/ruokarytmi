@@ -14,7 +14,8 @@
     "shopping": "Ostoslista",
     "progress": "Edistyminen",
     "saved": "Tallennetut",
-    "settings": "Asetukset"
+    "settings": "Asetukset",
+    "shoppingList": "Ostoslista"
   },
   "language": {
     "label": "Kieli",
@@ -352,5 +353,42 @@
       "confirm": "Suunnittele uudelleen",
       "keep": "Pidä tämä suunnitelma"
     }
+  },
+  "shopping": {
+    "subtitle": "Suunnittelemiisi aterioihin · painot ostettaessa",
+    "from": "Alkaen",
+    "to": "Asti",
+    "sectionsLabel": "Osastot",
+    "all": "Kaikki · {{count}}",
+    "chip": "{{section}} · {{count}}",
+    "pieces_one": "{{count}} kpl · {{grams}} g",
+    "pieces_other": "{{count}} kpl · {{grams}} g",
+    "edible": "sis. syömäkelvottomat osat ({{pct}} % syötävää)",
+    "pantry": "Tarkista, onko kotona",
+    "sections": {
+      "produce": "Hedelmät ja vihannekset",
+      "meatFish": "Liha ja kala",
+      "dairyEggs": "Maito ja munat",
+      "breadDry": "Leipä ja kuivatuotteet",
+      "frozen": "Pakasteet",
+      "other": "Muut"
+    },
+    "empty": {
+      "title": "Ei ostettavaa",
+      "text": "Mikään suunnitelma ei kata tätä päivää tai tulevia päiviä.",
+      "week": "Suunnittele viikko"
+    },
+    "bought": "{{done}} / {{total}} ostettu",
+    "copy": {
+      "title": "Ostoslista {{dates}}",
+      "date": "{{weekday}} {{day}}.{{month}}.",
+      "pieces_one": "{{count}} kpl ({{grams}} g)",
+      "pieces_other": "{{count}} kpl ({{grams}} g)",
+      "pantry": "Tarkista, onko kotona: {{items}}"
+    },
+    "copyButton": "Kopioi tekstinä",
+    "print": "Tulosta",
+    "share": "Jaa",
+    "copied": "Kopioitu"
   }
 }

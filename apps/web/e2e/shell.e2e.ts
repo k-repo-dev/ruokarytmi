@@ -28,7 +28,9 @@ for (const [language, strings] of Object.entries(LOCALES)) {
     await useLanguage(page, language as keyof typeof LOCALES);
     for (const p of PAGES.filter((p) => p.key !== "onboarding")) {
       await page.goto(p.path);
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText(strings.page[p.key]);
+      // The Shopping tab's short label heads the page in full ("Shopping list").
+      const heading = p.key === "shopping" ? strings.page.shoppingList : strings.page[p.key];
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
       await expect(page.locator("html")).toHaveAttribute("lang", language);
     }
   });

@@ -15,7 +15,7 @@ export function Layout() {
   const { t } = useTranslation();
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-line bg-ground">
+      <header className="border-b border-line bg-ground print:hidden">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 gap-y-2 px-3 py-3 md:gap-4 md:px-4">
           <NavLink
             to="/today"
@@ -49,13 +49,13 @@ export function Layout() {
         </div>
       </header>
       <StorageNoticeBanner />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-6">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-6 print:p-0">
         <Outlet />
       </main>
       <nav
         aria-label={t("nav.tabs")}
         data-testid="tab-bar"
-        className="fixed inset-x-0 bottom-0 grid grid-cols-4 border-t border-line bg-ground pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 grid grid-cols-4 border-t border-line bg-ground pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
       >
         {TAB_PAGES.map((p) => (
           <NavLink
