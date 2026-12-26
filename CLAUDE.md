@@ -208,6 +208,15 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Week (#20): shows the plan that holds today; New plan and the batch re-plan start at today.
     The grid shows from 1024 px (`lg`), day chips below. A gap card lists only what is outside
     the tolerance (both when on the edge). Toggling batch cooking saves it, then asks.
+  - Shopping (#21): the range is `?from`/`?to` when the plan holding `from` has them, else today
+    (or the plan's first day) to the plan's last day; with no plan holding today, the next plan
+    to start. `to` before `from` becomes the last day. Rows sort by name in the UI language.
+  - Shopping (#21): a tick belongs to its exact range (`[from, to, itemKey]`), so it survives a
+    re-plan; ticks of items no longer listed are hidden. Under 100% edible, a row says
+    "includes inedible parts (85% edible)" (fi "sis. kuoret", sv "inkl. skal").
+  - Shopping (#21): copied text is the title with dates (fi "ma 21.12.", sv "mån 21/12", en
+    "Mon 21 Dec"), a blank line, each section as "- name amount", pieces as "2 kpl (380 g)",
+    then the pantry lower-cased on one line. Ticks don't change it; Share sends the same text.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
