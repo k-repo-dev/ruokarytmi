@@ -377,6 +377,7 @@
       "title": "Inget att handla",
       "text": "Ingen plan täcker i dag eller dagarna framåt.",
       "week": "Planera en vecka"
-    }
+    },
+    "bought": "{{done}} / {{total}} köpt"
   }
 }

@@ -1,14 +1,20 @@
 import type { StoreSection } from "@ruokarytmi/core";
 import { catalog, catalogLookup } from "@ruokarytmi/fooddb";
-import { useMemo, useState } from "react";
-import { ToggleButton, ToggleButtonGroup } from "react-aria-components";
+import { useEffect, useMemo, useState } from "react";
+import {
+  CheckboxButton,
+  CheckboxField,
+  ToggleButton,
+  ToggleButtonGroup,
+} from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useNavigate } from "react-router";
 import { formatNumber } from "../format";
 import { pickLanguage } from "../language";
 import type { ShoppingData } from "../shopping/data";
 import { DateSelect } from "../shopping/DateSelect";
-import { type ShoppingRow, shoppingRange, shoppingView } from "../shopping/list";
+import { type ShoppingRow, shoppingRange, shoppingView, tickedKeys } from "../shopping/list";
+import { storage } from "../storage";
 import { dateOf } from "../today/day";
 
 export { shoppingLoader } from "../shopping/data";
@@ -26,6 +32,7 @@ export function Shopping() {
   const navigate = useNavigate();
   const lang = pickLanguage(i18n.language, []);
   const [filter, setFilter] = useState<StoreSection | "all">("all");
+  const [failed, setFailed] = useState(false);
   const range = useMemo(
     () => shoppingRange(data.plans, data.today, data.asked),
     [data.plans, data.today, data.asked],
@@ -34,6 +41,14 @@ export function Shopping() {
     () => (range ? shoppingView(range, data.recipes, catalogLookup, CATALOG, lang) : null),
     [range, data.recipes, lang],
   );
+  const stored = useMemo(
+    () => (range ? tickedKeys(data.ticks, range) : new Set<string>()),
+    [data.ticks, range],
+  );
+  const [ticked, setTicked] = useState(stored);
+  useEffect(() => {
+    setTicked(stored);
+  }, [stored]);
   const n = (v: number) => formatNumber(v, i18n.language);
   const format = (date: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(i18n.language, { ...options, timeZone: "UTC" }).format(dateOf(date));
@@ -43,16 +58,16 @@ export function Shopping() {
       day: format(date, { day: "numeric" }),
     });
 
-  const header = (
+  const header = (subtitle: string) => (
     <div>
-      <p className="text-sm text-muted">{t("shopping.subtitle")}</p>
+      <p className="text-sm text-muted">{subtitle}</p>
       <h1 className="font-display text-3xl font-extrabold md:text-4xl">{t("page.shoppingList")}</h1>
     </div>
   );
   if (!range || !view) {
     return (
       <div className="flex flex-col gap-5">
-        {header}
+        {header(t("shopping.subtitle"))}
         <section className={`${card} flex flex-col items-start gap-3`}>
           <h2 className="font-display text-xl font-extrabold">{t("shopping.empty.title")}</h2>
           <p>{t("shopping.empty.text")}</p>
@@ -68,6 +83,26 @@ export function Shopping() {
     void navigate(`/shopping?from=${from}&to=${to < from ? from : to}`, { replace: true });
   };
   const count = view.sections.reduce((sum, s) => sum + s.rows.length, 0);
+  const bought = view.sections.reduce(
+    (sum, s) => sum + s.rows.filter((r) => ticked.has(r.key)).length,
+    0,
+  );
+  const tick = (itemKey: string, on: boolean) => {
+    setTicked((current) => {
+      const next = new Set(current);
+      if (on) next.add(itemKey);
+      else next.delete(itemKey);
+      return next;
+    });
+    setFailed(false);
+    const { from, to } = range;
+    (on
+      ? storage.put("shoppingTicks", { from, to, itemKey })
+      : storage.remove("shoppingTicks", [from, to, itemKey])
+    ).catch(() => {
+      setFailed(true);
+    });
+  };
   const shown = view.sections.filter((s) => filter === "all" || s.section === filter);
   const amount = (row: ShoppingRow) =>
     row.pieces === undefined
@@ -77,7 +112,9 @@ export function Shopping() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        {header}
+        {header(
+          `${t("shopping.subtitle")} · ${t("shopping.bought", { done: bought, total: count })}`,
+        )}
         <div className="flex flex-wrap items-end gap-2">
           <DateSelect
             label={t("shopping.from")}
@@ -120,6 +157,11 @@ export function Shopping() {
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
+      {failed && (
+        <p role="alert" className="font-bold text-accent">
+          {t("data.failed")}
+        </p>
+      )}
 
       <div className="gap-4.5 md:columns-2">
         {shown.map(({ section, rows }) => (
@@ -138,19 +180,52 @@ export function Shopping() {
               {rows.map((row) => (
                 <li
                   key={row.key}
-                  className="flex min-h-13 items-center gap-3 border-t border-[#f1e9df] py-1.5"
+                  data-testid={`item-${row.key}`}
+                  className="border-t border-[#f1e9df]"
                 >
-                  <span>
-                    {row.name}
-                    {row.ediblePct !== undefined && (
-                      <span className="block text-sm text-muted">
-                        {t("shopping.edible", { pct: n(row.ediblePct) })}
-                      </span>
-                    )}
-                  </span>
-                  <span data-testid="amount" className="ml-auto font-bold whitespace-nowrap">
-                    {amount(row)}
-                  </span>
+                  <CheckboxField
+                    isSelected={ticked.has(row.key)}
+                    onChange={(on) => {
+                      tick(row.key, on);
+                    }}
+                  >
+                    <CheckboxButton className="flex min-h-13 w-full cursor-pointer items-center gap-3 rounded-lg py-1.5 outline-accent outline-offset-2 data-[focus-visible]:outline-2">
+                      {({ isSelected }) => (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className={`flex size-5.5 flex-none items-center justify-center rounded-md border-2 ${isSelected ? "border-accent bg-accent text-white" : "border-muted bg-white"}`}
+                          >
+                            {isSelected && (
+                              <svg
+                                viewBox="0 0 12 10"
+                                className="size-3"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                              >
+                                <path d="M1 5l3.5 3.5L11 1" />
+                              </svg>
+                            )}
+                          </span>
+                          <span className={isSelected ? "text-muted line-through" : ""}>
+                            {row.name}
+                            {row.ediblePct !== undefined && (
+                              <span className="block text-sm text-muted">
+                                {t("shopping.edible", { pct: n(row.ediblePct) })}
+                              </span>
+                            )}
+                          </span>
+                          <span
+                            data-testid="amount"
+                            className="ml-auto font-bold whitespace-nowrap"
+                          >
+                            {amount(row)}
+                          </span>
+                        </>
+                      )}
+                    </CheckboxButton>
+                  </CheckboxField>
                 </li>
               ))}
             </ul>

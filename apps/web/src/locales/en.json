@@ -377,6 +377,7 @@
       "title": "Nothing to shop for",
       "text": "No plan covers today or the days ahead.",
       "week": "Plan a week"
-    }
+    },
+    "bought": "{{done}} / {{total}} bought"
   }
 }

@@ -7,7 +7,7 @@ import {
 } from "@ruokarytmi/core";
 import type { Ingredient } from "@ruokarytmi/fooddb";
 import type { Language } from "../language";
-import type { PlanRecord } from "../storage";
+import type { PlanRecord, ShoppingTickRecord } from "../storage";
 import { findDay } from "../today/day";
 
 /** The plan a shopping list comes from and the days it covers. */
@@ -87,4 +87,14 @@ export function shoppingView(
     })),
     pantry: list.pantry.map(name).sort(byName),
   };
+}
+
+/**
+ * The ticked item keys of a range (L5). A tick belongs to its exact range, so it stays through a
+ * re-plan; ticks of items the list no longer has are not shown.
+ */
+export function tickedKeys(ticks: ShoppingTickRecord[], range: DateRange): Set<string> {
+  return new Set(
+    ticks.filter((t) => t.from === range.from && t.to === range.to).map((t) => t.itemKey),
+  );
 }

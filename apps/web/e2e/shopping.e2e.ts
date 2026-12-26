@@ -78,3 +78,42 @@ test("Week's Shopping list button opens the whole week; section chips filter", a
   await chips.first().click();
   await expect(sections).toHaveCount(all);
 });
+
+test("ticks survive a reload and a re-plan; they belong to their range", async ({ page }) => {
+  const plan = await planned(page);
+  const boxes = page.getByRole("checkbox");
+  await boxes.first().click({ force: true });
+  await boxes.nth(1).click({ force: true });
+  await expect(page.getByText(/ · 2 \/ \d+ bought$/)).toBeVisible();
+  await expect.poll(async () => (await getRecords(page, "shoppingTicks")).length).toBe(2);
+  const [kept] = (await getRecords(page, "shoppingTicks")) as { itemKey: string }[];
+
+  await page.reload();
+  await expect(boxes.first()).toBeChecked();
+  await expect(boxes.nth(1)).toBeChecked();
+  await expect(boxes.nth(2)).not.toBeChecked();
+
+  await boxes.nth(1).click({ force: true });
+  await expect.poll(async () => (await getRecords(page, "shoppingTicks")).length).toBe(1);
+
+  const dates = plan.plan.days.map((d) => d.date);
+  await page.goto(`/shopping?from=${dates[0] ?? ""}&to=${dates[0] ?? ""}`);
+  await expect(page.getByText(/ · 0 \/ \d+ bought$/)).toBeVisible();
+
+  await page.goto("/week");
+  await page.getByRole("button", { name: en.week.newPlan.button }).click();
+  await page.getByRole("button", { name: en.week.newPlan.confirm }).click();
+  await expect
+    .poll(async () => JSON.stringify(await getRecords(page, "plans")))
+    .not.toBe(JSON.stringify([plan]));
+  await page.goto("/shopping");
+  await expect(page.getByTestId("amount").first()).toBeVisible();
+  const listed = await page.getByTestId(`item-${kept?.itemKey ?? ""}`).count();
+  await expect(page.getByText(new RegExp(` · ${String(listed)} / \\d+ bought$`))).toBeVisible();
+  if (listed > 0) {
+    await expect(
+      page.getByTestId(`item-${kept?.itemKey ?? ""}`).getByRole("checkbox"),
+    ).toBeChecked();
+  }
+  await expectNoAxeViolations(page);
+});

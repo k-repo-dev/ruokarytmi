@@ -5,7 +5,7 @@ import { EMPTY_FOOD } from "../onboarding/food";
 import { onboardingRecords } from "../onboarding/records";
 import { planFirstWeek } from "../plan";
 import { libraryRecipes } from "../today/data";
-import { shoppingRange, shoppingView } from "./list";
+import { shoppingRange, shoppingView, tickedKeys } from "./list";
 
 const records = onboardingRecords({
   eligibility: { isAdult: true, pregnantOrBreastfeeding: false, edHistoryOrMedical: false },
@@ -78,5 +78,18 @@ describe("shoppingView", () => {
       expect(row.name).toBe(byKey.get(row.key)?.names.en);
     }
     expect(view.pantry.length).toBeGreaterThan(0);
+  });
+});
+
+describe("tickedKeys", () => {
+  test("only the ticks of the exact range", () => {
+    const range = { from: "2026-12-26", to: "2026-12-28" };
+    const ticks = [
+      { ...range, itemKey: "banana" },
+      { ...range, itemKey: "eggs" },
+      { from: "2026-12-26", to: "2026-12-27", itemKey: "apple" },
+      { from: "2026-12-27", to: "2026-12-28", itemKey: "pear" },
+    ];
+    expect(tickedKeys(ticks, range)).toEqual(new Set(["banana", "eggs"]));
   });
 });

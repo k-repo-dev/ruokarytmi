@@ -377,6 +377,7 @@
       "title": "Ei ostettavaa",
       "text": "Mikään suunnitelma ei kata tätä päivää tai tulevia päiviä.",
       "week": "Suunnittele viikko"
-    }
+    },
+    "bought": "{{done}} / {{total}} ostettu"
   }
 }
