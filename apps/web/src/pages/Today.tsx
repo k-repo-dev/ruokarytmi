@@ -2,12 +2,11 @@ import { useMemo, useState } from "react";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useRevalidator } from "react-router";
-import { planFirstWeek } from "../plan";
-import { type PlanRecord, SINGLE_KEY, storage } from "../storage";
+import { type PlanRecord, storage } from "../storage";
 import { catalog, nutritionLookup } from "@ruokarytmi/fooddb";
 import { pickLanguage } from "../language";
 import { dateOf, findDay, isoWeek, neighbours } from "../today/day";
-import type { TodayData } from "../today/data";
+import { planSevenDays, type TodayData } from "../today/data";
 import { applySwap, fixedOf, planContext, setFixed } from "../today/actions";
 import { MealActions } from "../today/MealActions";
 import { MealCard } from "../today/MealCard";
@@ -64,21 +63,7 @@ export function Today() {
   });
 
   const planFromDate = async () => {
-    const [profile, phase] = await Promise.all([
-      storage.get("profile", SINGLE_KEY),
-      storage.get("phase", SINGLE_KEY),
-    ]);
-    if (!profile || !phase || !data.settings) throw new Error("No saved profile or settings");
-    const record = planFirstWeek({
-      profile,
-      phase,
-      settings: data.settings,
-      startDate: data.date,
-      seed: Math.floor(Math.random() * 2 ** 32),
-      recipes: data.recipes,
-      lookup: nutritionLookup,
-    });
-    await storage.put("plans", record);
+    await planSevenDays(data.date, data.recipes);
     await revalidator.revalidate();
   };
 

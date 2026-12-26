@@ -313,5 +313,22 @@
       "offTarget": "dagen utanför målet",
       "none": "Inget annat recept passar den här måltiden."
     }
+  },
+  "week": {
+    "title": "Vecka {{week}}",
+    "summary": "{{range}} · {{kcal}} kcal · {{protein}} g protein per dag",
+    "days": "Dagar",
+    "dayShort": "{{weekday}} {{day}}",
+    "dayLong": "{{weekday}} {{day}}",
+    "dinnerPhoto": "Middagsbild",
+    "onTarget": "✓ inom målet",
+    "kcalOff": "kcal {{value}}",
+    "proteinOff": "Protein {{value}} g",
+    "batch": "Sats {{part}}/2",
+    "shopping": "Inköpslista",
+    "empty": {
+      "title": "Ingen plan för den här veckan",
+      "text": "Dina planer täcker inte i dag än."
+    }
   }
 }

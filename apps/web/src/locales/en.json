@@ -313,5 +313,22 @@
       "offTarget": "day off target",
       "none": "No other recipe fits this meal."
     }
+  },
+  "week": {
+    "title": "Week {{week}}",
+    "summary": "{{range}} · {{kcal}} kcal · {{protein}} g protein a day",
+    "days": "Days",
+    "dayShort": "{{weekday}} {{day}}",
+    "dayLong": "{{weekday}} {{day}}",
+    "dinnerPhoto": "Dinner photo",
+    "onTarget": "✓ on target",
+    "kcalOff": "kcal {{value}}",
+    "proteinOff": "Protein {{value}} g",
+    "batch": "Batch {{part}}/2",
+    "shopping": "Shopping list",
+    "empty": {
+      "title": "No plan for this week",
+      "text": "Your plans don’t cover today yet."
+    }
   }
 }

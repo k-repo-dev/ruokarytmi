@@ -313,5 +313,22 @@
       "offTarget": "päivä ei tavoitteessa",
       "none": "Mikään muu resepti ei sovi tähän ateriaan."
     }
+  },
+  "week": {
+    "title": "Viikko {{week}}",
+    "summary": "{{range}} · {{kcal}} kcal · {{protein}} g proteiinia päivässä",
+    "days": "Päivät",
+    "dayShort": "{{weekday}} {{day}}.",
+    "dayLong": "{{weekday}} {{day}}.",
+    "dinnerPhoto": "Päivällisen kuva",
+    "onTarget": "✓ tavoitteessa",
+    "kcalOff": "kcal {{value}}",
+    "proteinOff": "Proteiini {{value}} g",
+    "batch": "Erä {{part}}/2",
+    "shopping": "Ostoslista",
+    "empty": {
+      "title": "Tälle viikolle ei ole suunnitelmaa",
+      "text": "Suunnitelmasi eivät vielä kata tätä päivää."
+    }
   }
 }

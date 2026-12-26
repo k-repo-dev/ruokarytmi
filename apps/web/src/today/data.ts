@@ -1,7 +1,7 @@
 import type { DailyTargets, Recipe } from "@ruokarytmi/core";
-import { loadRecipeLibrary } from "@ruokarytmi/fooddb";
+import { loadRecipeLibrary, nutritionLookup } from "@ruokarytmi/fooddb";
 import type { LoaderFunctionArgs } from "react-router";
-import { localDate, weekTargets } from "../plan";
+import { localDate, planFirstWeek, weekTargets } from "../plan";
 import { type PlanRecord, type SettingsRecord, SINGLE_KEY, storage } from "../storage";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -27,6 +27,26 @@ export interface TodayData {
   plans: PlanRecord[];
   recipes: Recipe[];
   saved: Recipe[];
+}
+
+/** Plans 7 days from `startDate` with the saved profile, phase and settings, and saves it. */
+export async function planSevenDays(startDate: string, recipes: Recipe[]): Promise<void> {
+  const [profile, phase, settings] = await Promise.all([
+    storage.get("profile", SINGLE_KEY),
+    storage.get("phase", SINGLE_KEY),
+    storage.get("settings", SINGLE_KEY),
+  ]);
+  if (!profile || !phase || !settings) throw new Error("No saved profile, phase or settings");
+  const record = planFirstWeek({
+    profile,
+    phase,
+    settings,
+    startDate,
+    seed: Math.floor(Math.random() * 2 ** 32),
+    recipes,
+    lookup: nutritionLookup,
+  });
+  await storage.put("plans", record);
 }
 
 export async function todayLoader({ request }: LoaderFunctionArgs): Promise<TodayData> {

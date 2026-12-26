@@ -1,0 +1,90 @@
+import { expect, type Page, test } from "@playwright/test";
+import en from "../src/locales/en.json" with { type: "json" };
+import { expectNoAxeViolations } from "./axe";
+import { getRecords, ONBOARDED, putRecords, seedOnboarded } from "./seed";
+
+const W = en.week;
+
+interface StoredMeal {
+  slot: string;
+  recipeId: string;
+  grams: Record<string, number>;
+  pieces: Record<string, number>;
+  batchWith?: string;
+}
+
+interface StoredPlan {
+  weekStart: string;
+  plan: {
+    days: { date: string; totals: { kcal: number }; status: object; meals: StoredMeal[] }[];
+    emptySlots: string[];
+  };
+  fixed: Record<string, { locked: number[]; eaten: number[] }>;
+}
+
+async function storedPlan(page: Page): Promise<StoredPlan> {
+  const [plan] = (await getRecords(page, "plans")) as StoredPlan[];
+  if (!plan) throw new Error("no plan saved");
+  return plan;
+}
+
+/** Case A onboarded, with a week planned from today through the Week page's empty state. */
+async function planned(page: Page, settings: object = {}): Promise<StoredPlan> {
+  await seedOnboarded(page);
+  await putRecords(page, [
+    ["settings", "current", { ...(ONBOARDED.settings as object), ...settings }],
+  ]);
+  await page.goto("/week");
+  await expect(page.getByRole("heading", { name: W.empty.title })).toBeVisible();
+  await expectNoAxeViolations(page);
+  await page.getByRole("button", { name: en.today.empty.plan }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Week \d+$/);
+  return storedPlan(page);
+}
+
+const isPhone = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024;
+
+test("desktop: 7 day cards with each day's meals and kcal; axe passes", async ({ page }) => {
+  test.skip(isPhone(page), "the grid is for wide screens");
+  const plan = await planned(page);
+  const cards = page.getByRole("region", { name: W.days }).getByRole("article");
+  await expect(cards).toHaveCount(7);
+  for (const [i, day] of plan.plan.days.entries()) {
+    const card = cards.nth(i);
+    await expect(card.getByRole("listitem")).toHaveCount(day.meals.length);
+    await expect(card).toContainText(
+      `${day.totals.kcal.toLocaleString("en", { maximumFractionDigits: 0 })} kcal`,
+    );
+  }
+  await expect(page.getByText("21 December", { exact: false })).toHaveCount(0);
+  await expectNoAxeViolations(page);
+  await cards.nth(1).getByRole("link").click();
+  await expect(page).toHaveURL(new RegExp(`/today\\?date=${plan.plan.days[1]?.date ?? ""}$`));
+});
+
+test("phone: the day chips switch the day shown; axe passes", async ({ page }) => {
+  test.skip(!isPhone(page), "the chips are for narrow screens");
+  const plan = await planned(page);
+  const chips = page.getByRole("radiogroup", { name: W.days }).getByRole("radio");
+  await expect(chips).toHaveCount(7);
+  await expect(chips.first()).toHaveAttribute("aria-checked", "true");
+  const third = plan.plan.days[2];
+  if (!third) throw new Error("no third day");
+  const name = (await chips.nth(2).getAttribute("aria-label")) ?? "";
+  await chips.nth(2).click();
+  await expect(chips.nth(2)).toHaveAttribute("aria-checked", "true");
+  const shown = page.getByRole("region", { name });
+  await expect(shown.getByRole("listitem")).toHaveCount(third.meals.length);
+  await expect(shown).toContainText(
+    `${third.totals.kcal.toLocaleString("en", { maximumFractionDigits: 0 })} kcal`,
+  );
+  await expectNoAxeViolations(page);
+});
+
+test("the Shopping list button opens this week's range", async ({ page }) => {
+  const plan = await planned(page);
+  const from = plan.plan.days[0]?.date ?? "";
+  const to = plan.plan.days[6]?.date ?? "";
+  await page.getByRole("link", { name: W.shopping }).click();
+  await expect(page).toHaveURL(new RegExp(`/shopping\\?from=${from}&to=${to}$`));
+});
