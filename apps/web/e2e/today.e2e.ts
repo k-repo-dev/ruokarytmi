@@ -69,3 +69,33 @@ test("previous and next move through the planned days", async ({ page }) => {
   await expect(page).toHaveURL(new RegExp(`/today\\?date=${String(today)}$`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.page.today);
 });
+
+test("meal cards show the recipe, chips, ingredient rows and steps; the footer has the notes", async ({
+  page,
+}) => {
+  const plan = await planned(page);
+  const meals = page.getByRole("region", { name: T.meals }).getByRole("article");
+  const first = plan.plan.days[0] as unknown as { meals: { slot: string }[] };
+  await expect(meals).toHaveCount(first.meals.length);
+  const card = meals.first();
+  await expect(card.getByRole("heading", { level: 2 })).not.toBeEmpty();
+  await expect(card).toContainText(/\d kcal/);
+  await expect(card).toContainText(/\d g protein/);
+  await expect(
+    card.getByRole("list", { name: T.meal.ingredients }).getByRole("listitem").first(),
+  ).toBeVisible();
+  // The library's English texts aren't reviewed yet (#15), so every card says so.
+  await expect(card).toContainText(T.meal.aiTranslated.toUpperCase(), { ignoreCase: true });
+
+  const steps = card.getByRole("list").nth(1);
+  await expect(steps).toBeHidden();
+  await card.getByText(T.meal.howTo).click();
+  await expect(steps).toBeVisible();
+
+  await expect(page.getByText(T.footer.weights)).toBeVisible();
+  await expect(page.getByText(T.footer.mayContain)).toBeVisible();
+  await expect(
+    page.getByText(/^Nutrition data: Fineli®.*release 20\.0, CC BY 4\.0$/),
+  ).toBeVisible();
+  await expectNoAxeViolations(page);
+});

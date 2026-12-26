@@ -4,12 +4,16 @@ import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useRevalidator } from "react-router";
 import { planFirstWeek } from "../plan";
 import { SINGLE_KEY, storage } from "../storage";
-import { nutritionLookup } from "@ruokarytmi/fooddb";
+import { catalog, nutritionLookup } from "@ruokarytmi/fooddb";
 import { dateOf, findDay, isoWeek, neighbours } from "../today/day";
 import type { TodayData } from "../today/data";
+import { MealCard } from "../today/MealCard";
 import { TargetsCard } from "../today/TargetsCard";
+import { TodayFooter } from "../today/TodayFooter";
 
 export { todayLoader } from "../today/data";
+
+const CATALOG = new Map(catalog.map((i) => [i.key, i]));
 
 const button =
   "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-white px-4 font-bold outline-accent outline-offset-2 focus-visible:outline-2";
@@ -82,7 +86,26 @@ export function Today() {
         </nav>
       </div>
       {ref && data.targets ? (
-        <TargetsCard day={ref.day} targets={data.targets} />
+        <>
+          <TargetsCard day={ref.day} targets={data.targets} />
+          <section aria-label={t("today.meals")} className="grid gap-4.5 md:grid-cols-2">
+            {ref.day.meals.map((meal, i) => {
+              const recipe = data.recipes.find((r) => r.id === meal.recipeId);
+              if (!recipe) return null;
+              const eaten = ref.record.fixed[ref.day.date]?.eaten.includes(i) ?? false;
+              return (
+                <MealCard
+                  key={`${String(i)}-${meal.recipeId}`}
+                  meal={meal}
+                  recipe={recipe}
+                  catalog={CATALOG}
+                  lookup={nutritionLookup}
+                  eaten={eaten}
+                />
+              );
+            })}
+          </section>
+        </>
       ) : (
         <section className="flex flex-col items-start gap-3 rounded-[20px] bg-white p-5">
           <h2 className="font-display text-xl font-extrabold">{t("today.empty.title")}</h2>
@@ -113,6 +136,7 @@ export function Today() {
           )}
         </section>
       )}
+      <TodayFooter />
     </div>
   );
 }
