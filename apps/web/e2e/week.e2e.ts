@@ -88,3 +88,80 @@ test("the Shopping list button opens this week's range", async ({ page }) => {
   await page.getByRole("link", { name: W.shopping }).click();
   await expect(page).toHaveURL(new RegExp(`/shopping\\?from=${from}&to=${to}$`));
 });
+
+/** Day `index` of the stored plan becomes a gap day: kcal −8.4%, protein −16 g. */
+async function makeGap(page: Page, plan: StoredPlan, index: number) {
+  const days = plan.plan.days.map((d, i) =>
+    i === index
+      ? {
+          ...d,
+          totals: { kcal: 2400, proteinG: 160, fatG: 70, carbG: 300 },
+          status: { kind: "gap", kcalDiffPct: -8.4, proteinDiffG: -16 },
+        }
+      : d,
+  );
+  await putRecords(page, [["plans", plan.weekStart, { ...plan, plan: { ...plan.plan, days } }]]);
+  await page.reload();
+}
+
+test("a gap day shows its banner with its numbers", async ({ page }) => {
+  const plan = await planned(page);
+  await makeGap(page, plan, 2);
+  if (isPhone(page)) {
+    await expect(page.getByRole("note")).toHaveCount(0);
+    await page.getByRole("radiogroup", { name: W.days }).getByRole("radio").nth(2).click();
+  }
+  const banner = page.getByRole("note");
+  await expect(banner).toHaveCount(1);
+  await expect(banner).toContainText(/ is off target: kcal -8\.4% · Protein -16 g\./);
+  await expectNoAxeViolations(page);
+  await banner.getByRole("link").click();
+  await expect(page).toHaveURL(new RegExp(`/today\\?date=${plan.plan.days[2]?.date ?? ""}$`));
+});
+
+test("New plan names what changes and keeps eaten and locked meals", async ({ page }) => {
+  const plan = await planned(page);
+  const today = plan.plan.days[0];
+  if (!today) throw new Error("no day");
+  const fixed = { [today.date]: { locked: [1], eaten: [0] } };
+  await putRecords(page, [["plans", plan.weekStart, { ...plan, fixed }]]);
+  await page.reload();
+
+  await page.getByRole("button", { name: W.newPlan.button }).click();
+  const dialog = page.getByRole("alertdialog", { name: W.newPlan.title });
+  await expect(dialog).toContainText("2 eaten or locked meals stay as they are.");
+  await expectNoAxeViolations(page);
+  await dialog.getByRole("button", { name: en.common.cancel }).click();
+  await expect(dialog).toBeHidden();
+  expect((await storedPlan(page)).plan).toEqual(plan.plan);
+
+  await page.getByRole("button", { name: W.newPlan.button }).click();
+  await dialog.getByRole("button", { name: W.newPlan.confirm }).click();
+  await expect
+    .poll(async () => (await storedPlan(page)).plan.days.map((d) => d.meals.map((m) => m.recipeId)))
+    .not.toEqual(plan.plan.days.map((d) => d.meals.map((m) => m.recipeId)));
+  const after = await storedPlan(page);
+  expect(after.plan.days[0]?.meals.slice(0, 2)).toEqual(today.meals.slice(0, 2));
+  expect(after.fixed).toEqual(fixed);
+});
+
+test("New plan works with the keyboard alone", async ({ page }) => {
+  const plan = await planned(page);
+  const newPlan = page.getByRole("button", { name: W.newPlan.button });
+  await newPlan.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(newPlan).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(dialog.getByRole("button", { name: en.common.cancel })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(dialog.getByRole("button", { name: W.newPlan.confirm })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeHidden();
+  await expect.poll(async () => (await storedPlan(page)).plan).not.toEqual(plan.plan);
+});

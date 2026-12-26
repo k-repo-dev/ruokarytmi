@@ -329,6 +329,21 @@
     "empty": {
       "title": "Tälle viikolle ei ole suunnitelmaa",
       "text": "Suunnitelmasi eivät vielä kata tätä päivää."
+    },
+    "gap": {
+      "title": "{{day}} ei ole tavoitteessa: {{numbers}}.",
+      "text": "Mikään reseptiyhdistelmä ei sopinut asetuksiisi sinä päivänä. Vaihda ateria, niin ero pienenee.",
+      "open": "Avaa {{day}}"
+    },
+    "newPlan": {
+      "button": "Uusi suunnitelma",
+      "title": "Tehdäänkö uusi suunnitelma?",
+      "changes": "{{range}}: uudet reseptit.",
+      "kept_one": "{{count}} syöty tai lukittu ateria säilyy ennallaan.",
+      "kept_other": "{{count}} syötyä tai lukittua ateriaa säilyy ennallaan.",
+      "noneKept": "Mitään ateriaa ei ole syöty tai lukittu, joten kaikki ateriat voivat vaihtua.",
+      "earlier": "Aiemmat päivät säilyvät ennallaan.",
+      "confirm": "Tee uusi suunnitelma"
     }
   }
 }

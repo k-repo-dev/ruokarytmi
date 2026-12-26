@@ -5,13 +5,17 @@ import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useRevalidator } from "react-router";
 import { formatNumber } from "../format";
 import { planSevenDays, type TodayData } from "../today/data";
+import { storage } from "../storage";
 import { dateOf, findDay, isoWeek } from "../today/day";
+import { ConfirmDialog } from "../week/ConfirmDialog";
 import { DayCard } from "../week/DayCard";
+import { GapBanner } from "../week/GapBanner";
 import { PhoneDay } from "../week/PhoneDay";
-import { chosenDay } from "../week/week";
+import { chosenDay, keptMeals, replanFrom, replanRecord } from "../week/week";
 
 const shape =
   "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-4 font-bold outline-accent outline-offset-2 focus-visible:outline-2 data-[disabled]:opacity-60";
+const button = `${shape} border-line bg-white`;
 const primary = `${shape} border-accent bg-accent text-white`;
 
 /** The 7-day plan at a glance (P7, P9): the plan that holds today. */
@@ -25,6 +29,7 @@ export function Week() {
   const record = ref?.record;
   const recipes = useMemo(() => new Map(data.recipes.map((r) => [r.id, r])), [data.recipes]);
   const [picked, setPicked] = useState(data.date);
+  const [confirmNew, setConfirmNew] = useState(false);
   const lang = i18n.language;
   const format = (date: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(lang, { ...options, timeZone: "UTC" }).format(dateOf(date));
@@ -87,6 +92,33 @@ export function Week() {
     timeZone: "UTC",
   }).formatRange(dateOf(first), dateOf(last));
   const chosen = chosenDay(record, picked);
+  const from = replanFrom(record, data.today);
+  const formatRange = (a: string, b: string) =>
+    a === b
+      ? format(a, { day: "numeric", month: "long" })
+      : new Intl.DateTimeFormat(lang, {
+          day: "numeric",
+          month: "long",
+          timeZone: "UTC",
+        }).formatRange(dateOf(a), dateOf(b));
+
+  const replan = () => {
+    const { targets, settings } = data;
+    if (!from || !targets || !settings) return;
+    run(() =>
+      storage.put(
+        "plans",
+        replanRecord(record, {
+          targets,
+          settings,
+          recipes: data.recipes,
+          lookup: nutritionLookup,
+          seed: Math.floor(Math.random() * 2 ** 32),
+          fromDate: from,
+        }),
+      ),
+    );
+  };
 
   return (
     <div className="flex flex-col gap-5">
@@ -106,6 +138,15 @@ export function Week() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Button
+            className={button}
+            isDisabled={busy || !from || !data.targets || !data.settings}
+            onPress={() => {
+              setConfirmNew(true);
+            }}
+          >
+            {t("week.newPlan.button")}
+          </Button>
           <Link to={`/shopping?from=${first}&to=${last}`} className={primary}>
             {t("week.shopping")}
           </Link>
@@ -116,6 +157,12 @@ export function Week() {
           {t("data.failed")}
         </p>
       )}
+
+      <div className="hidden flex-col gap-2.5 lg:flex">
+        {days.map((day) => (
+          <GapBanner key={day.date} day={day} title={longTitle(day.date)} />
+        ))}
+      </div>
 
       <section aria-label={t("week.days")} className="hidden grid-cols-7 gap-2.5 lg:grid">
         {days.map((day) => (
@@ -153,6 +200,7 @@ export function Week() {
             </ToggleButton>
           ))}
         </ToggleButtonGroup>
+        {chosen && <GapBanner day={chosen} title={longTitle(chosen.date)} />}
         {chosen && (
           <PhoneDay
             day={chosen}
@@ -162,6 +210,25 @@ export function Week() {
           />
         )}
       </div>
+
+      {from && (
+        <ConfirmDialog
+          isOpen={confirmNew}
+          onOpenChange={setConfirmNew}
+          title={t("week.newPlan.title")}
+          confirm={t("week.newPlan.confirm")}
+          cancel={t("common.cancel")}
+          onConfirm={replan}
+        >
+          <p>{t("week.newPlan.changes", { range: formatRange(from, last) })}</p>
+          <p>
+            {keptMeals(record, from) > 0
+              ? t("week.newPlan.kept", { count: keptMeals(record, from) })
+              : t("week.newPlan.noneKept")}
+          </p>
+          {from > first && <p>{t("week.newPlan.earlier")}</p>}
+        </ConfirmDialog>
+      )}
     </div>
   );
 }

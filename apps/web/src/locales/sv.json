@@ -329,6 +329,21 @@
     "empty": {
       "title": "Ingen plan för den här veckan",
       "text": "Dina planer täcker inte i dag än."
+    },
+    "gap": {
+      "title": "{{day}} är utanför målet: {{numbers}}.",
+      "text": "Ingen receptkombination passade dina inställningar den dagen. Byt en måltid för att minska skillnaden.",
+      "open": "Öppna {{day}}"
+    },
+    "newPlan": {
+      "button": "Ny plan",
+      "title": "Göra en ny plan?",
+      "changes": "{{range}} får nya recept.",
+      "kept_one": "{{count}} äten eller låst måltid blir kvar som den är.",
+      "kept_other": "{{count}} ätna eller låsta måltider blir kvar som de är.",
+      "noneKept": "Ingen måltid är äten eller låst, så alla måltider kan ändras.",
+      "earlier": "Tidigare dagar blir kvar som de är.",
+      "confirm": "Gör en ny plan"
     }
   }
 }
