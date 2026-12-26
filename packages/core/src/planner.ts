@@ -86,6 +86,8 @@ export interface DayInput {
   uses?: Map<string, number>;
   /** A batch-cooked meal repeated with identical amounts (P9); the other meals adapt. */
   fixed?: { recipe: Recipe; meal: PlannedMeal };
+  /** Meals kept with identical amounts, by position in `slots`: eaten or locked ones (D10). */
+  pins?: Partial<Record<number, { recipe: Recipe; meal: PlannedMeal }>>;
 }
 
 /** Without batch cooking, no recipe is used more than this many times a week (P9). */
@@ -181,18 +183,16 @@ export function planDay(input: DayInput): Omit<DayPlan, "date"> {
   const { targets, slots, eligible, lookup, rng, fixed } = input;
   const attempt = (): SolvedMeals => {
     const uses = new Map(input.uses);
-    const picks = slots.flatMap((slot) => {
-      const recipe =
-        fixed?.meal.slot === slot
-          ? pinRecipe(fixed.recipe, fixed.meal)
-          : pick(eligible[slot] ?? [], uses, rng);
+    const picks = slots.flatMap((slot, s) => {
+      const pin = input.pins?.[s] ?? (fixed?.meal.slot === slot ? fixed : undefined);
+      const recipe = pin ? pinRecipe(pin.recipe, pin.meal) : pick(eligible[slot] ?? [], uses, rng);
       if (!recipe) return [];
       uses.set(recipe.id, (uses.get(recipe.id) ?? 0) + 1);
-      return [{ slot, recipe }];
+      return [{ slot, recipe, keep: pin?.meal }];
     });
     const result = solveMeals(picks, targets, lookup);
-    // The pinned meal is the batch-cooked one: keep it exactly as first planned.
-    const meals = result.meals.map((m) => (fixed?.meal.slot === m.slot ? fixed.meal : m));
+    // Pinned meals (batch-cooked, eaten, locked) are kept exactly as they were planned.
+    const meals = result.meals.map((m, i) => picks[i]?.keep ?? m);
     return { ...result, meals };
   };
   const onTarget = (a: SolvedMeals) => a.check.kcalOk && a.check.proteinOk;
@@ -232,9 +232,10 @@ export interface WeekPlan {
 }
 
 /** With batch cooking, the dinner of each of these days (0-based) repeats on the next day. */
-const BATCH_SOURCE_DAYS = [0, 2, 4];
+export const BATCH_SOURCE_DAYS: readonly number[] = [0, 2, 4];
 
-function addDays(date: string, days: number): string {
+/** `date` + `days` as YYYY-MM-DD (UTC). Throws on a `date` that is not a valid YYYY-MM-DD. */
+export function addDays(date: string, days: number): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   const t = match ? Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])) : NaN;
   const d = new Date(t);
