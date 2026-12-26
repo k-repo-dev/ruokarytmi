@@ -23,28 +23,39 @@ describe("exportAll", () => {
       schemaVersion: SCHEMA_VERSION,
       exportedAt: "2026-12-26T09:30:00.000Z",
       stores: Object.fromEntries(STORE_NAMES.map((s) => [s, [SAMPLES[s]]])),
+      unreadable: [],
     });
     await storage.close();
   });
 
   test("an empty database exports every store as an empty list", async () => {
     const storage = createStorage({ name: freshName() });
-    const data = JSON.parse(await (await storage.exportAll()).text()) as { stores: object };
+    const data = JSON.parse(await (await storage.exportAll()).text()) as {
+      stores: object;
+      unreadable: unknown[];
+    };
     expect(data.stores).toEqual(Object.fromEntries(STORE_NAMES.map((s) => [s, []])));
+    expect(data.unreadable).toEqual([]);
     await storage.close();
   });
 
-  test("leaves out records that can't be read", async () => {
+  test("keeps an unreadable record out of stores and in unreadable with its raw value", async () => {
     const name = freshName();
     const storage = await fill(name);
     await storage.close();
     const raw = await openDB(name);
     await raw.put("weighIns", { date: "2026-12-28" }, "2026-12-28");
+    await raw.put("shoppingTicks", { from: "x" }, ["x", "y", "z"]);
     raw.close();
     const data = JSON.parse(await (await storage.exportAll()).text()) as {
       stores: { weighIns: unknown[] };
+      unreadable: unknown[];
     };
     expect(data.stores.weighIns).toEqual([SAMPLES.weighIns]);
+    expect(data.unreadable).toEqual([
+      { store: "weighIns", key: "2026-12-28", value: { date: "2026-12-28" } },
+      { store: "shoppingTicks", key: ["x", "y", "z"], value: { from: "x" } },
+    ]);
     await storage.close();
   });
 

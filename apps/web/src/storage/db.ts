@@ -49,6 +49,11 @@ export interface InvalidRecord {
   key: IDBValidKey;
 }
 
+/** An invalid record in the export, with its value as stored. */
+export interface UnreadableRecord extends InvalidRecord {
+  value: unknown;
+}
+
 export interface StorageOptions {
   name?: string;
   /** Called for each record a read skips because it fails its store's schema. */
@@ -65,7 +70,11 @@ export interface Storage {
   put<S extends StoreName>(store: S, record: StoreRecords[S]): Promise<void>;
   list<S extends StoreName>(store: S): Promise<StoreRecords[S][]>;
   remove(store: StoreName, key: StoreKey): Promise<void>;
-  /** Every readable record as JSON: `{ app, schemaVersion, exportedAt, stores }` (G6). */
+  /**
+   * The user's copy of their data as JSON (G6): `{ app, schemaVersion, exportedAt, stores,
+   * unreadable }`. `stores` holds every readable record per store; `unreadable` holds
+   * `{ store, key, value }` with the raw stored value of each record that fails validation.
+   */
   exportAll(now?: Date): Promise<Blob>;
   /** Deletes the whole database; the next use starts an empty one. */
   deleteAll(): Promise<void>;
@@ -84,6 +93,19 @@ export function createStorage({ name = DB_NAME, onInvalid }: StorageOptions = {}
     const result = STORE_SCHEMAS[store].safeParse(value);
     if (!result.success) onInvalid?.({ store, key });
     return result.data;
+  };
+  const readAll = async <S extends StoreName>(store: S) => {
+    const tx = (await db()).transaction(store);
+    const [keys, values] = await Promise.all([tx.store.getAllKeys(), tx.store.getAll()]);
+    const records: StoreRecords[S][] = [];
+    const unreadable: UnreadableRecord[] = [];
+    values.forEach((value: unknown, i) => {
+      const key = keys[i] ?? i;
+      const record = valid(store, key, value);
+      if (record === undefined) unreadable.push({ store, key, value });
+      else records.push(record);
+    });
+    return { records, unreadable };
   };
   let opening: Promise<Db> | undefined;
   const close = async () => {
@@ -117,24 +139,25 @@ export function createStorage({ name = DB_NAME, onInvalid }: StorageOptions = {}
       await (await db()).put(store, result.data, STORES[store](result.data));
     },
     async list(store) {
-      const tx = (await db()).transaction(store);
-      const [keys, values] = await Promise.all([tx.store.getAllKeys(), tx.store.getAll()]);
-      return values.flatMap((value: unknown, i) => {
-        const record = valid(store, keys[i] ?? i, value);
-        return record === undefined ? [] : [record];
-      });
+      return (await readAll(store)).records;
     },
     async remove(store, key) {
       await (await db()).delete(store, key);
     },
     async exportAll(now = new Date()) {
       const stores: Record<string, unknown[]> = {};
-      for (const store of STORE_NAMES) stores[store] = await storage.list(store);
+      const unreadable: UnreadableRecord[] = [];
+      for (const store of STORE_NAMES) {
+        const read = await readAll(store);
+        stores[store] = read.records;
+        unreadable.push(...read.unreadable);
+      }
       const data = {
         app: DB_NAME,
         schemaVersion: SCHEMA_VERSION,
         exportedAt: now.toISOString(),
         stores,
+        unreadable,
       };
       return new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     },

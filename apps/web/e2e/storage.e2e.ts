@@ -43,18 +43,28 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/settings");
 });
 
-test("export downloads the data with the schema version; an unreadable record shows one notice", async ({
+test("export downloads the data with the schema version; an unreadable record is kept raw and shows one notice", async ({
   page,
 }) => {
   const first = await exportData(page);
   expect(first.fileName).toMatch(/^ruokarytmi-export-\d{4}-\d{2}-\d{2}\.json$/);
-  expect(first.data).toMatchObject({ app: DB, schemaVersion: 1, stores: { weighIns: [] } });
+  expect(first.data).toMatchObject({
+    app: DB,
+    schemaVersion: 1,
+    stores: { weighIns: [] },
+    unreadable: [],
+  });
   await expect(page.getByText(en.storage.unreadable)).toBeHidden();
 
   await seed(page, "weighIns", "2026-12-27", { date: "2026-12-27", kg: 79.6 });
   await seed(page, "weighIns", "2026-12-28", { date: "2026-12-28", kg: "79,2" });
   const second = await exportData(page);
-  expect(second.data).toMatchObject({ stores: { weighIns: [{ date: "2026-12-27", kg: 79.6 }] } });
+  expect(second.data).toMatchObject({
+    stores: { weighIns: [{ date: "2026-12-27", kg: 79.6 }] },
+    unreadable: [
+      { store: "weighIns", key: "2026-12-28", value: { date: "2026-12-28", kg: "79,2" } },
+    ],
+  });
   await expect(page.getByText(en.storage.unreadable)).toBeVisible();
   await page.getByRole("button", { name: en.common.close }).click();
   await expect(page.getByText(en.storage.unreadable)).toBeHidden();
