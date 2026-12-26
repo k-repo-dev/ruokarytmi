@@ -363,7 +363,7 @@
     "chip": "{{section}} · {{count}}",
     "pieces_one": "{{count}} kpl · {{grams}} g",
     "pieces_other": "{{count}} kpl · {{grams}} g",
-    "edible": "sis. kuoret ({{pct}} % syötävää)",
+    "edible": "sis. syömäkelvottomat osat ({{pct}} % syötävää)",
     "pantry": "Tarkista, onko kotona",
     "sections": {
       "produce": "Hedelmät ja vihannekset",

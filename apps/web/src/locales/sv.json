@@ -363,7 +363,7 @@
     "chip": "{{section}} · {{count}}",
     "pieces_one": "{{count}} st · {{grams}} g",
     "pieces_other": "{{count}} st · {{grams}} g",
-    "edible": "inkl. skal ({{pct}} % ätligt)",
+    "edible": "inkl. oätliga delar ({{pct}} % ätligt)",
     "pantry": "Kolla att du har",
     "sections": {
       "produce": "Frukt och grönt",
