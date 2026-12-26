@@ -196,8 +196,8 @@ export function Onboarding() {
           {!blocked && (
             <Button
               onPress={next}
-              isPending={saving}
-              className={`${button} border-accent bg-accent text-white data-[pending]:opacity-80`}
+              isDisabled={saving}
+              className={`${button} border-accent bg-accent text-white data-[disabled]:opacity-80`}
             >
               {last
                 ? saving

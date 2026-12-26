@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { formatGoal, formatNumber } from "./format";
+import { formatDiffPct, formatGoal, formatNumber, formatSigned } from "./format";
 
 test("numbers and goals follow the language", () => {
   expect(formatNumber(2620.4, "en")).toBe("2,620");
@@ -9,4 +9,12 @@ test("numbers and goals follow the language", () => {
   expect(formatGoal(10, "en")).toBe("+10%");
   expect(formatGoal(0, "en")).toBe("0%");
   expect(formatGoal(-5, "fi")).toBe("\u22125\u00a0%");
+});
+
+test("differences carry their sign", () => {
+  expect(formatDiffPct(0.687, "en")).toBe("+0.7%");
+  expect(formatDiffPct(-8.396, "fi")).toBe("\u22128,4\u00a0%");
+  expect(formatSigned(-10, "en")).toBe("-10");
+  expect(formatSigned(-9.6, "en")).toBe("-10");
+  expect(formatSigned(0, "en")).toBe("0");
 });

@@ -49,13 +49,13 @@ export function Layout() {
         </div>
       </header>
       <StorageNoticeBanner />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-24 md:pb-6">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-6">
         <Outlet />
       </main>
       <nav
         aria-label={t("nav.tabs")}
         data-testid="tab-bar"
-        className="fixed inset-x-0 bottom-0 grid grid-cols-4 border-t border-line bg-ground md:hidden"
+        className="fixed inset-x-0 bottom-0 grid grid-cols-4 border-t border-line bg-ground pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         {TAB_PAGES.map((p) => (
           <NavLink

@@ -12,3 +12,21 @@ export function formatGoal(goal: number, language: string): string {
     goal / 100,
   );
 }
+
+/** A signed percentage with one decimal: +0.7%, −8.4% (fi: −8,4 %). */
+export function formatDiffPct(value: number, language: string): string {
+  return new Intl.NumberFormat(language, {
+    style: "percent",
+    signDisplay: "exceptZero",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(value / 100);
+}
+
+/** A signed whole number: +4, −10, 0. */
+export function formatSigned(value: number, language: string): string {
+  return new Intl.NumberFormat(language, {
+    signDisplay: "exceptZero",
+    maximumFractionDigits: 0,
+  }).format(value);
+}

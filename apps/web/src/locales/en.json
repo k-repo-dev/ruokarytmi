@@ -233,7 +233,9 @@
   },
   "units": {
     "kcal": "{{value}} kcal",
-    "g": "{{value}} g"
+    "g": "{{value}} g",
+    "pcs_one": "{{count}} pc",
+    "pcs_other": "{{count}} pcs"
   },
   "slots": {
     "breakfast": "Breakfast",
@@ -258,6 +260,58 @@
     "molluscs": "Molluscs"
   },
   "today": {
-    "targets": "This week’s target: {{kcal}} kcal a day · protein {{protein}} g · fat {{fat}} g · carbs {{carbs}} g"
+    "dateLine": "{{date}} · Week {{week}}",
+    "nav": {
+      "label": "Days",
+      "previous": "Previous day:",
+      "next": "Next day:"
+    },
+    "card": {
+      "label": "Daily targets",
+      "planned": "/ {{target}} kcal planned",
+      "onTarget": "✓ On target · {{diffs}}",
+      "gap": "Off target · {{diffs}}",
+      "diffs": "kcal {{kcal}} · protein {{protein}} g",
+      "limits": "Limits: kcal ±{{kcal}}%, protein ±{{protein}} g",
+      "protein": "Protein",
+      "fat": "Fat",
+      "carbs": "Carbs"
+    },
+    "empty": {
+      "title": "No plan for this day",
+      "text": "Your plans don’t cover this day yet.",
+      "plan": "Plan the next 7 days"
+    },
+    "meals": "Meals",
+    "meal": {
+      "eaten": "eaten",
+      "generated": "generated recipe",
+      "aiTranslated": "AI-translated",
+      "photo": "Recipe photo",
+      "protein": "{{value}} g protein",
+      "ingredients": "Ingredients",
+      "toTaste": "to taste",
+      "cooked": "dry weight ≈ {{grams}} g cooked",
+      "edible": "edible part",
+      "howTo": "How to make it"
+    },
+    "footer": {
+      "weights": "Not medical advice. Weights are raw or dry.",
+      "mayContain": "Allergen tags cover ingredients, not ‘may contain’ traces; check the package label if you have a severe allergy.",
+      "fineli": "Nutrition data: Fineli®, Finnish Institute for Health and Welfare (THL), release {{release}}, CC BY 4.0"
+    },
+    "actions": {
+      "eaten": "Eaten",
+      "lock": "Lock",
+      "locked": "Locked",
+      "swap": "Swap",
+      "save": "Save"
+    },
+    "swap": {
+      "title": "Swap {{meal}}",
+      "numbers": "{{kcal}} kcal · {{protein}} g protein",
+      "offTarget": "day off target",
+      "none": "No other recipe fits this meal."
+    }
   }
 }

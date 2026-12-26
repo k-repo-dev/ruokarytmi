@@ -224,7 +224,7 @@ async function toFoodStep(page: Page, L: Strings = en) {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(L.onboarding.food.title);
 }
 
-test("case A: Create my plan saves everything and Today shows a 2,620 kcal target", async ({
+test("case A: Create my plan saves everything and Today shows the 2,620 kcal target", async ({
   page,
 }) => {
   await toFoodStep(page);
@@ -242,9 +242,10 @@ test("case A: Create my plan saves everything and Today shows a 2,620 kcal targe
 
   await page.getByRole("button", { name: o.food.create }).click();
   await expect(page).toHaveURL(/\/today$/);
-  await expect(page.getByTestId("today-targets")).toHaveText(
-    "This week’s target: 2,620 kcal a day · protein 176 g · fat 73 g · carbs 315 g",
-  );
+  const card = page.getByRole("region", { name: en.today.card.label });
+  await expect(card).toContainText("/ 2,620 kcal planned");
+  await expect(card).toContainText("/ 176 g");
+  await expectNoAxeViolations(page);
 
   const saved = await page.evaluate(
     () =>
@@ -344,5 +345,7 @@ test("the whole flow works with the keyboard alone", async ({ page }) => {
   await expect(page.getByRole("checkbox", { name: en.allergens.peanuts })).toBeChecked();
   await keyPress(page, o.food.create);
   await expect(page).toHaveURL(/\/today$/);
-  await expect(page.getByTestId("today-targets")).toContainText("2,620 kcal");
+  await expect(page.getByRole("region", { name: en.today.card.label })).toContainText(
+    "/ 2,620 kcal planned",
+  );
 });

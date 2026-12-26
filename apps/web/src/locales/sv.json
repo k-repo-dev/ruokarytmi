@@ -233,7 +233,9 @@
   },
   "units": {
     "kcal": "{{value}} kcal",
-    "g": "{{value}} g"
+    "g": "{{value}} g",
+    "pcs_one": "{{count}} st",
+    "pcs_other": "{{count}} st"
   },
   "slots": {
     "breakfast": "Frukost",
@@ -258,6 +260,58 @@
     "molluscs": "Blötdjur"
   },
   "today": {
-    "targets": "Veckans mål: {{kcal}} kcal om dagen · protein {{protein}} g · fett {{fat}} g · kolhydrater {{carbs}} g"
+    "dateLine": "{{date}} · Vecka {{week}}",
+    "nav": {
+      "label": "Dagar",
+      "previous": "Föregående dag:",
+      "next": "Nästa dag:"
+    },
+    "card": {
+      "label": "Dagens mål",
+      "planned": "/ {{target}} kcal planerat",
+      "onTarget": "✓ Inom målet · {{diffs}}",
+      "gap": "Utanför målet · {{diffs}}",
+      "diffs": "kcal {{kcal}} · protein {{protein}} g",
+      "limits": "Gränser: kcal ±{{kcal}} %, protein ±{{protein}} g",
+      "protein": "Protein",
+      "fat": "Fett",
+      "carbs": "Kolhydrater"
+    },
+    "empty": {
+      "title": "Ingen plan för den här dagen",
+      "text": "Dina planer täcker inte den här dagen än.",
+      "plan": "Planera de kommande 7 dagarna"
+    },
+    "meals": "Måltider",
+    "meal": {
+      "eaten": "äten",
+      "generated": "genererat recept",
+      "aiTranslated": "AI-översatt",
+      "photo": "Receptbild",
+      "protein": "{{value}} g protein",
+      "ingredients": "Ingredienser",
+      "toTaste": "efter smak",
+      "cooked": "torrvikt ≈ {{grams}} g kokt",
+      "edible": "ätlig del",
+      "howTo": "Så här gör du"
+    },
+    "footer": {
+      "weights": "Inte medicinska råd. Vikterna är råa eller torra.",
+      "mayContain": "Allergenmärkningen gäller ingredienser, inte spår av typen ”kan innehålla”; kontrollera förpackningens märkning om du har en svår allergi.",
+      "fineli": "Näringsdata: Fineli®, Institutet för hälsa och välfärd (THL), version {{release}}, CC BY 4.0"
+    },
+    "actions": {
+      "eaten": "Äten",
+      "lock": "Lås",
+      "locked": "Låst",
+      "swap": "Byt",
+      "save": "Spara"
+    },
+    "swap": {
+      "title": "Byt ut {{meal}}",
+      "numbers": "{{kcal}} kcal · {{protein}} g protein",
+      "offTarget": "dagen utanför målet",
+      "none": "Inget annat recept passar den här måltiden."
+    }
   }
 }
