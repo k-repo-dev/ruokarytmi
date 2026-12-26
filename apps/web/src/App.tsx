@@ -3,6 +3,7 @@ import { Layout } from "./layout/Layout";
 import { Onboarding } from "./onboarding/Onboarding";
 import { Placeholder } from "./pages/Placeholder";
 import { Settings } from "./pages/Settings";
+import { Shopping, shoppingLoader } from "./pages/Shopping";
 import { Today, todayLoader } from "./pages/Today";
 import { Week } from "./pages/Week";
 import { PAGES, type PageKey } from "./routes";
@@ -16,6 +17,7 @@ async function onboarded(): Promise<boolean> {
 function page(key: PageKey) {
   if (key === "today") return { element: <Today />, loader: todayLoader };
   if (key === "week") return { element: <Week />, loader: todayLoader };
+  if (key === "shopping") return { element: <Shopping />, loader: shoppingLoader };
   if (key === "settings") return { element: <Settings /> };
   return { element: <Placeholder page={key} /> };
 }

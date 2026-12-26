@@ -14,7 +14,8 @@
     "shopping": "Ostoslista",
     "progress": "Edistyminen",
     "saved": "Tallennetut",
-    "settings": "Asetukset"
+    "settings": "Asetukset",
+    "shoppingList": "Ostoslista"
   },
   "language": {
     "label": "Kieli",
@@ -351,6 +352,31 @@
       "off": "Ruoanlaitto kerralla kahdeksi päiväksi on pois päältä: joka päivä saa oman päivällisen.",
       "confirm": "Suunnittele uudelleen",
       "keep": "Pidä tämä suunnitelma"
+    }
+  },
+  "shopping": {
+    "subtitle": "Suunnittelemiisi aterioihin · painot ostettaessa",
+    "from": "Alkaen",
+    "to": "Asti",
+    "sectionsLabel": "Osastot",
+    "all": "Kaikki · {{count}}",
+    "chip": "{{section}} · {{count}}",
+    "pieces_one": "{{count}} kpl · {{grams}} g",
+    "pieces_other": "{{count}} kpl · {{grams}} g",
+    "edible": "sis. kuoret ({{pct}} % syötävää)",
+    "pantry": "Tarkista, onko kotona",
+    "sections": {
+      "produce": "Hedelmät ja vihannekset",
+      "meatFish": "Liha ja kala",
+      "dairyEggs": "Maito ja munat",
+      "breadDry": "Leipä ja kuivatuotteet",
+      "frozen": "Pakasteet",
+      "other": "Muut"
+    },
+    "empty": {
+      "title": "Ei ostettavaa",
+      "text": "Mikään suunnitelma ei kata tätä päivää tai tulevia päiviä.",
+      "week": "Suunnittele viikko"
     }
   }
 }

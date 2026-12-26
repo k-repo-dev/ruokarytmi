@@ -14,7 +14,8 @@
     "shopping": "Inköpslista",
     "progress": "Framsteg",
     "saved": "Sparade",
-    "settings": "Inställningar"
+    "settings": "Inställningar",
+    "shoppingList": "Inköpslista"
   },
   "language": {
     "label": "Språk",
@@ -351,6 +352,31 @@
       "off": "Laga mat för två dagar är av: varje dag får en egen middag.",
       "confirm": "Planera om",
       "keep": "Behåll den här planen"
+    }
+  },
+  "shopping": {
+    "subtitle": "För måltiderna du har planerat · vikter som köpta",
+    "from": "Från",
+    "to": "Till",
+    "sectionsLabel": "Avdelningar",
+    "all": "Alla · {{count}}",
+    "chip": "{{section}} · {{count}}",
+    "pieces_one": "{{count}} st · {{grams}} g",
+    "pieces_other": "{{count}} st · {{grams}} g",
+    "edible": "inkl. skal ({{pct}} % ätligt)",
+    "pantry": "Kolla att du har",
+    "sections": {
+      "produce": "Frukt och grönt",
+      "meatFish": "Kött och fisk",
+      "dairyEggs": "Mejeri och ägg",
+      "breadDry": "Bröd och torrvaror",
+      "frozen": "Fryst",
+      "other": "Övrigt"
+    },
+    "empty": {
+      "title": "Inget att handla",
+      "text": "Ingen plan täcker i dag eller dagarna framåt.",
+      "week": "Planera en vecka"
     }
   }
 }

@@ -14,7 +14,8 @@
     "shopping": "Shopping",
     "progress": "Progress",
     "saved": "Saved",
-    "settings": "Settings"
+    "settings": "Settings",
+    "shoppingList": "Shopping list"
   },
   "language": {
     "label": "Language",
@@ -351,6 +352,31 @@
       "off": "Batch cooking is off: every day gets its own dinner.",
       "confirm": "Re-plan",
       "keep": "Keep this plan"
+    }
+  },
+  "shopping": {
+    "subtitle": "For the meals you’ve planned · weights as bought",
+    "from": "From",
+    "to": "To",
+    "sectionsLabel": "Sections",
+    "all": "All · {{count}}",
+    "chip": "{{section}} · {{count}}",
+    "pieces_one": "{{count}} pc · {{grams}} g",
+    "pieces_other": "{{count}} pcs · {{grams}} g",
+    "edible": "includes inedible parts ({{pct}}% edible)",
+    "pantry": "Check you have",
+    "sections": {
+      "produce": "Produce",
+      "meatFish": "Meat & fish",
+      "dairyEggs": "Dairy & eggs",
+      "breadDry": "Bread & dry goods",
+      "frozen": "Frozen",
+      "other": "Other"
+    },
+    "empty": {
+      "title": "Nothing to shop for",
+      "text": "No plan covers today or the days ahead.",
+      "week": "Plan a week"
     }
   }
 }
