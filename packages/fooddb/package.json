@@ -10,7 +10,8 @@
     "test": "vitest run",
     "fineli:import": "tsx src/cli/fineli-import.ts",
     "ingredients:review": "tsx src/cli/ingredients-review.ts",
-    "recipes:report": "tsx src/cli/recipes-report.ts"
+    "recipes:report": "tsx src/cli/recipes-report.ts",
+    "foods:web": "tsx src/cli/foods-web.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

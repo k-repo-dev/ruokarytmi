@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Mockup palette and fonts (U1, U2). */
+@theme {
+  --color-ground: #fbf6ee;
+  --color-accent: #a8233f;
+  --color-honey: #fbe9c2;
+  --color-ink: #2a1f1a;
+  --color-muted: #6b5e55;
+  --color-line: #eadfd2;
+  --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito Sans", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-ground font-sans text-ink antialiased;
+}

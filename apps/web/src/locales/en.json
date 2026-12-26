@@ -1,0 +1,14 @@
+{
+  "app": { "name": "Ruokarytmi" },
+  "nav": { "main": "Main", "more": "More", "tabs": "Tabs" },
+  "page": {
+    "onboarding": "Get started",
+    "today": "Today",
+    "week": "Week",
+    "shopping": "Shopping",
+    "progress": "Progress",
+    "saved": "Saved",
+    "settings": "Settings"
+  },
+  "language": { "label": "Language", "fi": "Suomi", "sv": "Svenska", "en": "English" }
+}

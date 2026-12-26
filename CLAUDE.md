@@ -162,6 +162,15 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Catalog (#15): a Fineli food under 100% edible needs `nutrientBasis`; `asWeighed` divides
     its nutrients by the edible share (banana, eggs, apple, orange, pear, dates); potatoes are
     `edible`. A fully edible food may not have one.
+  - Web (#16): the UI language is the saved one (`localStorage` `ruokarytmi.language`), else
+    the first browser language that is fi, sv or en (region ignored: sv-FI → sv), else en;
+    `<html lang>` follows it. Every locale has every key (unit test).
+  - Web (#16): the top bar shows from 768 px (Tailwind `md`), the tab bar below; no route scrolls
+    sideways in any language. e2e files are `apps/web/e2e/*.e2e.ts`; CI runs `desktop` and
+    `phone`, e2e-all `firefox` and `webkit`.
+  - Food data (#16): the browser imports only `packages/fooddb/data/foods-web.json` (the
+    catalog's foods, under 200 KB). After a catalog change, regenerate it with the fooddb
+    script `foods:web`, or a test fails.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 

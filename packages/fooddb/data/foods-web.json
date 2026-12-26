@@ -1,0 +1,3075 @@
+{
+  "release": "20.0",
+  "foods": [
+    {
+      "id": 4,
+      "names": {
+        "fi": "HUNAJA",
+        "sv": "HONUNG",
+        "en": "HONEY"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 325.2,
+        "proteinG": 0.5,
+        "fatG": 0,
+        "carbG": 80.8,
+        "fibreG": 0,
+        "sugarG": 80.8,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 140
+        },
+        {
+          "unit": "PORTL",
+          "grams": 30
+        },
+        {
+          "unit": "PORTM",
+          "grams": 15
+        },
+        {
+          "unit": "PORTS",
+          "grams": 5
+        },
+        {
+          "unit": "RKL",
+          "grams": 20
+        },
+        {
+          "unit": "TL",
+          "grams": 6.5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE"
+      ]
+    },
+    {
+      "id": 30,
+      "names": {
+        "fi": "RUOKASUOLA, JODIOITU",
+        "sv": "KOKSALT, JODERAT",
+        "en": "SALT, IODISED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 2.52,
+        "proteinG": 0.63,
+        "fatG": 0,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 98.61,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 125
+        },
+        {
+          "unit": "PORTL",
+          "grams": 3
+        },
+        {
+          "unit": "PORTM",
+          "grams": 2
+        },
+        {
+          "unit": "PORTS",
+          "grams": 1
+        },
+        {
+          "unit": "RKL",
+          "grams": 20
+        },
+        {
+          "unit": "TL",
+          "grams": 6.5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN",
+        "VITAMADD"
+      ]
+    },
+    {
+      "id": 151,
+      "names": {
+        "fi": "OHRASUURIMO",
+        "sv": "KORNGRYN",
+        "en": "BARLEY, PEARL"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 318.8,
+        "proteinG": 8.25,
+        "fatG": 2,
+        "carbG": 63.15,
+        "fibreG": 7.6,
+        "sugarG": 0.95,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 85
+        },
+        {
+          "unit": "PORTL",
+          "grams": 35
+        },
+        {
+          "unit": "PORTM",
+          "grams": 25
+        },
+        {
+          "unit": "PORTS",
+          "grams": 15
+        },
+        {
+          "unit": "RKL",
+          "grams": 12.5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 152,
+      "names": {
+        "fi": "OHRAHIUTALE",
+        "sv": "KORNFLINGOR",
+        "en": "BARLEY, ROLLED, BARLEY FLAKES"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 327,
+        "proteinG": 8.25,
+        "fatG": 2,
+        "carbG": 64.45,
+        "fibreG": 9.1,
+        "sugarG": 0.95,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 35
+        },
+        {
+          "unit": "PORTL",
+          "grams": 35
+        },
+        {
+          "unit": "PORTM",
+          "grams": 25
+        },
+        {
+          "unit": "PORTS",
+          "grams": 15
+        },
+        {
+          "unit": "RKL",
+          "grams": 5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 153,
+      "names": {
+        "fi": "KAURAHIUTALE",
+        "sv": "HAVREFLINGOR",
+        "en": "OATS, ROLLED, OAT FLAKES"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 379.52,
+        "proteinG": 13.6,
+        "fatG": 7.24,
+        "carbG": 59.99,
+        "fibreG": 10,
+        "sugarG": 1.19,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 40
+        },
+        {
+          "unit": "PORTL",
+          "grams": 35
+        },
+        {
+          "unit": "PORTM",
+          "grams": 25
+        },
+        {
+          "unit": "PORTS",
+          "grams": 15
+        },
+        {
+          "unit": "RKL",
+          "grams": 6
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 300,
+      "names": {
+        "fi": "PORKKANA",
+        "sv": "MOROT",
+        "en": "CARROT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 32.56,
+        "proteinG": 0.63,
+        "fatG": 0.2,
+        "carbG": 5.56,
+        "fibreG": 2.55,
+        "sugarG": 5.36,
+        "saltG": 0.06,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 100
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 65
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 35
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 60
+        },
+        {
+          "unit": "PORTS",
+          "grams": 40
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "FATFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 324,
+      "names": {
+        "fi": "PARSAKAALI, BROKKOLI",
+        "sv": "BROCCOLI",
+        "en": "BROCCOLI"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 34.83,
+        "proteinG": 3.9,
+        "fatG": 0.53,
+        "carbG": 1.64,
+        "fibreG": 3.5,
+        "sugarG": 1.49,
+        "saltG": 0.03,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 600
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 350
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 200
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 60
+        },
+        {
+          "unit": "PORTS",
+          "grams": 40
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 335,
+      "names": {
+        "fi": "SIPULI, KELTASIPULI",
+        "sv": "LÖK, GUL LÖK",
+        "en": "ONION"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 29.13,
+        "proteinG": 1.25,
+        "fatG": 0.1,
+        "carbG": 4.8,
+        "fibreG": 1.7,
+        "sugarG": 4.8,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 90
+        },
+        {
+          "unit": "KPL_L",
+          "grams": 200
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 55
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 30
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 60
+        },
+        {
+          "unit": "PORTS",
+          "grams": 40
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 345,
+      "names": {
+        "fi": "HERKKUSIENI",
+        "sv": "CHAMPINJONER",
+        "en": "CHAMPIGNON, FRESH"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 15.03,
+        "proteinG": 2.1,
+        "fatG": 0.23,
+        "carbG": 0.3,
+        "fibreG": 1.5,
+        "sugarG": 0.1,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 30
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 15
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 5
+        },
+        {
+          "unit": "PORTL",
+          "grams": 270
+        },
+        {
+          "unit": "PORTM",
+          "grams": 200
+        },
+        {
+          "unit": "PORTS",
+          "grams": 100
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "FATFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 346,
+      "names": {
+        "fi": "KURKKU",
+        "sv": "GURKA",
+        "en": "CUCUMBER"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 11.22,
+        "proteinG": 0.65,
+        "fatG": 0.1,
+        "carbG": 1.4,
+        "fibreG": 0.7,
+        "sugarG": 1.4,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 45
+        },
+        {
+          "unit": "KPL_L",
+          "grams": 600
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 400
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 250
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 60
+        },
+        {
+          "unit": "PORTS",
+          "grams": 40
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 352,
+      "names": {
+        "fi": "TOMAATTI",
+        "sv": "TOMAT",
+        "en": "TOMATO"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 22.61,
+        "proteinG": 0.55,
+        "fatG": 0.3,
+        "carbG": 3.45,
+        "fibreG": 1.4,
+        "sugarG": 3.35,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 170
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 125
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 75
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 60
+        },
+        {
+          "unit": "PORTS",
+          "grams": 40
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 356,
+      "names": {
+        "fi": "SEKAVIHANNES, PORKKANA, KUKKAKAALI, HERNE, PAPU",
+        "sv": "GRÖNSAKSBLANDNING, MOROT, BLOMKÅL, ÄRTER, BÖNOR",
+        "en": "MIXED VEGETABLES, CARROT, CAULIFLOWER, PEA, BEAN"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "FROZ",
+      "per100g": {
+        "kcal": 27.75,
+        "proteinG": 2.27,
+        "fatG": 0.2,
+        "carbG": 2.9,
+        "fibreG": 2.2,
+        "sugarG": 1.9,
+        "saltG": 0.02,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 60
+        },
+        {
+          "unit": "PORTL",
+          "grams": 110
+        },
+        {
+          "unit": "PORTM",
+          "grams": 80
+        },
+        {
+          "unit": "PORTS",
+          "grams": 50
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 376,
+      "names": {
+        "fi": "PÄHKINÄ, SAKSANPÄHKINÄ",
+        "sv": "NÖT, VALNÖT",
+        "en": "NUT, WALNUT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 674.01,
+        "proteinG": 15.23,
+        "fatG": 65.21,
+        "carbG": 3.2,
+        "fibreG": 6.7,
+        "sugarG": 2.6,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 60
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 50
+        },
+        {
+          "unit": "PORTS",
+          "grams": 20
+        },
+        {
+          "unit": "RKL",
+          "grams": 6
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 378,
+      "names": {
+        "fi": "PÄHKINÄ, MAAPÄHKINÄ",
+        "sv": "NÖT, JORDNÖT",
+        "en": "NUT, PEANUT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 556.4,
+        "proteinG": 25.6,
+        "fatG": 43,
+        "carbG": 12.5,
+        "fibreG": 8.5,
+        "sugarG": 6.2,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 70
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 0.7
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 50
+        },
+        {
+          "unit": "PORTS",
+          "grams": 20
+        },
+        {
+          "unit": "RKL",
+          "grams": 10
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 379,
+      "names": {
+        "fi": "MANTELI",
+        "sv": "MANDEL",
+        "en": "ALMOND"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 608.8,
+        "proteinG": 24.06,
+        "fatG": 51.24,
+        "carbG": 6.6,
+        "fibreG": 12.5,
+        "sugarG": 6.6,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 70
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 50
+        },
+        {
+          "unit": "PORTS",
+          "grams": 20
+        },
+        {
+          "unit": "RKL",
+          "grams": 10
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 386,
+      "names": {
+        "fi": "PAPRIKA, PUNAINEN",
+        "sv": "PAPRIKA, RÖD",
+        "en": "SWEET PEPPER, RED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 28.26,
+        "proteinG": 0.94,
+        "fatG": 0.3,
+        "carbG": 4.5,
+        "fibreG": 1.9,
+        "sugarG": 4.5,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 230
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 170
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 120
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 60
+        },
+        {
+          "unit": "PORTS",
+          "grams": 40
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 393,
+      "names": {
+        "fi": "VALKOSIPULI",
+        "sv": "VITLÖK",
+        "en": "GARLIC"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 107.03,
+        "proteinG": 7.9,
+        "fatG": 0.6,
+        "carbG": 16.3,
+        "fibreG": 2.1,
+        "sugarG": 1.6,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_M",
+          "grams": 3.5
+        },
+        {
+          "unit": "PORTL",
+          "grams": 5
+        },
+        {
+          "unit": "PORTM",
+          "grams": 2
+        },
+        {
+          "unit": "PORTS",
+          "grams": 0.5
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 398,
+      "names": {
+        "fi": "TOMAATTIMURSKA",
+        "sv": "KROSSADE TOMATER",
+        "en": "TOMATOES, CRUSHED, CANNED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "CANN",
+      "per100g": {
+        "kcal": 22.71,
+        "proteinG": 0.55,
+        "fatG": 0.2,
+        "carbG": 3.45,
+        "fibreG": 1.9,
+        "sugarG": 3.35,
+        "saltG": 0.1,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTL",
+          "grams": 150
+        },
+        {
+          "unit": "PORTM",
+          "grams": 80
+        },
+        {
+          "unit": "PORTS",
+          "grams": 40
+        },
+        {
+          "unit": "RKL",
+          "grams": 15
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "FATFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 399,
+      "names": {
+        "fi": "LINSSI, VIHREÄ/RUSKEA, KUIVATTU",
+        "sv": "LINSER, GRÖNA/BRUNA, TORKADE",
+        "en": "LENTILS, GREEN/BROWN, DRIED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "DRIE",
+      "per100g": {
+        "kcal": 308.29,
+        "proteinG": 24.38,
+        "fatG": 1.13,
+        "carbG": 45.7,
+        "fibreG": 8.9,
+        "sugarG": 1.2,
+        "saltG": 0.03,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 80
+        },
+        {
+          "unit": "PORTL",
+          "grams": 85
+        },
+        {
+          "unit": "PORTM",
+          "grams": 60
+        },
+        {
+          "unit": "PORTS",
+          "grams": 40
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 442,
+      "names": {
+        "fi": "MUSTIKKA, METSÄMUSTIKKA",
+        "sv": "BLÅBÄR, SKOGSBLÅBÄR",
+        "en": "BLUEBERRY, BILBERRY"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 64.36,
+        "proteinG": 0.82,
+        "fatG": 1.06,
+        "carbG": 10.18,
+        "fibreG": 3.3,
+        "sugarG": 8.39,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 60
+        },
+        {
+          "unit": "PORTL",
+          "grams": 180
+        },
+        {
+          "unit": "PORTM",
+          "grams": 120
+        },
+        {
+          "unit": "PORTS",
+          "grams": 60
+        },
+        {
+          "unit": "RKL",
+          "grams": 12
+        }
+      ],
+      "specdiet": [
+        "ALCFREE",
+        "CHOLFREE",
+        "EGGFREE",
+        "FATFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWCHOL",
+        "LOWFAT",
+        "LOWLACS",
+        "LOWPROT",
+        "LOWSALT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 535,
+      "names": {
+        "fi": "RYPSIÖLJY",
+        "sv": "RYPSOLJA",
+        "en": "RAPESEED OIL"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 900,
+        "proteinG": 0,
+        "fatG": 100,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 90
+        },
+        {
+          "unit": "PORTL",
+          "grams": 40
+        },
+        {
+          "unit": "PORTM",
+          "grams": 25
+        },
+        {
+          "unit": "PORTS",
+          "grams": 10
+        },
+        {
+          "unit": "RKL",
+          "grams": 13.5
+        },
+        {
+          "unit": "TL",
+          "grams": 4.5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWSALT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 606,
+      "names": {
+        "fi": "MAITO, RASVATON, D-VITAMIINIA 1 UG",
+        "sv": "MJÖLK, FETTFRI, 1 UG VITAMIN D",
+        "en": "MILK, 0% FAT, I UG ADDED VITAMIN D"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 33.34,
+        "proteinG": 3.06,
+        "fatG": 0.1,
+        "carbG": 4.9,
+        "fibreG": 0,
+        "sugarG": 4.9,
+        "saltG": 0.11,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTL",
+          "grams": 400
+        },
+        {
+          "unit": "PORTM",
+          "grams": 200
+        },
+        {
+          "unit": "PORTS",
+          "grams": 150
+        },
+        {
+          "unit": "RKL",
+          "grams": 15
+        },
+        {
+          "unit": "TL",
+          "grams": 5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "FATFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACVEGE",
+        "LOWFAT",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VITAMADD"
+      ]
+    },
+    {
+      "id": 622,
+      "names": {
+        "fi": "RAHKA, MAITORAHKA, MAUSTAMATON, RASVAA <0,5 %",
+        "sv": "KVARG, NATURELL, <0,5 % FETT",
+        "en": "QUARK, <0.5% FAT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 58.44,
+        "proteinG": 9.81,
+        "fatG": 0.4,
+        "carbG": 3,
+        "fibreG": 0,
+        "sugarG": 3,
+        "saltG": 0.25,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTL",
+          "grams": 250
+        },
+        {
+          "unit": "PORTM",
+          "grams": 200
+        },
+        {
+          "unit": "PORTS",
+          "grams": 125
+        },
+        {
+          "unit": "RKL",
+          "grams": 15
+        },
+        {
+          "unit": "TL",
+          "grams": 5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "FATFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACVEGE",
+        "LOWFAT",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 644,
+      "names": {
+        "fi": "JUUSTO, PUOLIKOVA JUUSTO, RASVAA 9-11 %, KEVYT, EDAM/KADETT",
+        "sv": "OST, HALVHÅRD OST, 9-11 % FETT, LÄTT, EDAM/KADETT",
+        "en": "CHEESE, SEMI-HARD CHEESE, EDAM/KADETT, 9-11% FAT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 214,
+        "proteinG": 31,
+        "fatG": 10,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 1.12,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 12
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 8
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 4
+        },
+        {
+          "unit": "PORTL",
+          "grams": 15
+        },
+        {
+          "unit": "PORTM",
+          "grams": 8
+        },
+        {
+          "unit": "PORTS",
+          "grams": 4
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWENER",
+        "LOWSALT",
+        "NAGLUFRE",
+        "SOYAFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 649,
+      "names": {
+        "fi": "RAEJUUSTO, RASVAA 2-5 %",
+        "sv": "GRYNOST, 2-5 % FETT",
+        "en": "COTTAGE CHEESE, 2-5% FAT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 91.24,
+        "proteinG": 15.81,
+        "fatG": 2,
+        "carbG": 2.5,
+        "fibreG": 0,
+        "sugarG": 2.5,
+        "saltG": 0.76,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 85
+        },
+        {
+          "unit": "PORTL",
+          "grams": 25
+        },
+        {
+          "unit": "PORTM",
+          "grams": 15
+        },
+        {
+          "unit": "PORTS",
+          "grams": 7
+        },
+        {
+          "unit": "RKL",
+          "grams": 9.5
+        },
+        {
+          "unit": "TL",
+          "grams": 4
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACVEGE",
+        "LOWSALT",
+        "NAGLUFRE",
+        "SOYAFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 775,
+      "names": {
+        "fi": "KOKOLIHALEIKKELE, SAUNAPALVIKINKKU, RASVAA 6 %",
+        "sv": "PÅLÄGG AV HELT KÖTT, BASTUPALVAD SKINKA, 6 % FETT",
+        "en": "HAM, SMOKED, 6% FAT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "SMOK",
+      "per100g": {
+        "kcal": 119.76,
+        "proteinG": 16.44,
+        "fatG": 6,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 2.05,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 20
+        },
+        {
+          "unit": "PORTM",
+          "grams": 12
+        },
+        {
+          "unit": "PORTS",
+          "grams": 4
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "HIGHSALT",
+        "LACSFREE",
+        "LOWCHOL",
+        "LOWFAT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SOYAFREE"
+      ]
+    },
+    {
+      "id": 826,
+      "names": {
+        "fi": "SEITI, PAKASTE",
+        "sv": "SEJ, DJUPFRYST",
+        "en": "SAITHE, FROZEN"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 79.24,
+        "proteinG": 17.56,
+        "fatG": 1,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 0.1,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 215
+        },
+        {
+          "unit": "PORTM",
+          "grams": 160
+        },
+        {
+          "unit": "PORTS",
+          "grams": 100
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACSFREE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "SUCSFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 1036,
+      "names": {
+        "fi": "RUISLEIPÄ, RUISTA 51%",
+        "sv": "RÅGBRÖD, RÅG 51 %",
+        "en": "RYE BREAD, 51% RYE"
+      },
+      "type": "DISH",
+      "ediblePct": 100,
+      "process": "BAK",
+      "per100g": {
+        "kcal": 247.55,
+        "proteinG": 7.88,
+        "fatG": 1.33,
+        "carbG": 46.97,
+        "fibreG": 8.11,
+        "sugarG": 1.06,
+        "saltG": 1.19,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 40
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 30
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 20
+        },
+        {
+          "unit": "PORTL",
+          "grams": 50
+        },
+        {
+          "unit": "PORTM",
+          "grams": 35
+        },
+        {
+          "unit": "PORTS",
+          "grams": 20
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 11067,
+      "names": {
+        "fi": "TONNIKALA, VEDESSÄ, SÄILYKE",
+        "sv": "TONFISK, I VATTEN",
+        "en": "TUNA, IN WATER, CANNED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "CANN",
+      "per100g": {
+        "kcal": 97.86,
+        "proteinG": 22.44,
+        "fatG": 0.9,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 0.82,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 55
+        },
+        {
+          "unit": "PORTL",
+          "grams": 150
+        },
+        {
+          "unit": "PORTM",
+          "grams": 115
+        },
+        {
+          "unit": "PORTS",
+          "grams": 80
+        },
+        {
+          "unit": "RKL",
+          "grams": 10
+        }
+      ],
+      "specdiet": [
+        "ALCFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACSFREE",
+        "MILKFREE",
+        "SOYAFREE"
+      ]
+    },
+    {
+      "id": 11177,
+      "names": {
+        "fi": "MUSTAPIPPURI",
+        "sv": "SVARTPEPPAR",
+        "en": "PEPPER, BLACK PEPPER"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "DRIE",
+      "per100g": {
+        "kcal": 279.54,
+        "proteinG": 10.9,
+        "fatG": 3.3,
+        "carbG": 38.31,
+        "fibreG": 26.5,
+        "sugarG": 0.64,
+        "saltG": 0.11,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 3
+        },
+        {
+          "unit": "PORTM",
+          "grams": 2
+        },
+        {
+          "unit": "PORTS",
+          "grams": 1
+        },
+        {
+          "unit": "RKL",
+          "grams": 6.5
+        },
+        {
+          "unit": "TL",
+          "grams": 2
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 11212,
+      "names": {
+        "fi": "AURINGONKUKANSIEMEN, KUORITTU",
+        "sv": "SOLROSFRÖN",
+        "en": "SUNFLOWER SEED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "DRIE",
+      "per100g": {
+        "kcal": 624.98,
+        "proteinG": 24.3,
+        "fatG": 56.1,
+        "carbG": 2.72,
+        "fibreG": 6,
+        "sugarG": 2.62,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 65
+        },
+        {
+          "unit": "PORTL",
+          "grams": 30
+        },
+        {
+          "unit": "PORTM",
+          "grams": 15
+        },
+        {
+          "unit": "PORTS",
+          "grams": 5
+        },
+        {
+          "unit": "RKL",
+          "grams": 10
+        },
+        {
+          "unit": "TL",
+          "grams": 3
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 11521,
+      "names": {
+        "fi": "RIISI PITKÄJYVÄINEN, PUUROUTUMATON",
+        "sv": "RIS, LÅNGKORNIGT, KLIBBFRITT",
+        "en": "RICE, WHITE, LONG-GRAIN, PARBOILED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 361.19,
+        "proteinG": 8.13,
+        "fatG": 1.03,
+        "carbG": 79,
+        "fibreG": 1.7,
+        "sugarG": 0,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 85
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 70
+        },
+        {
+          "unit": "PORTS",
+          "grams": 50
+        },
+        {
+          "unit": "RKL",
+          "grams": 12
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 11551,
+      "names": {
+        "fi": "KALKKUNAN RINTAFILEE",
+        "sv": "KALKON BRÖSTFILÉ",
+        "en": "TURKEY BREAST"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 120.61,
+        "proteinG": 25.63,
+        "fatG": 2.01,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 0.09,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 250
+        },
+        {
+          "unit": "PORTM",
+          "grams": 200
+        },
+        {
+          "unit": "PORTS",
+          "grams": 150
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACSFREE",
+        "LOWFAT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 11562,
+      "names": {
+        "fi": "JAUHELIHA, NAUDAN, RASVAA 17 %",
+        "sv": "KÖTTFÄRS, NÖTFÄRS, 17 % FETT",
+        "en": "BEEF MINCE, 17% FAT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 228.8,
+        "proteinG": 19.07,
+        "fatG": 16.95,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 0.15,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 230
+        },
+        {
+          "unit": "PORTM",
+          "grams": 140
+        },
+        {
+          "unit": "PORTS",
+          "grams": 80
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACSFREE",
+        "LOWSALT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 11565,
+      "names": {
+        "fi": "BROILERI, RINTAFILEE, NAHATON, SUIKALE, LEIKE",
+        "sv": "KYCKLING, BRÖSTFILÉ, UTAN SKINN, STRIMLOR, SCHNITZEL",
+        "en": "CHICKEN BREAST STRIPS WITHOUT SKIN"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 107.85,
+        "proteinG": 22.44,
+        "fatG": 2.01,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 0.09,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 250
+        },
+        {
+          "unit": "PORTM",
+          "grams": 200
+        },
+        {
+          "unit": "PORTS",
+          "grams": 150
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACSFREE",
+        "LOWFAT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 11700,
+      "names": {
+        "fi": "SOIJAPROTEIINI KONSENTRAATTI, 58 % PROTEIINIA",
+        "sv": "SOJAPROTEIN KONCENTRAT, 58 % PROTEIN",
+        "en": "SOY PROTEIN CONCENTRATE, 58% PROTEIN"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 350.5,
+        "proteinG": 58.13,
+        "fatG": 0.46,
+        "carbG": 25.71,
+        "fibreG": 5.5,
+        "sugarG": 20,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 35
+        },
+        {
+          "unit": "PORTL",
+          "grams": 30
+        },
+        {
+          "unit": "PORTM",
+          "grams": 15
+        },
+        {
+          "unit": "PORTS",
+          "grams": 5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 28913,
+      "names": {
+        "fi": "PERUNA, PUNNITTU KUORINEEN",
+        "sv": "POTATIS, VÄGD MED SKAL",
+        "en": "POTATO, UNPEELED, AVARAGE, RAW"
+      },
+      "type": "FOOD",
+      "ediblePct": 85,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 74.32,
+        "proteinG": 1.88,
+        "fatG": 0.11,
+        "carbG": 15.5,
+        "fibreG": 1,
+        "sugarG": 0.6,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_M",
+          "grams": 70
+        },
+        {
+          "unit": "PORTL",
+          "grams": 240
+        },
+        {
+          "unit": "PORTM",
+          "grams": 180
+        },
+        {
+          "unit": "PORTS",
+          "grams": 120
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 28916,
+      "names": {
+        "fi": "OMENA, KESKIARVO, PUNNITTU KUORINEEN",
+        "sv": "ÄPPLE, MEDELVÄRDE, VÄGD MED SKAL",
+        "en": "APPLE, AVERAGE, WITH SKIN"
+      },
+      "type": "FOOD",
+      "ediblePct": 87,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 36.7,
+        "proteinG": 0.17,
+        "fatG": 0.09,
+        "carbG": 7.71,
+        "fibreG": 1.57,
+        "sugarG": 7.63,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 280
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 200
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 130
+        },
+        {
+          "unit": "PORTL",
+          "grams": 300
+        },
+        {
+          "unit": "PORTM",
+          "grams": 200
+        },
+        {
+          "unit": "PORTS",
+          "grams": 100
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 28917,
+      "names": {
+        "fi": "PÄÄRYNÄ, PUNNITTU KUORINEEN",
+        "sv": "PÄRON,  VÄGD MED SKAL",
+        "en": "PEAR, WITH SKIN"
+      },
+      "type": "FOOD",
+      "ediblePct": 88,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 37.85,
+        "proteinG": 0.27,
+        "fatG": 0.08,
+        "carbG": 7.04,
+        "fibreG": 3.43,
+        "sugarG": 7.04,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 320
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 220
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 130
+        },
+        {
+          "unit": "PORTL",
+          "grams": 340
+        },
+        {
+          "unit": "PORTM",
+          "grams": 230
+        },
+        {
+          "unit": "PORTS",
+          "grams": 115
+        }
+      ],
+      "specdiet": []
+    },
+    {
+      "id": 28924,
+      "names": {
+        "fi": "APPELSIINI, PUNNITTU KUORINEEN",
+        "sv": "APELSIN, VÄGD MED SKAL",
+        "en": "ORANGE, AVERAGE, WITH SKIN"
+      },
+      "type": "FOOD",
+      "ediblePct": 72,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 32.55,
+        "proteinG": 0.4,
+        "fatG": 0.1,
+        "carbG": 6.41,
+        "fibreG": 1.51,
+        "sugarG": 6.41,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 380
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 300
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 220
+        },
+        {
+          "unit": "PORTL",
+          "grams": 600
+        },
+        {
+          "unit": "PORTM",
+          "grams": 300
+        },
+        {
+          "unit": "PORTS",
+          "grams": 220
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 28934,
+      "names": {
+        "fi": "BANAANI, PUNNITTU KUORINEEN",
+        "sv": "BANAN, VÄGD MED SKAL",
+        "en": "BANANA, WITH SKIN"
+      },
+      "type": "FOOD",
+      "ediblePct": 67,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 57.95,
+        "proteinG": 0.8,
+        "fatG": 0.27,
+        "carbG": 12.26,
+        "fibreG": 1.21,
+        "sugarG": 9.05,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_L",
+          "grams": 230
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 190
+        },
+        {
+          "unit": "KPL_S",
+          "grams": 140
+        },
+        {
+          "unit": "PORTL",
+          "grams": 380
+        },
+        {
+          "unit": "PORTM",
+          "grams": 200
+        },
+        {
+          "unit": "PORTS",
+          "grams": 150
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 28937,
+      "names": {
+        "fi": "TAATELI, KUIVATTU, PUNNITTU KIVINEEN",
+        "sv": "DADEL, TORKAD, VÄGD MED KÄRNA",
+        "en": "DATE, DRIED, WITH STONE"
+      },
+      "type": "FOOD",
+      "ediblePct": 87,
+      "process": "DRIE",
+      "per100g": {
+        "kcal": 192.02,
+        "proteinG": 3.03,
+        "fatG": 0.7,
+        "carbG": 38.16,
+        "fibreG": 7.16,
+        "sugarG": 38.16,
+        "saltG": 0.02,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 75
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 8
+        },
+        {
+          "unit": "PORTL",
+          "grams": 60
+        },
+        {
+          "unit": "PORTM",
+          "grams": 40
+        },
+        {
+          "unit": "PORTS",
+          "grams": 20
+        }
+      ],
+      "specdiet": []
+    },
+    {
+      "id": 29014,
+      "names": {
+        "fi": "KOOKOSMAITO, KOOKOSJUOMA",
+        "sv": "KOKOSMJÖLK",
+        "en": "COCONUT MILK"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "CANN",
+      "per100g": {
+        "kcal": 212.27,
+        "proteinG": 2.02,
+        "fatG": 21.33,
+        "carbG": 2.81,
+        "fibreG": 0.49,
+        "sugarG": 2.81,
+        "saltG": 0.03,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTL",
+          "grams": 270
+        },
+        {
+          "unit": "PORTM",
+          "grams": 170
+        },
+        {
+          "unit": "PORTS",
+          "grams": 100
+        },
+        {
+          "unit": "RKL",
+          "grams": 15
+        },
+        {
+          "unit": "TL",
+          "grams": 5
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 29160,
+      "names": {
+        "fi": "KANANMUNA, KUORINEEN PUNNITTU",
+        "sv": "ÄGG, VÄGT MED SKAL",
+        "en": "EGG, WHOLE, WITH SHELL"
+      },
+      "type": "FOOD",
+      "ediblePct": 88,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 118.64,
+        "proteinG": 11.1,
+        "fatG": 8.13,
+        "carbG": 0.26,
+        "fibreG": 0,
+        "sugarG": 0.26,
+        "saltG": 0.25,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "KPL_M",
+          "grams": 60
+        },
+        {
+          "unit": "PORTL",
+          "grams": 180
+        },
+        {
+          "unit": "PORTM",
+          "grams": 60
+        },
+        {
+          "unit": "PORTS",
+          "grams": 30
+        }
+      ],
+      "specdiet": [
+        "GLUTFREE",
+        "LACOVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 29208,
+      "names": {
+        "fi": "KUSKUS",
+        "sv": "COUSCOUS",
+        "en": "COUSCOUS"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 320.3,
+        "proteinG": 11.5,
+        "fatG": 1.1,
+        "carbG": 63.6,
+        "fibreG": 5,
+        "sugarG": 0.4,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 80
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 70
+        },
+        {
+          "unit": "PORTS",
+          "grams": 50
+        },
+        {
+          "unit": "RKL",
+          "grams": 12
+        },
+        {
+          "unit": "TL",
+          "grams": 4
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 30207,
+      "names": {
+        "fi": "SOIJAJUOMA, KALSIUMIA",
+        "sv": "SOJADRYCK, KALCIUM",
+        "en": "SOYA DRINK,  CALCIUM"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 40.44,
+        "proteinG": 3,
+        "fatG": 2,
+        "carbG": 1.96,
+        "fibreG": 1.3,
+        "sugarG": 1.05,
+        "saltG": 0.06,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTL",
+          "grams": 400
+        },
+        {
+          "unit": "PORTM",
+          "grams": 200
+        },
+        {
+          "unit": "PORTS",
+          "grams": 150
+        },
+        {
+          "unit": "RKL",
+          "grams": 15
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "VEGAN",
+        "VITAMADD"
+      ]
+    },
+    {
+      "id": 31175,
+      "names": {
+        "fi": "KVINOA, SIEMEN",
+        "sv": "QUINOA",
+        "en": "QUINOA"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 344.75,
+        "proteinG": 11.87,
+        "fatG": 6.07,
+        "carbG": 57.16,
+        "fibreG": 7,
+        "sugarG": 4.94,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 90
+        },
+        {
+          "unit": "PORTL",
+          "grams": 180
+        },
+        {
+          "unit": "PORTM",
+          "grams": 90
+        },
+        {
+          "unit": "PORTS",
+          "grams": 45
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 31218,
+      "names": {
+        "fi": "KIKHERNE, KUIVATTU",
+        "sv": "KIKÄRTER, TORKADE",
+        "en": "CHICK PEA, DRIED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "DRIE",
+      "per100g": {
+        "kcal": 340.8,
+        "proteinG": 21.3,
+        "fatG": 5.4,
+        "carbG": 46.4,
+        "fibreG": 10.7,
+        "sugarG": 2.6,
+        "saltG": 0.1,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 85
+        },
+        {
+          "unit": "PORTM",
+          "grams": 60
+        },
+        {
+          "unit": "PORTS",
+          "grams": 40
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 31249,
+      "names": {
+        "fi": "TEMPEH",
+        "sv": "TEMPEH",
+        "en": "TEMPEH"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 201.96,
+        "proteinG": 18.54,
+        "fatG": 10.8,
+        "carbG": 5.5,
+        "fibreG": 4.3,
+        "sugarG": 0.9,
+        "saltG": 0.02,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 50
+        },
+        {
+          "unit": "PORTS",
+          "grams": 20
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 33456,
+      "names": {
+        "fi": "PINAATTI",
+        "sv": "SPENAT",
+        "en": "SPINACH"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 18.24,
+        "proteinG": 2.1,
+        "fatG": 0.56,
+        "carbG": 0.25,
+        "fibreG": 1.9,
+        "sugarG": 0.1,
+        "saltG": 0.05,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 50
+        },
+        {
+          "unit": "KPL_M",
+          "grams": 2
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 50
+        },
+        {
+          "unit": "PORTS",
+          "grams": 20
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "LOWPROT",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 33499,
+      "names": {
+        "fi": "SOIJAROUHE, VAALEA TAI TUMMA",
+        "sv": "SOJAKROSS, LJUST ELLER MÖRKT",
+        "en": "SOYA MINCE, WHITE OR DARK"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 331.87,
+        "proteinG": 49.2,
+        "fatG": 2.39,
+        "carbG": 20.89,
+        "fibreG": 15,
+        "sugarG": 8,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 35
+        },
+        {
+          "unit": "PORTL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTM",
+          "grams": 50
+        },
+        {
+          "unit": "PORTS",
+          "grams": 20
+        },
+        {
+          "unit": "RKL",
+          "grams": 5
+        },
+        {
+          "unit": "TL",
+          "grams": 1.5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 34255,
+      "names": {
+        "fi": "LOHI, FILEE, KASVATETTU",
+        "sv": "LAX, ODLAD",
+        "en": "SALMON, FARMED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 227.33,
+        "proteinG": 20,
+        "fatG": 16.37,
+        "carbG": 0,
+        "fibreG": 0,
+        "sugarG": 0,
+        "saltG": 0.11,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 215
+        },
+        {
+          "unit": "PORTM",
+          "grams": 160
+        },
+        {
+          "unit": "PORTS",
+          "grams": 100
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACSFREE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 34585,
+      "names": {
+        "fi": "SKYR, MAUSTAMATON, RASVAA <0,5 %",
+        "sv": "SKYR, NATURELL, <0,5 % FETT",
+        "en": "SKYR, <0.5% FAT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 64.4,
+        "proteinG": 10.6,
+        "fatG": 0.4,
+        "carbG": 3.7,
+        "fibreG": 0,
+        "sugarG": 3.7,
+        "saltG": 0.11,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTL",
+          "grams": 250
+        },
+        {
+          "unit": "PORTM",
+          "grams": 200
+        },
+        {
+          "unit": "PORTS",
+          "grams": 125
+        },
+        {
+          "unit": "RKL",
+          "grams": 15
+        },
+        {
+          "unit": "TL",
+          "grams": 5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "FATFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACVEGE",
+        "LOWFAT",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET"
+      ]
+    },
+    {
+      "id": 34713,
+      "names": {
+        "fi": "MAKARONI, TÄYSJYVÄ",
+        "sv": "MAKARONER, FULLKORNSVETE",
+        "en": "MACARONI, DARK, WHOLE WHEAT AND DARK WHEAT FLOUR"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 299.57,
+        "proteinG": 11.35,
+        "fatG": 2.17,
+        "carbG": 54.32,
+        "fibreG": 8.71,
+        "sugarG": 1.34,
+        "saltG": 0,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 55
+        },
+        {
+          "unit": "PORTL",
+          "grams": 80
+        },
+        {
+          "unit": "PORTM",
+          "grams": 70
+        },
+        {
+          "unit": "PORTS",
+          "grams": 55
+        },
+        {
+          "unit": "RKL",
+          "grams": 7.5
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 35619,
+      "names": {
+        "fi": "TOFU, KOVA/KIINTEÄ, SOIJAVALMISTE",
+        "sv": "TOFU, FAST, SOJAPREPARAT",
+        "en": "TOFU, FIRM, SOYA PRODUCT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 154.08,
+        "proteinG": 17.27,
+        "fatG": 8.72,
+        "carbG": 0.48,
+        "fibreG": 2.3,
+        "sugarG": 0,
+        "saltG": 0.04,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 100
+        },
+        {
+          "unit": "PORTL",
+          "grams": 300
+        },
+        {
+          "unit": "PORTM",
+          "grams": 150
+        },
+        {
+          "unit": "PORTS",
+          "grams": 100
+        },
+        {
+          "unit": "RKL",
+          "grams": 14
+        },
+        {
+          "unit": "TL",
+          "grams": 4
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "VEGAN"
+      ]
+    }
+  ]
+}
