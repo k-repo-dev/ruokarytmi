@@ -57,7 +57,8 @@ export interface StorageOptions {
 
 /**
  * The app's IndexedDB database (S4): typed access per store, opened on first use. Every read
- * is validated; an invalid record is skipped and reported to `onInvalid`.
+ * is validated; an invalid record is skipped and reported to `onInvalid`. `put` validates too
+ * and throws on an invalid record, writing nothing.
  */
 export interface Storage {
   get<S extends StoreName>(store: S, key: StoreKey): Promise<StoreRecords[S] | undefined>;
@@ -105,7 +106,15 @@ export function createStorage({ name = DB_NAME, onInvalid }: StorageOptions = {}
       return value === undefined ? undefined : valid(store, key, value);
     },
     async put(store, record) {
-      await (await db()).put(store, record, STORES[store](record));
+      const result = STORE_SCHEMAS[store].safeParse(record);
+      if (!result.success) {
+        const issue = result.error.issues[0];
+        const where = issue?.path.map(String).join(".") ?? "";
+        throw new Error(
+          `Invalid ${store} record: ${where ? `${where}: ` : ""}${issue?.message ?? ""}`,
+        );
+      }
+      await (await db()).put(store, result.data, STORES[store](result.data));
     },
     async list(store) {
       const tx = (await db()).transaction(store);

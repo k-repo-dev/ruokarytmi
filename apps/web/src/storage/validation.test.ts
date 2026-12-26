@@ -33,6 +33,21 @@ describe("schemas", () => {
   });
 });
 
+describe("writes", () => {
+  test("put throws on an invalid record, naming the store and issue, and writes nothing", async () => {
+    const storage = createStorage({ name: freshName() });
+    await storage.put("weighIns", SAMPLES.weighIns);
+    const broken = { ...SAMPLES.weighIns, kg: -1 };
+    await expect(storage.put("weighIns", broken)).rejects.toThrow(/^Invalid weighIns record: kg: /);
+    expect(await storage.get("weighIns", SAMPLES.weighIns.date)).toEqual(SAMPLES.weighIns);
+
+    const phase = { ...SAMPLES.phase, weekIndex: 5 };
+    await expect(storage.put("phase", phase)).rejects.toThrow("Invalid phase record: weekIndex");
+    expect(await storage.get("phase", SINGLE_KEY)).toBeUndefined();
+    await storage.close();
+  });
+});
+
 describe("reads", () => {
   test("an invalid record is skipped by list and get, and reported", async () => {
     const name = freshName();
