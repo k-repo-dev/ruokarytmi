@@ -23,9 +23,20 @@
     "en": "English"
   },
   "common": {
-    "close": "Close"
+    "close": "Close",
+    "cancel": "Cancel"
   },
   "storage": {
     "unreadable": "Some saved data couldn’t be read."
+  },
+  "data": {
+    "title": "Your data",
+    "intro": "Everything you save stays in this browser.",
+    "export": "Export data",
+    "delete": "Delete all data",
+    "confirmTitle": "Delete all data?",
+    "confirmText": "Your profile, plans, weigh-ins and saved recipes are deleted from this browser. This can’t be undone.",
+    "confirmDelete": "Delete",
+    "failed": "Something went wrong. Try again."
   }
 }

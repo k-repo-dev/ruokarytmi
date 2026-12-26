@@ -23,9 +23,20 @@
     "en": "English"
   },
   "common": {
-    "close": "Stäng"
+    "close": "Stäng",
+    "cancel": "Avbryt"
   },
   "storage": {
     "unreadable": "En del sparade uppgifter kunde inte läsas."
+  },
+  "data": {
+    "title": "Dina uppgifter",
+    "intro": "Allt du sparar stannar i den här webbläsaren.",
+    "export": "Exportera uppgifter",
+    "delete": "Radera alla uppgifter",
+    "confirmTitle": "Radera alla uppgifter?",
+    "confirmText": "Din profil, dina planer, vägningar och sparade recept raderas från den här webbläsaren. Det går inte att ångra.",
+    "confirmDelete": "Radera",
+    "failed": "Något gick fel. Försök igen."
   }
 }

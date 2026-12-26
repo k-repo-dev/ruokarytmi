@@ -23,9 +23,20 @@
     "en": "English"
   },
   "common": {
-    "close": "Sulje"
+    "close": "Sulje",
+    "cancel": "Peruuta"
   },
   "storage": {
     "unreadable": "Osaa tallennetuista tiedoista ei voitu lukea."
+  },
+  "data": {
+    "title": "Omat tiedot",
+    "intro": "Kaikki tallentamasi tiedot pysyvät tässä selaimessa.",
+    "export": "Vie tiedot",
+    "delete": "Poista kaikki tiedot",
+    "confirmTitle": "Poistetaanko kaikki tiedot?",
+    "confirmText": "Profiilisi, suunnitelmasi, punnitukset ja tallennetut reseptit poistetaan tästä selaimesta. Poistoa ei voi perua.",
+    "confirmDelete": "Poista",
+    "failed": "Jokin meni vikaan. Yritä uudelleen."
   }
 }

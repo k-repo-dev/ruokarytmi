@@ -1,4 +1,4 @@
-import { type IDBPDatabase, type IDBPTransaction, openDB } from "idb";
+import { type IDBPDatabase, type IDBPTransaction, deleteDB, openDB } from "idb";
 import type { StoreName, StoreRecords } from "./records";
 import { STORE_SCHEMAS } from "./schemas";
 
@@ -64,7 +64,18 @@ export interface Storage {
   put<S extends StoreName>(store: S, record: StoreRecords[S]): Promise<void>;
   list<S extends StoreName>(store: S): Promise<StoreRecords[S][]>;
   remove(store: StoreName, key: StoreKey): Promise<void>;
+  /** Every readable record as JSON: `{ app, schemaVersion, exportedAt, stores }` (G6). */
+  exportAll(now?: Date): Promise<Blob>;
+  /** Deletes the whole database; the next use starts an empty one. */
+  deleteAll(): Promise<void>;
   close(): Promise<void>;
+}
+
+/** The export's file name for a local date: `ruokarytmi-export-YYYY-MM-DD.json`. */
+export function exportFileName(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const day = `${String(date.getFullYear())}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return `ruokarytmi-export-${day}.json`;
 }
 
 export function createStorage({ name = DB_NAME, onInvalid }: StorageOptions = {}): Storage {
@@ -74,14 +85,21 @@ export function createStorage({ name = DB_NAME, onInvalid }: StorageOptions = {}
     return result.data;
   };
   let opening: Promise<Db> | undefined;
+  const close = async () => {
+    const open = opening;
+    opening = undefined;
+    if (open) (await open).close();
+  };
   const db = () =>
     (opening ??= openDB(name, SCHEMA_VERSION, {
       upgrade: (database, oldVersion, newVersion, tx) => {
         migrate(database, oldVersion, newVersion ?? SCHEMA_VERSION, tx);
       },
+      // Another tab is deleting or upgrading the database: let it.
+      blocking: () => void close(),
     }));
 
-  return {
+  const storage: Storage = {
     async get(store, key) {
       const value: unknown = await (await db()).get(store, key);
       return value === undefined ? undefined : valid(store, key, value);
@@ -100,10 +118,22 @@ export function createStorage({ name = DB_NAME, onInvalid }: StorageOptions = {}
     async remove(store, key) {
       await (await db()).delete(store, key);
     },
-    async close() {
-      const open = opening;
-      opening = undefined;
-      if (open) (await open).close();
+    async exportAll(now = new Date()) {
+      const stores: Record<string, unknown[]> = {};
+      for (const store of STORE_NAMES) stores[store] = await storage.list(store);
+      const data = {
+        app: DB_NAME,
+        schemaVersion: SCHEMA_VERSION,
+        exportedAt: now.toISOString(),
+        stores,
+      };
+      return new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     },
+    async deleteAll() {
+      await close();
+      await deleteDB(name);
+    },
+    close,
   };
+  return storage;
 }
