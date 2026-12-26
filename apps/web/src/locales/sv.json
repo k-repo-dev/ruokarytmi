@@ -1,0 +1,14 @@
+{
+  "app": { "name": "Ruokarytmi" },
+  "nav": { "main": "Huvudmeny", "more": "Mer", "tabs": "Flikar" },
+  "page": {
+    "onboarding": "Kom igång",
+    "today": "I dag",
+    "week": "Vecka",
+    "shopping": "Inköpslista",
+    "progress": "Framsteg",
+    "saved": "Sparade",
+    "settings": "Inställningar"
+  },
+  "language": { "label": "Språk", "fi": "Suomi", "sv": "Svenska", "en": "English" }
+}
