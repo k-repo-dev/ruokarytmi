@@ -1,0 +1,12 @@
+import { expect, test } from "vitest";
+import { formatGoal, formatNumber } from "./format";
+
+test("numbers and goals follow the language", () => {
+  expect(formatNumber(2620.4, "en")).toBe("2,620");
+  expect(formatNumber(2620, "fi")).toBe("2\u00a0620");
+  expect(formatNumber(1.55, "fi", 2)).toBe("1,55");
+  expect(formatGoal(-5, "en")).toBe("-5%");
+  expect(formatGoal(10, "en")).toBe("+10%");
+  expect(formatGoal(0, "en")).toBe("0%");
+  expect(formatGoal(-5, "fi")).toBe("\u22125\u00a0%");
+});

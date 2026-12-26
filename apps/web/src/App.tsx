@@ -1,18 +1,37 @@
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
+import { createBrowserRouter, Navigate, redirect, RouterProvider } from "react-router";
 import { Layout } from "./layout/Layout";
+import { Onboarding } from "./onboarding/Onboarding";
 import { Placeholder } from "./pages/Placeholder";
 import { Settings } from "./pages/Settings";
-import { PAGES } from "./routes";
+import { Today, todayLoader } from "./pages/Today";
+import { PAGES, type PageKey } from "./routes";
+import { SINGLE_KEY, storage } from "./storage";
+
+/** A readable saved profile marks onboarding as done. */
+async function onboarded(): Promise<boolean> {
+  return (await storage.get("profile", SINGLE_KEY)) !== undefined;
+}
+
+function page(key: PageKey) {
+  if (key === "today") return { element: <Today />, loader: todayLoader };
+  if (key === "settings") return { element: <Settings /> };
+  return { element: <Placeholder page={key} /> };
+}
 
 const router = createBrowserRouter([
   {
+    path: "/onboarding",
+    element: <Onboarding />,
+    loader: async () => ((await onboarded()) ? redirect("/today") : null),
+    HydrateFallback: () => null,
+  },
+  {
     element: <Layout />,
+    loader: async () => ((await onboarded()) ? null : redirect("/onboarding")),
+    HydrateFallback: () => null,
     children: [
       { index: true, element: <Navigate to="/today" replace /> },
-      ...PAGES.map((p) => ({
-        path: p.path,
-        element: p.key === "settings" ? <Settings /> : <Placeholder page={p.key} />,
-      })),
+      ...PAGES.filter((p) => p.key !== "onboarding").map((p) => ({ path: p.path, ...page(p.key) })),
       { path: "*", element: <Navigate to="/today" replace /> },
     ],
   },

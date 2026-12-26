@@ -10,6 +10,7 @@ export type { Food, FoodsFile, Nutrients } from "./food";
 export type { Ingredient, Names } from "./ingredient";
 export { STORE_SECTIONS, type StoreSection } from "./ingredient";
 export { createCatalogLookup, createNutritionLookup } from "./lookup";
+export { loadRecipeLibrary } from "./recipe-library";
 
 /** The ingredient catalog (#8). */
 export const catalog = IngredientCatalogSchema.parse(ingredientsJson);

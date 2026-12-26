@@ -24,7 +24,9 @@
   },
   "common": {
     "close": "Sulje",
-    "cancel": "Peruuta"
+    "cancel": "Peruuta",
+    "yes": "Kyllä",
+    "no": "Ei"
   },
   "storage": {
     "unreadable": "Osaa tallennetuista tiedoista ei voitu lukea."
@@ -38,5 +40,224 @@
     "confirmText": "Profiilisi, suunnitelmasi, punnitukset ja tallennetut reseptit poistetaan tästä selaimesta. Poistoa ei voi perua.",
     "confirmDelete": "Poista",
     "failed": "Jokin meni vikaan. Yritä uudelleen."
+  },
+  "onboarding": {
+    "progress": "Vaihe {{step}}/{{count}}",
+    "back": "Takaisin",
+    "continue": "Jatka",
+    "welcome": {
+      "title": "Tervetuloa Ruokarytmiin",
+      "intro": "Kerro hieman itsestäsi, niin Ruokarytmi suunnittelee viikon ateriat, jotka osuvat päivän energia- ja proteiinitavoitteeseen, ja tekee ostoslistan.",
+      "private": "Mikään tänne kirjoittamasi ei lähde tästä selaimesta.",
+      "notMedical": "Ruokarytmi antaa arvioita, ei lääketieteellisiä neuvoja."
+    },
+    "eligibility": {
+      "title": "Kenelle sovellus sopii",
+      "adult": "Oletko vähintään 18-vuotias?",
+      "pregnant": "Oletko raskaana tai imetätkö?",
+      "medical": "Onko sinulla ollut syömishäiriö, tai onko sinulla sairaus, joka vaikuttaa syömiseesi?",
+      "maintenanceOnly": "Suunnittelemme ylläpitotasolla: energiaa päivittäiseen tarpeeseesi, ei vajetta eikä ylijäämää.",
+      "professional": "Keskustele lääkärin tai ravitsemusterapeutin kanssa ennen kuin muutat syömistäsi. Voit jatkaa, ja suunnitelma tukee heidän ohjeitaan.",
+      "unanswered": "Vastaa kaikkiin kolmeen kysymykseen jatkaaksesi.",
+      "blocked": "Alle 18-vuotias"
+    },
+    "blocked": {
+      "title": "Ruokarytmi on aikuisille",
+      "text": "Laskelmat on tehty aikuisille, joten sovellus ei voi tehdä sinulle suunnitelmaa. Kouluterveydenhoitaja, lääkäri tai ravitsemusterapeutti voi auttaa syömisessä sinun iässäsi."
+    },
+    "body": {
+      "title": "Keho ja aktiivisuus",
+      "fix": "Tarkista merkityt vastaukset.",
+      "sex": "Sukupuoli kaavaa varten",
+      "sexHelp": "Energiankulutuksen kaava käyttää sukupuolta yhtenä lähtötietona. Valitse ”Keskiarvo”, jos kumpikaan ei sovi tai et halua kertoa.",
+      "sexes": {
+        "female": "Nainen",
+        "male": "Mies",
+        "average": "Keskiarvo"
+      },
+      "age": "Ikä",
+      "years": "vuotta",
+      "height": "Pituus",
+      "weight": "Paino",
+      "activity": "Aktiivisuustaso",
+      "activities": {
+        "sedentary": {
+          "label": "Vähän liikkuva",
+          "example": "Istumatyö, vähän liikuntaa"
+        },
+        "light": {
+          "label": "Kevyesti aktiivinen",
+          "example": "Istumatyö, treeniä 1–2 kertaa viikossa"
+        },
+        "moderate": {
+          "label": "Kohtalaisen aktiivinen",
+          "example": "Istumatyö, treeniä 3–4 kertaa viikossa"
+        },
+        "active": {
+          "label": "Aktiivinen",
+          "example": "Seisova työ tai treeniä 5 kertaa viikossa"
+        },
+        "veryActive": {
+          "label": "Erittäin aktiivinen",
+          "example": "Fyysinen työ ja lisäksi treeniä"
+        }
+      }
+    },
+    "goal": {
+      "title": "Mihin tähtäät?",
+      "intro": "Voit muuttaa tätä milloin tahansa asetuksissa.",
+      "goal": "Tavoite",
+      "directions": {
+        "lose": {
+          "label": "Rasvanpudotus",
+          "detail": "Syö hieman alle päivittäisen kulutuksesi"
+        },
+        "gain": {
+          "label": "Lihaskasvu",
+          "detail": "Paino nousee hitaasti"
+        },
+        "maintain": {
+          "label": "Painon ylläpito",
+          "detail": "Syö sen verran kuin kulutat"
+        },
+        "unsure": {
+          "label": "En ole vielä varma",
+          "detail": "Aloitetaan ylläpidosta"
+        }
+      },
+      "pace": "Tahti",
+      "paces": {
+        "comfortable": {
+          "label": "Maltillinen",
+          "under": "5 % alle päivittäisen kulutuksesi",
+          "over": "5 % yli päivittäisen kulutuksesi"
+        },
+        "faster": {
+          "label": "Nopeampi",
+          "under": "10 % alle päivittäisen kulutuksesi",
+          "over": "10 % yli päivittäisen kulutuksesi"
+        }
+      },
+      "recent": "Miten olet syönyt viime aikoina?",
+      "recents": {
+        "gaining": "Olen yrittänyt kasvattaa painoa",
+        "maintaining": "Suunnilleen kulutukseni verran",
+        "losing": "Olen yrittänyt pudottaa painoa",
+        "unknown": "En tiedä"
+      },
+      "style": "Siirtyminen tavoitteeseen",
+      "styleHelp": "Tavoitteesi on yli yhden askeleen päässä siitä, miten olet syönyt.",
+      "styles": {
+        "gradual": {
+          "label": "Vähitellen (suositus)",
+          "detail": "5 prosenttiyksikköä viikossa kohti tavoitetta"
+        },
+        "viaMaintenance": {
+          "label": "Ylläpidon kautta",
+          "detail": "Ensin kaksi viikkoa ylläpitoa, sitten tavoite"
+        }
+      },
+      "pregnantReason": "Raskauden ja imetyksen aikana suunnitelma pysyy ylläpitotasolla.",
+      "floorReason": "Tämä veisi sinut alle {{kcal}} kcal:n päivässä, mikä on turvallinen vähimmäismäärä.",
+      "unanswered": "Valitse tavoite ja kerro, miten olet syönyt, jatkaaksesi.",
+      "unavailable": "Tämä tavoite ei ole sinulle käytettävissä. Valitse toinen."
+    },
+    "estimate": {
+      "title": "Päivittäinen arviosi",
+      "resting": "Lepoenergiankulutus",
+      "active": "Aktiivisuutesi kanssa (×{{factor}})",
+      "target": "Tavoitteesi ({{goal}})",
+      "targetPending": "Tavoitteesi",
+      "protein": "Proteiini ({{perKg}} g/kg)",
+      "fat": "Rasva (25 % energiasta)",
+      "carbs": "Hiilihydraatit (loput)",
+      "firstWeek": "Ensimmäinen viikko ({{goal}})",
+      "note": "Perustuu Mifflin-St Jeorin kaavaan. Se on arvio: sovellus tarkistaa sen punnitustesi perusteella joka viikko. Ei lääketieteellinen neuvo."
+    },
+    "food": {
+      "title": "Ruoka",
+      "meals": "Ateriat",
+      "slotsNow_one": "{{count}} ateria päivässä. Valitse yhteensä 3–5, välipalat mukaan lukien.",
+      "slotsNow_other": "{{count}} ateriaa päivässä. Valitse yhteensä 3–5, välipalat mukaan lukien.",
+      "slotCount": "Valitse 3–5 ateriaa päivässä, välipalat mukaan lukien.",
+      "snacks": "Välipaloja päivässä",
+      "snackCounts": {
+        "0": "Ei yhtään",
+        "1": "Yksi",
+        "2": "Kaksi"
+      },
+      "diet": "Ruokavalio",
+      "diets": {
+        "omnivore": {
+          "label": "Sekaruoka",
+          "detail": "Liha-, kala- ja kasvisruoat"
+        },
+        "vegetarian": {
+          "label": "Kasvisruoka",
+          "detail": "Ei lihaa eikä kalaa; maitotuotteet ja kananmuna käyvät"
+        },
+        "vegan": {
+          "label": "Vegaaninen",
+          "detail": "Vain kasvikunnan tuotteita"
+        }
+      },
+      "allergens": "Jätä pois nämä allergeenit",
+      "mayContain": "Allergeenimerkinnät koskevat ainesosia, eivät ”saattaa sisältää” -jäämiä. Jos sinulla on vakava allergia, tarkista pakkauksen merkinnät.",
+      "batch": "Ruoanlaitto kerralla kahdeksi päiväksi",
+      "batchDetail": "Tee päivällinen kahdeksi päiväksi: 1., 3. ja 5. päivän päivällinen syödään uudelleen seuraavana päivänä.",
+      "create": "Luo suunnitelmani",
+      "creating": "Suunnitelmaa luodaan…",
+      "failed": "Suunnitelmaa ei voitu tallentaa. Yritä uudelleen."
+    }
+  },
+  "profile": {
+    "sex": {
+      "invalid": "Valitse yksi."
+    },
+    "ageYears": {
+      "range": "Iän pitää olla 18–100 vuotta.",
+      "integer": "Anna ikä kokonaisina vuosina.",
+      "invalid": "Anna ikäsi."
+    },
+    "heightCm": {
+      "range": "Pituuden pitää olla 130–230 cm.",
+      "invalid": "Anna pituutesi senttimetreinä."
+    },
+    "weightKg": {
+      "range": "Painon pitää olla 35–250 kg.",
+      "invalid": "Anna painosi kiloina, esim. 79,6."
+    },
+    "activity": {
+      "invalid": "Valitse aktiivisuustasosi."
+    }
+  },
+  "units": {
+    "kcal": "{{value}} kcal",
+    "g": "{{value}} g"
+  },
+  "slots": {
+    "breakfast": "Aamiainen",
+    "lunch": "Lounas",
+    "dinner": "Päivällinen",
+    "snack": "Välipala"
+  },
+  "allergens": {
+    "gluten": "Gluteenia sisältävät viljat",
+    "crustaceans": "Äyriäiset",
+    "eggs": "Kananmuna",
+    "fish": "Kala",
+    "peanuts": "Maapähkinä",
+    "soy": "Soija",
+    "milk": "Maito",
+    "nuts": "Pähkinät",
+    "celery": "Selleri",
+    "mustard": "Sinappi",
+    "sesame": "Seesami",
+    "sulphites": "Sulfiitit",
+    "lupin": "Lupiini",
+    "molluscs": "Nilviäiset"
+  },
+  "today": {
+    "targets": "Tämän viikon tavoite: {{kcal}} kcal päivässä · proteiini {{protein}} g · rasva {{fat}} g · hiilihydraatit {{carbs}} g"
   }
 }

@@ -24,7 +24,9 @@
   },
   "common": {
     "close": "Close",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No"
   },
   "storage": {
     "unreadable": "Some saved data couldn’t be read."
@@ -38,5 +40,224 @@
     "confirmText": "Your profile, plans, weigh-ins and saved recipes are deleted from this browser. This can’t be undone.",
     "confirmDelete": "Delete",
     "failed": "Something went wrong. Try again."
+  },
+  "onboarding": {
+    "progress": "Step {{step}} of {{count}}",
+    "back": "Back",
+    "continue": "Continue",
+    "welcome": {
+      "title": "Welcome to Ruokarytmi",
+      "intro": "Tell us a little about yourself and Ruokarytmi plans a week of meals that hits your daily energy and protein targets, with a shopping list.",
+      "private": "Nothing you type here leaves this browser.",
+      "notMedical": "Ruokarytmi gives estimates, not medical advice."
+    },
+    "eligibility": {
+      "title": "Who it’s for",
+      "adult": "Are you 18 or older?",
+      "pregnant": "Are you pregnant or breastfeeding?",
+      "medical": "Have you had an eating disorder, or do you have a medical condition that affects what you eat?",
+      "maintenanceOnly": "We’ll plan at maintenance: enough energy for your daily needs, no deficit or surplus.",
+      "professional": "Please talk to a doctor or dietitian before changing how you eat. You can continue, and the plan is there to support what they advise.",
+      "unanswered": "Answer all three questions to continue.",
+      "blocked": "Under 18"
+    },
+    "blocked": {
+      "title": "Ruokarytmi is for adults",
+      "text": "The calculations are made for adults, so the app can’t make a plan for you. A school nurse, doctor or dietitian can help with eating at your age."
+    },
+    "body": {
+      "title": "Body and activity",
+      "fix": "Check the highlighted answers.",
+      "sex": "Sex for the formula",
+      "sexHelp": "The energy formula takes sex as one input. Choose “Average” if neither fits you or you’d rather not say.",
+      "sexes": {
+        "female": "Female",
+        "male": "Male",
+        "average": "Average"
+      },
+      "age": "Age",
+      "years": "years",
+      "height": "Height",
+      "weight": "Weight",
+      "activity": "Activity level",
+      "activities": {
+        "sedentary": {
+          "label": "Sedentary",
+          "example": "Desk job, little exercise"
+        },
+        "light": {
+          "label": "Lightly active",
+          "example": "Desk job, training 1–2× a week"
+        },
+        "moderate": {
+          "label": "Moderately active",
+          "example": "Desk job, training 3–4× a week"
+        },
+        "active": {
+          "label": "Active",
+          "example": "On your feet at work, or training 5× a week"
+        },
+        "veryActive": {
+          "label": "Very active",
+          "example": "Physical job plus training"
+        }
+      }
+    },
+    "goal": {
+      "title": "What are you aiming for?",
+      "intro": "You can change this any time in Settings.",
+      "goal": "Goal",
+      "directions": {
+        "lose": {
+          "label": "Lose fat",
+          "detail": "Eat a little under your daily energy use"
+        },
+        "gain": {
+          "label": "Build muscle",
+          "detail": "Gain weight slowly"
+        },
+        "maintain": {
+          "label": "Maintain my weight",
+          "detail": "Eat what you use"
+        },
+        "unsure": {
+          "label": "Not sure yet",
+          "detail": "We’ll start at maintenance"
+        }
+      },
+      "pace": "Pace",
+      "paces": {
+        "comfortable": {
+          "label": "Comfortable",
+          "under": "5% under your daily energy use",
+          "over": "5% over your daily energy use"
+        },
+        "faster": {
+          "label": "Faster",
+          "under": "10% under your daily energy use",
+          "over": "10% over your daily energy use"
+        }
+      },
+      "recent": "How have you been eating lately?",
+      "recents": {
+        "gaining": "Trying to gain",
+        "maintaining": "About the same as I burn",
+        "losing": "Trying to lose",
+        "unknown": "I don’t know"
+      },
+      "style": "Getting there",
+      "styleHelp": "Your goal is more than one step from how you’ve been eating.",
+      "styles": {
+        "gradual": {
+          "label": "Gradually (recommended)",
+          "detail": "Move 5 points a week towards your goal"
+        },
+        "viaMaintenance": {
+          "label": "Via maintenance",
+          "detail": "Two weeks at maintenance first, then your goal"
+        }
+      },
+      "pregnantReason": "During pregnancy and breastfeeding, the plan stays at maintenance.",
+      "floorReason": "This would take you under {{kcal}} kcal a day, the safe minimum.",
+      "unanswered": "Choose a goal and how you’ve been eating to continue.",
+      "unavailable": "That goal isn’t available for you. Choose another one."
+    },
+    "estimate": {
+      "title": "Your daily estimate",
+      "resting": "Resting energy use",
+      "active": "With your activity (×{{factor}})",
+      "target": "Your target ({{goal}})",
+      "targetPending": "Your target",
+      "protein": "Protein ({{perKg}} g/kg)",
+      "fat": "Fat (25% of energy)",
+      "carbs": "Carbs (the rest)",
+      "firstWeek": "First week ({{goal}})",
+      "note": "Based on the Mifflin-St Jeor equation. It’s an estimate: the app checks it against your weigh-ins every week. Not medical advice."
+    },
+    "food": {
+      "title": "Food",
+      "meals": "Meals",
+      "slotsNow_one": "{{count}} meal a day. Choose 3 to 5 in all, snacks included.",
+      "slotsNow_other": "{{count}} meals a day. Choose 3 to 5 in all, snacks included.",
+      "slotCount": "Choose 3 to 5 meals a day, snacks included.",
+      "snacks": "Snacks a day",
+      "snackCounts": {
+        "0": "None",
+        "1": "One",
+        "2": "Two"
+      },
+      "diet": "Diet",
+      "diets": {
+        "omnivore": {
+          "label": "Everything",
+          "detail": "Meat, fish and vegetarian dishes"
+        },
+        "vegetarian": {
+          "label": "Vegetarian",
+          "detail": "No meat or fish; dairy and eggs are fine"
+        },
+        "vegan": {
+          "label": "Vegan",
+          "detail": "Plant-based only"
+        }
+      },
+      "allergens": "Leave out these allergens",
+      "mayContain": "Allergen tags cover ingredients, not ‘may contain’ traces. With a severe allergy, check the package label.",
+      "batch": "Batch cooking",
+      "batchDetail": "Cook dinner for two days at once: the 1st, 3rd and 5th days’ dinners are eaten again the next day.",
+      "create": "Create my plan",
+      "creating": "Creating your plan…",
+      "failed": "The plan couldn’t be saved. Try again."
+    }
+  },
+  "profile": {
+    "sex": {
+      "invalid": "Choose one."
+    },
+    "ageYears": {
+      "range": "Age must be 18–100 years.",
+      "integer": "Enter your age in whole years.",
+      "invalid": "Enter your age."
+    },
+    "heightCm": {
+      "range": "Height must be 130–230 cm.",
+      "invalid": "Enter your height in centimetres."
+    },
+    "weightKg": {
+      "range": "Weight must be 35–250 kg.",
+      "invalid": "Enter your weight in kilograms, e.g. 79.6."
+    },
+    "activity": {
+      "invalid": "Choose your activity level."
+    }
+  },
+  "units": {
+    "kcal": "{{value}} kcal",
+    "g": "{{value}} g"
+  },
+  "slots": {
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "snack": "Snack"
+  },
+  "allergens": {
+    "gluten": "Cereals with gluten",
+    "crustaceans": "Crustaceans",
+    "eggs": "Eggs",
+    "fish": "Fish",
+    "peanuts": "Peanuts",
+    "soy": "Soy",
+    "milk": "Milk",
+    "nuts": "Tree nuts",
+    "celery": "Celery",
+    "mustard": "Mustard",
+    "sesame": "Sesame",
+    "sulphites": "Sulphites",
+    "lupin": "Lupin",
+    "molluscs": "Molluscs"
+  },
+  "today": {
+    "targets": "This week’s target: {{kcal}} kcal a day · protein {{protein}} g · fat {{fat}} g · carbs {{carbs}} g"
   }
 }

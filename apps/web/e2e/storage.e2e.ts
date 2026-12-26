@@ -2,33 +2,12 @@ import { readFile } from "node:fs/promises";
 import { expect, type Page, test } from "@playwright/test";
 import en from "../src/locales/en.json" with { type: "json" };
 import { expectNoAxeViolations } from "./axe";
+import { putRecords, seedOnboarded } from "./seed";
 
 const DB = "ruokarytmi";
 
-/** Writes a record straight into the app's database, which must already exist. */
 async function seed(page: Page, store: string, key: string, value: unknown): Promise<void> {
-  await page.evaluate(
-    ([name, store, key, value]) =>
-      new Promise<void>((resolve, reject) => {
-        const open = indexedDB.open(name);
-        open.onerror = () => {
-          reject(open.error ?? new Error("open failed"));
-        };
-        open.onsuccess = () => {
-          const db = open.result;
-          const tx = db.transaction(store, "readwrite");
-          tx.objectStore(store).put(value, key);
-          tx.oncomplete = () => {
-            db.close();
-            resolve();
-          };
-          tx.onerror = () => {
-            reject(tx.error ?? new Error("put failed"));
-          };
-        };
-      }),
-    [DB, store, key, value] as const,
-  );
+  await putRecords(page, [[store, key, value]]);
 }
 
 async function exportData(page: Page): Promise<{ fileName: string; data: unknown }> {
@@ -40,6 +19,7 @@ async function exportData(page: Page): Promise<{ fileName: string; data: unknown
 }
 
 test.beforeEach(async ({ page }) => {
+  await seedOnboarded(page);
   await page.goto("/settings");
 });
 
@@ -95,6 +75,22 @@ test("delete asks first, then deletes everything and opens onboarding (keyboard 
   await page.keyboard.press("Enter");
 
   await expect(page).toHaveURL(/\/onboarding$/);
-  const names = await page.evaluate(async () => (await indexedDB.databases()).map((d) => d.name));
-  expect(names).not.toContain(DB);
+  // Onboarding opens a new, empty database: nothing of the old one is left.
+  const counts = await page.evaluate(
+    (name) =>
+      new Promise<number[]>((resolve) => {
+        const open = indexedDB.open(name);
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction([...db.objectStoreNames]);
+          const requests = [...db.objectStoreNames].map((s) => tx.objectStore(s).count());
+          tx.oncomplete = () => {
+            db.close();
+            resolve(requests.map((r) => r.result));
+          };
+        };
+      }),
+    DB,
+  );
+  expect(counts).toEqual([0, 0, 0, 0, 0, 0, 0]);
 });

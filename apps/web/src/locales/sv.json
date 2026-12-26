@@ -24,7 +24,9 @@
   },
   "common": {
     "close": "Stäng",
-    "cancel": "Avbryt"
+    "cancel": "Avbryt",
+    "yes": "Ja",
+    "no": "Nej"
   },
   "storage": {
     "unreadable": "En del sparade uppgifter kunde inte läsas."
@@ -38,5 +40,224 @@
     "confirmText": "Din profil, dina planer, vägningar och sparade recept raderas från den här webbläsaren. Det går inte att ångra.",
     "confirmDelete": "Radera",
     "failed": "Något gick fel. Försök igen."
+  },
+  "onboarding": {
+    "progress": "Steg {{step}} av {{count}}",
+    "back": "Tillbaka",
+    "continue": "Fortsätt",
+    "welcome": {
+      "title": "Välkommen till Ruokarytmi",
+      "intro": "Berätta lite om dig själv, så planerar Ruokarytmi en vecka med måltider som når ditt dagliga energi- och proteinmål, med en inköpslista.",
+      "private": "Inget du skriver här lämnar den här webbläsaren.",
+      "notMedical": "Ruokarytmi ger uppskattningar, inte medicinska råd."
+    },
+    "eligibility": {
+      "title": "Vem appen passar",
+      "adult": "Är du 18 år eller äldre?",
+      "pregnant": "Är du gravid eller ammar du?",
+      "medical": "Har du haft en ätstörning, eller har du en sjukdom som påverkar vad du äter?",
+      "maintenanceOnly": "Vi planerar på underhållsnivå: energi för ditt dagliga behov, inget underskott eller överskott.",
+      "professional": "Tala med en läkare eller dietist innan du ändrar hur du äter. Du kan fortsätta, och planen stöder det de råder.",
+      "unanswered": "Svara på alla tre frågorna för att fortsätta.",
+      "blocked": "Under 18"
+    },
+    "blocked": {
+      "title": "Ruokarytmi är för vuxna",
+      "text": "Beräkningarna är gjorda för vuxna, så appen kan inte göra en plan åt dig. Skolhälsovården, en läkare eller en dietist kan hjälpa till med att äta i din ålder."
+    },
+    "body": {
+      "title": "Kropp och aktivitet",
+      "fix": "Kontrollera de markerade svaren.",
+      "sex": "Kön för formeln",
+      "sexHelp": "Energiformeln använder kön som en av uppgifterna. Välj ”Genomsnitt” om inget av dem passar dig eller om du hellre inte säger.",
+      "sexes": {
+        "female": "Kvinna",
+        "male": "Man",
+        "average": "Genomsnitt"
+      },
+      "age": "Ålder",
+      "years": "år",
+      "height": "Längd",
+      "weight": "Vikt",
+      "activity": "Aktivitetsnivå",
+      "activities": {
+        "sedentary": {
+          "label": "Stillasittande",
+          "example": "Kontorsjobb, lite motion"
+        },
+        "light": {
+          "label": "Lätt aktiv",
+          "example": "Kontorsjobb, träning 1–2 gånger i veckan"
+        },
+        "moderate": {
+          "label": "Måttligt aktiv",
+          "example": "Kontorsjobb, träning 3–4 gånger i veckan"
+        },
+        "active": {
+          "label": "Aktiv",
+          "example": "Står mycket i jobbet, eller träning 5 gånger i veckan"
+        },
+        "veryActive": {
+          "label": "Mycket aktiv",
+          "example": "Fysiskt jobb och träning"
+        }
+      }
+    },
+    "goal": {
+      "title": "Vad siktar du på?",
+      "intro": "Du kan ändra det här när som helst i inställningarna.",
+      "goal": "Mål",
+      "directions": {
+        "lose": {
+          "label": "Gå ner i fett",
+          "detail": "Ät lite under din dagliga energiförbrukning"
+        },
+        "gain": {
+          "label": "Bygga muskler",
+          "detail": "Gå upp i vikt långsamt"
+        },
+        "maintain": {
+          "label": "Behålla min vikt",
+          "detail": "Ät det du förbrukar"
+        },
+        "unsure": {
+          "label": "Inte säker än",
+          "detail": "Vi börjar på underhållsnivå"
+        }
+      },
+      "pace": "Takt",
+      "paces": {
+        "comfortable": {
+          "label": "Bekväm",
+          "under": "5 % under din dagliga energiförbrukning",
+          "over": "5 % över din dagliga energiförbrukning"
+        },
+        "faster": {
+          "label": "Snabbare",
+          "under": "10 % under din dagliga energiförbrukning",
+          "over": "10 % över din dagliga energiförbrukning"
+        }
+      },
+      "recent": "Hur har du ätit på sistone?",
+      "recents": {
+        "gaining": "Försökt gå upp i vikt",
+        "maintaining": "Ungefär lika mycket som jag förbrukar",
+        "losing": "Försökt gå ner i vikt",
+        "unknown": "Jag vet inte"
+      },
+      "style": "Vägen till målet",
+      "styleHelp": "Ditt mål ligger mer än ett steg från hur du har ätit.",
+      "styles": {
+        "gradual": {
+          "label": "Gradvis (rekommenderas)",
+          "detail": "5 procentenheter i veckan mot målet"
+        },
+        "viaMaintenance": {
+          "label": "Via underhåll",
+          "detail": "Först två veckor på underhållsnivå, sedan ditt mål"
+        }
+      },
+      "pregnantReason": "Under graviditet och amning stannar planen på underhållsnivå.",
+      "floorReason": "Det skulle ge dig under {{kcal}} kcal om dagen, den säkra miniminivån.",
+      "unanswered": "Välj ett mål och hur du har ätit för att fortsätta.",
+      "unavailable": "Det målet är inte tillgängligt för dig. Välj ett annat."
+    },
+    "estimate": {
+      "title": "Din dagliga uppskattning",
+      "resting": "Energiförbrukning i vila",
+      "active": "Med din aktivitet (×{{factor}})",
+      "target": "Ditt mål ({{goal}})",
+      "targetPending": "Ditt mål",
+      "protein": "Protein ({{perKg}} g/kg)",
+      "fat": "Fett (25 % av energin)",
+      "carbs": "Kolhydrater (resten)",
+      "firstWeek": "Första veckan ({{goal}})",
+      "note": "Baserat på Mifflin-St Jeor-formeln. Det är en uppskattning: appen jämför den med dina vägningar varje vecka. Inte medicinska råd."
+    },
+    "food": {
+      "title": "Mat",
+      "meals": "Måltider",
+      "slotsNow_one": "{{count}} måltid om dagen. Välj 3–5 totalt, mellanmål inräknade.",
+      "slotsNow_other": "{{count}} måltider om dagen. Välj 3–5 totalt, mellanmål inräknade.",
+      "slotCount": "Välj 3–5 måltider om dagen, mellanmål inräknade.",
+      "snacks": "Mellanmål om dagen",
+      "snackCounts": {
+        "0": "Inga",
+        "1": "Ett",
+        "2": "Två"
+      },
+      "diet": "Kost",
+      "diets": {
+        "omnivore": {
+          "label": "Blandkost",
+          "detail": "Kött-, fisk- och vegetariska rätter"
+        },
+        "vegetarian": {
+          "label": "Vegetarisk",
+          "detail": "Inget kött eller fisk; mejeriprodukter och ägg går bra"
+        },
+        "vegan": {
+          "label": "Vegansk",
+          "detail": "Endast växtbaserat"
+        }
+      },
+      "allergens": "Uteslut dessa allergener",
+      "mayContain": "Allergenmärkningen gäller ingredienser, inte spår av typen ”kan innehålla”. Vid svår allergi, kontrollera förpackningens märkning.",
+      "batch": "Laga mat för två dagar",
+      "batchDetail": "Laga middag för två dagar åt gången: dag 1, 3 och 5 äts middagen igen nästa dag.",
+      "create": "Skapa min plan",
+      "creating": "Planen skapas…",
+      "failed": "Planen kunde inte sparas. Försök igen."
+    }
+  },
+  "profile": {
+    "sex": {
+      "invalid": "Välj ett alternativ."
+    },
+    "ageYears": {
+      "range": "Åldern ska vara 18–100 år.",
+      "integer": "Ange åldern i hela år.",
+      "invalid": "Ange din ålder."
+    },
+    "heightCm": {
+      "range": "Längden ska vara 130–230 cm.",
+      "invalid": "Ange din längd i centimeter."
+    },
+    "weightKg": {
+      "range": "Vikten ska vara 35–250 kg.",
+      "invalid": "Ange din vikt i kilo, t.ex. 79,6."
+    },
+    "activity": {
+      "invalid": "Välj din aktivitetsnivå."
+    }
+  },
+  "units": {
+    "kcal": "{{value}} kcal",
+    "g": "{{value}} g"
+  },
+  "slots": {
+    "breakfast": "Frukost",
+    "lunch": "Lunch",
+    "dinner": "Middag",
+    "snack": "Mellanmål"
+  },
+  "allergens": {
+    "gluten": "Spannmål som innehåller gluten",
+    "crustaceans": "Kräftdjur",
+    "eggs": "Ägg",
+    "fish": "Fisk",
+    "peanuts": "Jordnötter",
+    "soy": "Soja",
+    "milk": "Mjölk",
+    "nuts": "Nötter",
+    "celery": "Selleri",
+    "mustard": "Senap",
+    "sesame": "Sesam",
+    "sulphites": "Sulfiter",
+    "lupin": "Lupin",
+    "molluscs": "Blötdjur"
+  },
+  "today": {
+    "targets": "Veckans mål: {{kcal}} kcal om dagen · protein {{protein}} g · fett {{fat}} g · kolhydrater {{carbs}} g"
   }
 }
