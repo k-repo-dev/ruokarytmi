@@ -3,8 +3,17 @@ import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { Blocked } from "./Blocked";
 import { BodyStep } from "./BodyStep";
-import { checkBody, checkEligibility, type Draft, EMPTY_DRAFT, type StepCheck } from "./draft";
+import {
+  bodyProfile,
+  checkBody,
+  checkEligibility,
+  type Draft,
+  EMPTY_DRAFT,
+  type StepCheck,
+} from "./draft";
 import { EligibilityStep } from "./EligibilityStep";
+import { checkGoal } from "./goal";
+import { GoalStep } from "./GoalStep";
 import { WelcomeStep } from "./WelcomeStep";
 
 export const STEP_COUNT = 5;
@@ -45,6 +54,26 @@ const STEPS: Step[] = [
       />
     ),
     check: checkBody,
+  },
+  {
+    key: "goal",
+    render: (draft, setDraft) => {
+      const body = bodyProfile(draft);
+      if (!body.ok) return null;
+      return (
+        <GoalStep
+          profile={body.profile}
+          choice={draft.goal}
+          update={(change) => {
+            setDraft({ ...draft, goal: { ...draft.goal, ...change } });
+          }}
+        />
+      );
+    },
+    check: (draft) => {
+      const body = bodyProfile(draft);
+      return body.ok ? checkGoal(draft.goal, body.profile) : "onboarding.body.fix";
+    },
   },
 ];
 
@@ -97,7 +126,7 @@ export function Onboarding() {
   };
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-6 px-4 py-6">
+    <div className="mx-auto flex min-h-dvh max-w-5xl flex-col gap-6 px-4 py-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <span className="font-display text-xl font-extrabold text-accent">{t("app.name")}</span>
         <span className="flex items-center gap-2.5 text-sm text-muted">

@@ -102,6 +102,77 @@
           "example": "Fyysinen työ ja lisäksi treeniä"
         }
       }
+    },
+    "goal": {
+      "title": "Mihin tähtäät?",
+      "intro": "Voit muuttaa tätä milloin tahansa asetuksissa.",
+      "goal": "Tavoite",
+      "directions": {
+        "lose": {
+          "label": "Rasvanpudotus",
+          "detail": "Syö hieman alle päivittäisen kulutuksesi"
+        },
+        "gain": {
+          "label": "Lihaskasvu",
+          "detail": "Paino nousee hitaasti"
+        },
+        "maintain": {
+          "label": "Painon ylläpito",
+          "detail": "Syö sen verran kuin kulutat"
+        },
+        "unsure": {
+          "label": "En ole vielä varma",
+          "detail": "Aloitetaan ylläpidosta"
+        }
+      },
+      "pace": "Tahti",
+      "paces": {
+        "comfortable": {
+          "label": "Maltillinen",
+          "under": "5 % alle päivittäisen kulutuksesi",
+          "over": "5 % yli päivittäisen kulutuksesi"
+        },
+        "faster": {
+          "label": "Nopeampi",
+          "under": "10 % alle päivittäisen kulutuksesi",
+          "over": "10 % yli päivittäisen kulutuksesi"
+        }
+      },
+      "recent": "Miten olet syönyt viime aikoina?",
+      "recents": {
+        "gaining": "Olen yrittänyt kasvattaa painoa",
+        "maintaining": "Suunnilleen kulutukseni verran",
+        "losing": "Olen yrittänyt pudottaa painoa",
+        "unknown": "En tiedä"
+      },
+      "style": "Siirtyminen tavoitteeseen",
+      "styleHelp": "Tavoitteesi on yli yhden askeleen päässä siitä, miten olet syönyt.",
+      "styles": {
+        "gradual": {
+          "label": "Vähitellen (suositus)",
+          "detail": "5 prosenttiyksikköä viikossa kohti tavoitetta"
+        },
+        "viaMaintenance": {
+          "label": "Ylläpidon kautta",
+          "detail": "Ensin kaksi viikkoa ylläpitoa, sitten tavoite"
+        }
+      },
+      "pregnantReason": "Raskauden ja imetyksen aikana suunnitelma pysyy ylläpitotasolla.",
+      "floorReason": "Tämä veisi sinut alle {{kcal}} kcal:n päivässä, mikä on turvallinen vähimmäismäärä.",
+      "unanswered": "Valitse tavoite ja kerro, miten olet syönyt, jatkaaksesi.",
+      "unavailable": "Tämä tavoite ei ole sinulle käytettävissä. Valitse toinen."
+    },
+    "estimate": {
+      "title": "Päivittäinen arviosi",
+      "resting": "Lepoenergiankulutus",
+      "active": "Aktiivisuutesi kanssa (×{{factor}})",
+      "target": "Tavoitteesi ({{goal}})",
+      "targetPending": "Tavoitteesi",
+      "protein": "Proteiini ({{perKg}} g/kg)",
+      "fat": "Rasva (25 % energiasta)",
+      "carbs": "Hiilihydraatit (loput)",
+      "firstWeek": "Ensimmäinen viikko ({{goal}})",
+      "note": "Perustuu Mifflin-St Jeorin kaavaan. Se on arvio: sovellus tarkistaa sen punnitustesi perusteella joka viikko. Ei lääketieteellinen neuvo."
     }
   },
   "profile": {
@@ -124,5 +195,9 @@
     "activity": {
       "invalid": "Valitse aktiivisuustasosi."
     }
+  },
+  "units": {
+    "kcal": "{{value}} kcal",
+    "g": "{{value}} g"
   }
 }

@@ -102,6 +102,77 @@
           "example": "Fysiskt jobb och träning"
         }
       }
+    },
+    "goal": {
+      "title": "Vad siktar du på?",
+      "intro": "Du kan ändra det här när som helst i inställningarna.",
+      "goal": "Mål",
+      "directions": {
+        "lose": {
+          "label": "Gå ner i fett",
+          "detail": "Ät lite under din dagliga energiförbrukning"
+        },
+        "gain": {
+          "label": "Bygga muskler",
+          "detail": "Gå upp i vikt långsamt"
+        },
+        "maintain": {
+          "label": "Behålla min vikt",
+          "detail": "Ät det du förbrukar"
+        },
+        "unsure": {
+          "label": "Inte säker än",
+          "detail": "Vi börjar på underhållsnivå"
+        }
+      },
+      "pace": "Takt",
+      "paces": {
+        "comfortable": {
+          "label": "Bekväm",
+          "under": "5 % under din dagliga energiförbrukning",
+          "over": "5 % över din dagliga energiförbrukning"
+        },
+        "faster": {
+          "label": "Snabbare",
+          "under": "10 % under din dagliga energiförbrukning",
+          "over": "10 % över din dagliga energiförbrukning"
+        }
+      },
+      "recent": "Hur har du ätit på sistone?",
+      "recents": {
+        "gaining": "Försökt gå upp i vikt",
+        "maintaining": "Ungefär lika mycket som jag förbrukar",
+        "losing": "Försökt gå ner i vikt",
+        "unknown": "Jag vet inte"
+      },
+      "style": "Vägen till målet",
+      "styleHelp": "Ditt mål ligger mer än ett steg från hur du har ätit.",
+      "styles": {
+        "gradual": {
+          "label": "Gradvis (rekommenderas)",
+          "detail": "5 procentenheter i veckan mot målet"
+        },
+        "viaMaintenance": {
+          "label": "Via underhåll",
+          "detail": "Först två veckor på underhållsnivå, sedan ditt mål"
+        }
+      },
+      "pregnantReason": "Under graviditet och amning stannar planen på underhållsnivå.",
+      "floorReason": "Det skulle ge dig under {{kcal}} kcal om dagen, den säkra miniminivån.",
+      "unanswered": "Välj ett mål och hur du har ätit för att fortsätta.",
+      "unavailable": "Det målet är inte tillgängligt för dig. Välj ett annat."
+    },
+    "estimate": {
+      "title": "Din dagliga uppskattning",
+      "resting": "Energiförbrukning i vila",
+      "active": "Med din aktivitet (×{{factor}})",
+      "target": "Ditt mål ({{goal}})",
+      "targetPending": "Ditt mål",
+      "protein": "Protein ({{perKg}} g/kg)",
+      "fat": "Fett (25 % av energin)",
+      "carbs": "Kolhydrater (resten)",
+      "firstWeek": "Första veckan ({{goal}})",
+      "note": "Baserat på Mifflin-St Jeor-formeln. Det är en uppskattning: appen jämför den med dina vägningar varje vecka. Inte medicinska råd."
     }
   },
   "profile": {
@@ -124,5 +195,9 @@
     "activity": {
       "invalid": "Välj din aktivitetsnivå."
     }
+  },
+  "units": {
+    "kcal": "{{value}} kcal",
+    "g": "{{value}} g"
   }
 }

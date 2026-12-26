@@ -11,7 +11,7 @@ import {
 } from "react-aria-components";
 
 export const card =
-  "relative flex flex-col gap-0.5 rounded-2xl border border-line bg-white px-4 py-3 data-[selected]:border-accent data-[selected]:bg-[#fdf5f6] data-[selected]:ring-1 data-[selected]:ring-accent data-[disabled]:opacity-60";
+  "relative flex flex-col gap-0.5 rounded-2xl border border-line bg-white px-4 py-3 data-[selected]:border-accent data-[selected]:bg-[#fdf5f6] data-[selected]:ring-1 data-[selected]:ring-accent data-[disabled]:border-dashed data-[disabled]:bg-ground data-[disabled]:text-muted";
 
 /** Makes the whole card the click target and draws the focus ring around it. */
 export const cardButton =

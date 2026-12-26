@@ -6,6 +6,8 @@ import {
   ProfileSchema,
 } from "@ruokarytmi/core";
 
+import { EMPTY_GOAL, type GoalChoice } from "./goal";
+
 /** A yes/no answer, `null` until given. */
 export type Answer = boolean | null;
 
@@ -24,11 +26,13 @@ export interface Draft {
     weight: string;
     activity: ActivityLevel | null;
   };
+  goal: GoalChoice;
 }
 
 export const EMPTY_DRAFT: Draft = {
   eligibility: { isAdult: null, pregnantOrBreastfeeding: null, edHistoryOrMedical: null },
   body: { sex: null, age: "", height: "", weight: "", activity: null },
+  goal: EMPTY_GOAL,
 };
 
 /** Why the user can't leave a step yet: an i18n key, or null when they can. */

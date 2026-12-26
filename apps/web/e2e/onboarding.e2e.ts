@@ -123,3 +123,84 @@ test("body: errors show per field after Continue; 79,6 kg is accepted", async ({
   await page.getByRole("textbox", { name: o.body.age }).fill("30");
   await expect(page.getByText(en.profile.ageYears.range)).toHaveCount(0);
 });
+
+interface Person {
+  sex: keyof typeof o.body.sexes;
+  age: string;
+  height: string;
+  weight: string;
+  activity: keyof typeof o.body.activities;
+  pregnant?: boolean;
+}
+
+const CASE_A: Person = {
+  sex: "male",
+  age: "30",
+  height: "180",
+  weight: "80",
+  activity: "moderate",
+};
+const CASE_D: Person = {
+  sex: "female",
+  age: "75",
+  height: "155",
+  weight: "50",
+  activity: "sedentary",
+};
+
+/** Steps 1–3 filled in for a person, ending on the goal step. */
+async function toGoalStep(page: Page, person: Person) {
+  await page.goto("/onboarding");
+  await page.getByRole("button", { name: o.continue }).click();
+  await answer(page, o.eligibility.adult, "Yes");
+  await answer(page, o.eligibility.pregnant, person.pregnant ? "Yes" : "No");
+  await answer(page, o.eligibility.medical, "No");
+  await page.getByRole("button", { name: o.continue }).click();
+  await choose(page, o.body.sex, o.body.sexes[person.sex]);
+  await page.getByRole("textbox", { name: o.body.age }).fill(person.age);
+  await page.getByRole("textbox", { name: o.body.height }).fill(person.height);
+  await page.getByRole("textbox", { name: o.body.weight }).fill(person.weight);
+  await choose(page, o.body.activity, o.body.activities[person.activity].label);
+  await page.getByRole("button", { name: o.continue }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(o.goal.title);
+}
+
+const radio = (page: Page, group: string, name: string) =>
+  page.getByRole("radiogroup", { name: group }).getByRole("radio", { name, exact: true });
+
+test("goal: case A shows 1,780 / 2,759 / 2,620 in the estimate panel", async ({ page }) => {
+  await toGoalStep(page, CASE_A);
+  const panel = page.getByRole("complementary", { name: o.estimate.title });
+  await expect(panel).toContainText("1,780 kcal");
+  await expect(panel).toContainText("2,759 kcal");
+  await choose(page, o.goal.goal, o.goal.directions.lose.label);
+  await choose(page, o.goal.recent, o.goal.recents.maintaining);
+  await expect(panel).toContainText("Your target (-5%)2,620 kcal");
+  await expect(panel).toContainText("176 g");
+  await expect(panel).toContainText("73 g");
+  await expect(page.getByRole("radiogroup", { name: o.goal.style })).toHaveCount(0);
+  await expectNoAxeViolations(page);
+
+  await choose(page, o.goal.pace, o.goal.paces.faster.label);
+  await choose(page, o.goal.recent, o.goal.recents.gaining);
+  await expect(radio(page, o.goal.style, o.goal.styles.gradual.label)).toBeChecked();
+  await expect(panel).toContainText("First week (0%)2,760 kcal");
+});
+
+test("goal: case D has the deficits disabled, with the reason", async ({ page }) => {
+  await toGoalStep(page, CASE_D);
+  await expect(radio(page, o.goal.goal, o.goal.directions.lose.label)).toBeDisabled();
+  await expect(page.getByText(o.goal.floorReason.replace("{{kcal}}", "1,200"))).toBeVisible();
+  await expect(radio(page, o.goal.goal, o.goal.directions.maintain.label)).toBeEnabled();
+  await expect(radio(page, o.goal.goal, o.goal.directions.gain.label)).toBeEnabled();
+  await expectNoAxeViolations(page);
+});
+
+test("goal: pregnant or breastfeeding offers only maintenance", async ({ page }) => {
+  await toGoalStep(page, { ...CASE_A, pregnant: true });
+  await expect(radio(page, o.goal.goal, o.goal.directions.lose.label)).toBeDisabled();
+  await expect(radio(page, o.goal.goal, o.goal.directions.gain.label)).toBeDisabled();
+  await expect(page.getByText(o.goal.pregnantReason)).toHaveCount(2);
+  await expect(radio(page, o.goal.goal, o.goal.directions.maintain.label)).toBeEnabled();
+  await expect(radio(page, o.goal.goal, o.goal.directions.unsure.label)).toBeEnabled();
+});

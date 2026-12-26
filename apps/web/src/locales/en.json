@@ -102,6 +102,77 @@
           "example": "Physical job plus training"
         }
       }
+    },
+    "goal": {
+      "title": "What are you aiming for?",
+      "intro": "You can change this any time in Settings.",
+      "goal": "Goal",
+      "directions": {
+        "lose": {
+          "label": "Lose fat",
+          "detail": "Eat a little under your daily energy use"
+        },
+        "gain": {
+          "label": "Build muscle",
+          "detail": "Gain weight slowly"
+        },
+        "maintain": {
+          "label": "Maintain my weight",
+          "detail": "Eat what you use"
+        },
+        "unsure": {
+          "label": "Not sure yet",
+          "detail": "We’ll start at maintenance"
+        }
+      },
+      "pace": "Pace",
+      "paces": {
+        "comfortable": {
+          "label": "Comfortable",
+          "under": "5% under your daily energy use",
+          "over": "5% over your daily energy use"
+        },
+        "faster": {
+          "label": "Faster",
+          "under": "10% under your daily energy use",
+          "over": "10% over your daily energy use"
+        }
+      },
+      "recent": "How have you been eating lately?",
+      "recents": {
+        "gaining": "Trying to gain",
+        "maintaining": "About the same as I burn",
+        "losing": "Trying to lose",
+        "unknown": "I don’t know"
+      },
+      "style": "Getting there",
+      "styleHelp": "Your goal is more than one step from how you’ve been eating.",
+      "styles": {
+        "gradual": {
+          "label": "Gradually (recommended)",
+          "detail": "Move 5 points a week towards your goal"
+        },
+        "viaMaintenance": {
+          "label": "Via maintenance",
+          "detail": "Two weeks at maintenance first, then your goal"
+        }
+      },
+      "pregnantReason": "During pregnancy and breastfeeding, the plan stays at maintenance.",
+      "floorReason": "This would take you under {{kcal}} kcal a day, the safe minimum.",
+      "unanswered": "Choose a goal and how you’ve been eating to continue.",
+      "unavailable": "That goal isn’t available for you. Choose another one."
+    },
+    "estimate": {
+      "title": "Your daily estimate",
+      "resting": "Resting energy use",
+      "active": "With your activity (×{{factor}})",
+      "target": "Your target ({{goal}})",
+      "targetPending": "Your target",
+      "protein": "Protein ({{perKg}} g/kg)",
+      "fat": "Fat (25% of energy)",
+      "carbs": "Carbs (the rest)",
+      "firstWeek": "First week ({{goal}})",
+      "note": "Based on the Mifflin-St Jeor equation. It’s an estimate: the app checks it against your weigh-ins every week. Not medical advice."
     }
   },
   "profile": {
@@ -124,5 +195,9 @@
     "activity": {
       "invalid": "Choose your activity level."
     }
+  },
+  "units": {
+    "kcal": "{{value}} kcal",
+    "g": "{{value}} g"
   }
 }
