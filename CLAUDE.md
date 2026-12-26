@@ -171,6 +171,14 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Food data (#16): the browser imports only `packages/fooddb/data/foods-web.json` (the
     catalog's foods, under 200 KB). After a catalog change, regenerate it with the fooddb
     script `foods:web`, or a test fails.
+  - Storage (#17): IndexedDB `ruokarytmi`, schema version 1; `MIGRATIONS[v]` takes v − 1 to v
+    and every version has one. Single-record stores (profile, settings, phase) use the key
+    `current`; plans by week start, weigh-ins by date, ticks by `[from, to, itemKey]`.
+  - Storage (#17): a record failing its Zod schema is skipped by `get` and `list` (and so left
+    out of the export) and reported; the notice shows once per session, also after a dismiss.
+  - Storage (#17): the export is `{ app, schemaVersion, exportedAt, stores }`, every store a
+    list, named `ruokarytmi-export-YYYY-MM-DD.json` by local date. Delete removes the database
+    (other tabs' connections close for it) but keeps the language in `localStorage`.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
