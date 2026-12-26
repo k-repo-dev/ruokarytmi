@@ -2,6 +2,7 @@ import type { StoreSection } from "@ruokarytmi/core";
 import { catalog, catalogLookup } from "@ruokarytmi/fooddb";
 import { useEffect, useMemo, useState } from "react";
 import {
+  Button,
   CheckboxButton,
   CheckboxField,
   ToggleButton,
@@ -14,6 +15,7 @@ import { pickLanguage } from "../language";
 import type { ShoppingData } from "../shopping/data";
 import { DateSelect } from "../shopping/DateSelect";
 import { type ShoppingRow, shoppingRange, shoppingView, tickedKeys } from "../shopping/list";
+import { listTitle, shoppingText } from "../shopping/text";
 import { storage } from "../storage";
 import { dateOf } from "../today/day";
 
@@ -22,6 +24,8 @@ export { shoppingLoader } from "../shopping/data";
 const CATALOG = new Map(catalog.map((i) => [i.key, i]));
 const card =
   "rounded-[20px] bg-white px-4.5 py-4 shadow-[0_1px_2px_rgba(42,31,26,.06),0_4px_16px_rgba(42,31,26,.06)]";
+const action =
+  "inline-flex min-h-11 items-center justify-center rounded-full border px-4 font-bold outline-accent outline-offset-2 focus-visible:outline-2";
 const chip =
   "inline-flex min-h-11 flex-none items-center whitespace-nowrap rounded-full bg-[#fbe9c2] px-3.5 text-sm font-bold text-[#5a3f06] outline-accent outline-offset-2 focus-visible:outline-2 data-[selected]:bg-accent data-[selected]:text-white";
 
@@ -33,6 +37,8 @@ export function Shopping() {
   const lang = pickLanguage(i18n.language, []);
   const [filter, setFilter] = useState<StoreSection | "all">("all");
   const [failed, setFailed] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const canShare = typeof navigator.share === "function";
   const range = useMemo(
     () => shoppingRange(data.plans, data.today, data.asked),
     [data.plans, data.today, data.asked],
@@ -79,6 +85,24 @@ export function Shopping() {
     );
   }
 
+  const text = () => shoppingText(view, range, t, i18n.language);
+  const copy = () => {
+    setCopied(false);
+    navigator.clipboard
+      .writeText(text())
+      .then(() => {
+        setCopied(true);
+      })
+      .catch(() => {
+        setFailed(true);
+      });
+  };
+  const share = () => {
+    navigator.share({ title: t("page.shoppingList"), text: text() }).catch(() => {
+      // Closing the share sheet rejects too; there is nothing to report.
+    });
+  };
+
   const go = (from: string, to: string) => {
     void navigate(`/shopping?from=${from}&to=${to < from ? from : to}`, { replace: true });
   };
@@ -115,7 +139,7 @@ export function Shopping() {
         {header(
           `${t("shopping.subtitle")} · ${t("shopping.bought", { done: bought, total: count })}`,
         )}
-        <div className="flex flex-wrap items-end gap-2">
+        <div className="flex flex-wrap items-end gap-2 print:hidden">
           <DateSelect
             label={t("shopping.from")}
             value={range.from}
@@ -146,7 +170,7 @@ export function Shopping() {
           const [key] = [...keys];
           if (typeof key === "string") setFilter(key as StoreSection | "all");
         }}
-        className="flex gap-2 overflow-x-auto pb-0.5 md:flex-wrap"
+        className="flex gap-2 overflow-x-auto pb-0.5 md:flex-wrap print:hidden"
       >
         <ToggleButton id="all" className={chip}>
           {t("shopping.all", { count })}
@@ -157,6 +181,28 @@ export function Shopping() {
           </ToggleButton>
         ))}
       </ToggleButtonGroup>
+      <p className="hidden font-bold print:block">{listTitle(range, t, i18n.language)}</p>
+      <div className="flex flex-wrap items-center gap-2 print:hidden">
+        <Button onPress={copy} className={`${action} border-line bg-white`}>
+          {t("shopping.copyButton")}
+        </Button>
+        <Button
+          onPress={() => {
+            window.print();
+          }}
+          className={`${action} border-line bg-white`}
+        >
+          {t("shopping.print")}
+        </Button>
+        {canShare && (
+          <Button onPress={share} className={`${action} border-accent bg-accent text-white`}>
+            {t("shopping.share")}
+          </Button>
+        )}
+        <span role="status" className="text-sm font-bold text-muted">
+          {copied ? t("shopping.copied") : ""}
+        </span>
+      </div>
       {failed && (
         <p role="alert" className="font-bold text-accent">
           {t("data.failed")}
@@ -168,7 +214,7 @@ export function Shopping() {
           <section
             key={section}
             aria-labelledby={`section-${section}`}
-            className={`${card} mb-4.5 break-inside-avoid`}
+            className={`${card} mb-4.5 break-inside-avoid print:shadow-none print:ring-1 print:ring-line`}
           >
             <h2
               id={`section-${section}`}
@@ -209,7 +255,7 @@ export function Shopping() {
                             )}
                           </span>
                           <span className={isSelected ? "text-muted line-through" : ""}>
-                            {row.name}
+                            <span data-testid="item-name">{row.name}</span>
                             {row.ediblePct !== undefined && (
                               <span className="block text-sm text-muted">
                                 {t("shopping.edible", { pct: n(row.ediblePct) })}

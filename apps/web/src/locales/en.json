@@ -378,6 +378,17 @@
       "text": "No plan covers today or the days ahead.",
       "week": "Plan a week"
     },
-    "bought": "{{done}} / {{total}} bought"
+    "bought": "{{done}} / {{total}} bought",
+    "copy": {
+      "title": "Shopping list {{dates}}",
+      "date": "{{weekday}} {{day}} {{monthShort}}",
+      "pieces_one": "{{count}} pc ({{grams}} g)",
+      "pieces_other": "{{count}} pcs ({{grams}} g)",
+      "pantry": "Check you have: {{items}}"
+    },
+    "copyButton": "Copy as text",
+    "print": "Print",
+    "share": "Share",
+    "copied": "Copied"
   }
 }

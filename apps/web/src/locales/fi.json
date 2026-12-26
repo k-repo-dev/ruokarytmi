@@ -378,6 +378,17 @@
       "text": "Mikään suunnitelma ei kata tätä päivää tai tulevia päiviä.",
       "week": "Suunnittele viikko"
     },
-    "bought": "{{done}} / {{total}} ostettu"
+    "bought": "{{done}} / {{total}} ostettu",
+    "copy": {
+      "title": "Ostoslista {{dates}}",
+      "date": "{{weekday}} {{day}}.{{month}}.",
+      "pieces_one": "{{count}} kpl ({{grams}} g)",
+      "pieces_other": "{{count}} kpl ({{grams}} g)",
+      "pantry": "Tarkista, onko kotona: {{items}}"
+    },
+    "copyButton": "Kopioi tekstinä",
+    "print": "Tulosta",
+    "share": "Jaa",
+    "copied": "Kopioitu"
   }
 }

@@ -378,6 +378,17 @@
       "text": "Ingen plan täcker i dag eller dagarna framåt.",
       "week": "Planera en vecka"
     },
-    "bought": "{{done}} / {{total}} köpt"
+    "bought": "{{done}} / {{total}} köpt",
+    "copy": {
+      "title": "Inköpslista {{dates}}",
+      "date": "{{weekday}} {{day}}/{{month}}",
+      "pieces_one": "{{count}} st ({{grams}} g)",
+      "pieces_other": "{{count}} st ({{grams}} g)",
+      "pantry": "Kolla att du har: {{items}}"
+    },
+    "copyButton": "Kopiera som text",
+    "print": "Skriv ut",
+    "share": "Dela",
+    "copied": "Kopierat"
   }
 }
