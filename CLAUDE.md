@@ -192,6 +192,13 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     Week 1's targets use `schedule[0]`, so they can differ from the panel's target for the goal.
   - Onboarding (#18): 3–5 slots: breakfast, lunch, dinner (each optional), then 0–2 snacks. The
     first plan starts on today's local date; the seed is random.
+  - Today (#19): `?date=YYYY-MM-DD` picks the day, else today's local date; the plan with the
+    latest week start that holds the date wins. A day no plan holds shows the empty state, whose
+    button plans 7 days from that date. Previous and next show only for planned days.
+  - Today (#19): eaten and locked meals are `PlanRecord.fixed[date]` indices. An eaten meal hides
+    Swap and Lock; a locked one hides Swap. A swap always goes through `swapMealInWeek`.
+  - Today (#19): ingredient notes: dry goods show "≈ X g cooked" (`cookedFactor`, to 10 g), gram
+    items under 100% edible say "edible part", piece items show pieces × piece weight as bought.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
