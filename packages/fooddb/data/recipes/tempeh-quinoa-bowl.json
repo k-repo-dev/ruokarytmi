@@ -1,0 +1,72 @@
+{
+  "id": "tempeh-quinoa-bowl",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Tempeh-kvinoakulho",
+    "sv": "Skål med tempeh och quinoa",
+    "en": "Tempeh and quinoa bowl"
+  },
+  "steps": {
+    "fi": [
+      "Huuhtele kvinoa ja keitä sitä kaksinkertaisessa määrässä vettä 15 minuuttia.",
+      "Viipaloi tempeh ja paista sitä öljyssä 3–4 minuuttia kummaltakin puolelta.",
+      "Höyrytä parsakaalia 4 minuuttia. Tarjoa tempeh, parsakaali ja porkkanaraaste kvinoan päällä."
+    ],
+    "sv": [
+      "Skölj quinoan och koka den i dubbla mängden vatten i 15 minuter.",
+      "Skiva tempehn och stek den i oljan i 3–4 minuter på varje sida.",
+      "Ånga broccolin i 4 minuter. Servera tempeh, broccoli och riven morot på quinoan."
+    ],
+    "en": [
+      "Rinse the quinoa and cook it in twice its volume of water for 15 minutes.",
+      "Slice the tempeh and fry it in the oil for 3–4 minutes on each side.",
+      "Steam the broccoli for 4 minutes. Serve the tempeh, broccoli and grated carrot on the quinoa."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "tempeh",
+      "role": "protein",
+      "minG": 80,
+      "baseG": 150,
+      "maxG": 300
+    },
+    {
+      "key": "quinoa",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 200
+    },
+    {
+      "key": "broccoli",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 200
+    },
+    {
+      "key": "carrot",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 15
+    }
+  ],
+  "source": "library"
+}

@@ -1,0 +1,83 @@
+{
+  "id": "chickpea-coconut-curry",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Kikherne-pinaattikookoscurry",
+    "sv": "Kikärts- och spenatcurry med kokosmjölk",
+    "en": "Chickpea and spinach coconut curry"
+  },
+  "steps": {
+    "fi": [
+      "Liota kikherneitä yön yli ja keitä ne sitten uudessa vedessä 60 minuuttia. Keitä riisi pakkauksen ohjeen mukaan.",
+      "Kuullota hienonnettua sipulia kuivalla pannulla 3 minuuttia. Lisää tomaattimurska, kookosmaito ja kikherneet ja hauduta 10 minuuttia.",
+      "Sekoita joukkoon pinaatti, mausta suolalla ja tarjoa riisin kanssa."
+    ],
+    "sv": [
+      "Blötlägg kikärtorna över natten och koka dem sedan i nytt vatten i 60 minuter. Koka riset enligt förpackningen.",
+      "Fräs hackad lök i en torr panna i 3 minuter. Tillsätt krossade tomater, kokosmjölk och kikärtor och låt sjuda i 10 minuter.",
+      "Rör ner spenaten, smaksätt med salt och servera med riset."
+    ],
+    "en": [
+      "Soak the chickpeas overnight, then boil them in fresh water for 60 minutes. Cook the rice as the package says.",
+      "Fry the chopped onion in a dry pan for 3 minutes. Add the crushed tomatoes, coconut milk and chickpeas and simmer for 10 minutes.",
+      "Stir in the spinach, season with salt and serve with the rice."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "chickpeas",
+      "role": "protein",
+      "minG": 40,
+      "baseG": 80,
+      "maxG": 150
+    },
+    {
+      "key": "white-rice",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 240
+    },
+    {
+      "key": "coconut-milk",
+      "role": "fat",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 250
+    },
+    {
+      "key": "spinach",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "onion",
+      "role": "fixed",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 100
+    },
+    {
+      "key": "crushed-tomatoes",
+      "role": "fixed",
+      "minG": 100,
+      "baseG": 150,
+      "maxG": 250
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

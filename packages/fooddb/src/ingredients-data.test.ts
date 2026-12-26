@@ -11,8 +11,8 @@ const catalog = IngredientCatalogSchema.parse(read("data/ingredients.json"));
 const { foods } = FoodsFileSchema.parse(read("data/foods.json"));
 const fineliKcal = read("test/fixtures/fineli-energy-20.0.json") as Record<string, number>;
 
-test("data/ingredients.json has the 26 starter ingredients", () => {
-  expect(catalog).toHaveLength(26);
+test("data/ingredients.json has the 26 starter and 29 library ingredients", () => {
+  expect(catalog).toHaveLength(55);
 });
 
 test("data/ingredients.json passes the lint", () => {

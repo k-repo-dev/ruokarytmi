@@ -10,7 +10,8 @@ export type LintRule =
   | "cooked"
   | "thl-vegan"
   | "thl-vegetarian"
-  | "energy";
+  | "energy"
+  | "nutrient-basis";
 
 export interface LintIssue {
   key: string;
@@ -38,7 +39,8 @@ const FREE_FLAG: Partial<Record<Allergen, string>> = {
 const ENERGY_TOLERANCE = 0.02;
 
 /**
- * Checks the catalog against Fineli (F4, F7b, F8, F12, R10): every rule in #8 and #10. Returns every issue
+ * Checks the catalog against Fineli (F4, F7b, F8, F12, R10): every rule in #8 and #10, and that
+ * a food with an inedible part states its nutrient basis (#15). Returns every issue
  * found; an empty list means the catalog passes. `fineliKcal` is Fineli's own energy per id.
  */
 export function lintCatalog(
@@ -69,6 +71,16 @@ export function lintCatalog(
     const marker = PEELED_MARKERS.find((m) => names.includes(m));
     if (marker && !ing.allowPeeled) {
       fail("as-bought", `${label} is peeled or shelled ("${marker}"); give allowPeeled`);
+    }
+
+    if (food.ediblePct < 100 && !ing.nutrientBasis) {
+      fail(
+        "nutrient-basis",
+        `${label} is ${String(food.ediblePct)}% edible; give nutrientBasis (asWeighed or edible)`,
+      );
+    }
+    if (food.ediblePct === 100 && ing.nutrientBasis) {
+      fail("nutrient-basis", `${label} is fully edible; nutrientBasis does not apply`);
     }
 
     if (COOKED_PROCESS_CODES.includes(food.process) && !ing.allowDish) {

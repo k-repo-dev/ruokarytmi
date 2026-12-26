@@ -1,0 +1,90 @@
+{
+  "id": "soy-bolognese",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Soijabolognese ja täysjyväpasta",
+    "sv": "Sojabolognese med fullkornspasta",
+    "en": "Soy bolognese with wholegrain pasta"
+  },
+  "steps": {
+    "fi": [
+      "Keitä pasta pakkauksen ohjeen mukaan.",
+      "Kuullota hienonnettua sipulia ja raastettua porkkanaa öljyssä 5 minuuttia.",
+      "Lisää soijarouhe, tomaattimurska ja 1 dl vettä 25 g soijarouhetta kohden. Hauduta 10 minuuttia ja mausta suolalla ja pippurilla.",
+      "Tarjoa kastike pastan kanssa."
+    ],
+    "sv": [
+      "Koka pastan enligt förpackningen.",
+      "Fräs hackad lök och riven morot i oljan i 5 minuter.",
+      "Tillsätt sojafärsen, krossade tomater och 1 dl vatten per 25 g sojafärs. Låt sjuda i 10 minuter och smaksätt med salt och peppar.",
+      "Servera såsen med pastan."
+    ],
+    "en": [
+      "Cook the pasta as the package says.",
+      "Fry the chopped onion and grated carrot in the oil for 5 minutes.",
+      "Add the soy mince, crushed tomatoes and 1 dl of water per 25 g of soy mince. Simmer for 10 minutes and season with salt and pepper.",
+      "Serve the sauce on the pasta."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "soy-mince",
+      "role": "protein",
+      "minG": 20,
+      "baseG": 50,
+      "maxG": 100
+    },
+    {
+      "key": "wholegrain-pasta",
+      "role": "carb",
+      "minG": 40,
+      "baseG": 80,
+      "maxG": 250
+    },
+    {
+      "key": "crushed-tomatoes",
+      "role": "fixed",
+      "minG": 150,
+      "baseG": 250,
+      "maxG": 400
+    },
+    {
+      "key": "onion",
+      "role": "fixed",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 100
+    },
+    {
+      "key": "carrot",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 30
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

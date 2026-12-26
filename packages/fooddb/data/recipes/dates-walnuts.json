@@ -1,0 +1,44 @@
+{
+  "id": "dates-walnuts",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Taatelit ja saksanpähkinät",
+    "sv": "Dadlar och valnötter",
+    "en": "Dates and walnuts"
+  },
+  "steps": {
+    "fi": [
+      "Tarjoa taatelit saksanpähkinöiden kanssa."
+    ],
+    "sv": [
+      "Servera dadlarna med valnötterna."
+    ],
+    "en": [
+      "Serve the dates with the walnuts."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "dates",
+      "role": "carb",
+      "minG": 20,
+      "baseG": 40,
+      "maxG": 100
+    },
+    {
+      "key": "walnuts",
+      "role": "fat",
+      "minG": 10,
+      "baseG": 15,
+      "maxG": 30
+    }
+  ],
+  "source": "library"
+}

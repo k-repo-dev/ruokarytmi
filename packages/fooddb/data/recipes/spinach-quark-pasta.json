@@ -1,0 +1,69 @@
+{
+  "id": "spinach-quark-pasta",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Täysjyväpasta pinaatti-rahkakastikkeella",
+    "sv": "Fullkornspasta med spenat- och kvargsås",
+    "en": "Wholegrain pasta with spinach and quark sauce"
+  },
+  "steps": {
+    "fi": [
+      "Keitä pasta pakkauksen ohjeen mukaan.",
+      "Kuumenna pinaatti ja murskattu valkosipuli pannulla, kunnes pinaatti nuutuu. Nosta pannu liedeltä ja sekoita joukkoon rahka.",
+      "Sekoita kastike pastaan ja ripottele pinnalle juustoraaste."
+    ],
+    "sv": [
+      "Koka pastan enligt förpackningen.",
+      "Värm spenaten och pressad vitlök i en panna tills spenaten sjunker ihop. Ta pannan från värmen och rör ner kvargen.",
+      "Blanda såsen med pastan och strö över den rivna osten."
+    ],
+    "en": [
+      "Cook the pasta as the package says.",
+      "Heat the spinach and crushed garlic in a pan until the spinach wilts. Take the pan off the heat and stir in the quark.",
+      "Mix the sauce with the pasta and top with the grated cheese."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "wholegrain-pasta",
+      "role": "carb",
+      "minG": 40,
+      "baseG": 80,
+      "maxG": 250
+    },
+    {
+      "key": "spinach",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 200
+    },
+    {
+      "key": "quark",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 300
+    },
+    {
+      "key": "light-cheese",
+      "role": "protein",
+      "minG": 0,
+      "baseG": 30,
+      "maxG": 60
+    },
+    {
+      "key": "garlic",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

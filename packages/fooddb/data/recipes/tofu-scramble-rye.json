@@ -1,0 +1,76 @@
+{
+  "id": "tofu-scramble-rye",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Tofukokkeli ruisleivällä",
+    "sv": "Tofuröra på rågbröd",
+    "en": "Tofu scramble on rye bread"
+  },
+  "steps": {
+    "fi": [
+      "Murenna tofu ja paista sitä öljyssä 5 minuuttia suolan ja pippurin kanssa.",
+      "Lisää pinaatti ja anna sen nuutua. Tarjoa ruisleivän päällä tomaattiviipaleiden kanssa."
+    ],
+    "sv": [
+      "Smula tofun och stek den i oljan i 5 minuter med salt och peppar.",
+      "Tillsätt spenaten och låt den sjunka ihop. Servera på rågbrödet med skivad tomat."
+    ],
+    "en": [
+      "Crumble the tofu and fry it in the oil for 5 minutes with salt and pepper.",
+      "Add the spinach and let it wilt. Serve on the rye bread with sliced tomato."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "firm-tofu",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 350
+    },
+    {
+      "key": "rye-bread",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 200
+    },
+    {
+      "key": "tomato",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "spinach",
+      "role": "fixed",
+      "minG": 20,
+      "baseG": 40,
+      "maxG": 80
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 15
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "soy-porridge-berries",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Kaurapuuro soijajuomalla ja marjoilla",
+    "sv": "Havregrynsgröt med sojadryck och bär",
+    "en": "Oat porridge with soy drink and berries"
+  },
+  "steps": {
+    "fi": [
+      "Kuumenna soijajuoma ja kaurahiutaleet kiehuvaksi ja keitä 3–5 minuuttia sekoittaen.",
+      "Sekoita joukkoon soijaproteiini ja lisää pinnalle marjat ja auringonkukansiemenet."
+    ],
+    "sv": [
+      "Koka upp sojadrycken och havregrynen och låt sjuda i 3–5 minuter under omrörning.",
+      "Rör ner sojaproteinet och toppa med bären och solrosfröna."
+    ],
+    "en": [
+      "Bring the soy drink and oat flakes to a boil and simmer for 3–5 minutes, stirring.",
+      "Stir in the soy protein and top with the berries and sunflower seeds."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "oat-flakes",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 150
+    },
+    {
+      "key": "soy-drink",
+      "role": "protein",
+      "minG": 150,
+      "baseG": 250,
+      "maxG": 400
+    },
+    {
+      "key": "soy-protein",
+      "role": "protein",
+      "minG": 0,
+      "baseG": 15,
+      "maxG": 40
+    },
+    {
+      "key": "blueberries",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "sunflower-seeds",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 25
+    }
+  ],
+  "source": "library"
+}

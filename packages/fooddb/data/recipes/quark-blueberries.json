@@ -1,0 +1,51 @@
+{
+  "id": "quark-blueberries",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Rahkaa ja mustikoita",
+    "sv": "Kvarg med blåbär",
+    "en": "Quark with blueberries"
+  },
+  "steps": {
+    "fi": [
+      "Sekoita rahkaan hunaja ja lisää pinnalle mustikat."
+    ],
+    "sv": [
+      "Rör ner honungen i kvargen och toppa med blåbären."
+    ],
+    "en": [
+      "Mix the quark with the honey and top with the blueberries."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "quark",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 350
+    },
+    {
+      "key": "blueberries",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "honey",
+      "role": "carb",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 25
+    }
+  ],
+  "source": "library"
+}

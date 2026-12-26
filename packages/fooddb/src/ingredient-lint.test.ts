@@ -58,6 +58,14 @@ describe("lintCatalog", () => {
     expect(rules({ fineliId: 434 })).toEqual([]); // ORANGE JUICE, UNSWEETENED (MASH)
   });
 
+  test("a food with an inedible part needs nutrientBasis; a fully edible one may not have it", () => {
+    const banana = { fineliId: 28934, section: "produce" as const }; // BANANA, WITH SKIN, 67% edible
+    expect(rules(banana)).toEqual(["nutrient-basis"]);
+    expect(rules({ ...banana, nutrientBasis: "asWeighed" })).toEqual([]);
+    expect(rules({ ...banana, nutrientBasis: "edible" })).toEqual([]);
+    expect(rules({ nutrientBasis: "edible" })).toEqual(["nutrient-basis"]);
+  });
+
   test("an (ARC) entry is never allowed (501)", () => {
     expect(rules({ fineliId: 501, ...plain })).toContain("archived");
   });

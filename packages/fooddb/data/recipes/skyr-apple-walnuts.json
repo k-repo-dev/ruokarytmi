@@ -1,0 +1,51 @@
+{
+  "id": "skyr-apple-walnuts",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Skyria, omenaa ja saksanpähkinöitä",
+    "sv": "Skyr med äpple och valnötter",
+    "en": "Skyr with apple and walnuts"
+  },
+  "steps": {
+    "fi": [
+      "Lisää skyrin päälle omenakuutiot ja rouhitut saksanpähkinät."
+    ],
+    "sv": [
+      "Toppa skyren med tärnat äpple och hackade valnötter."
+    ],
+    "en": [
+      "Top the skyr with the diced apple and chopped walnuts."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "skyr",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 300
+    },
+    {
+      "key": "apple",
+      "role": "carb",
+      "minG": 0,
+      "baseG": 100,
+      "maxG": 200
+    },
+    {
+      "key": "walnuts",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 20
+    }
+  ],
+  "source": "library"
+}

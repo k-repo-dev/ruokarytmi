@@ -1,0 +1,73 @@
+{
+  "id": "chicken-rice-vegetables",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Broileria, riisiä ja kasviksia",
+    "sv": "Kyckling med ris och grönsaker",
+    "en": "Chicken with rice and vegetables"
+  },
+  "steps": {
+    "fi": [
+      "Keitä riisi pakkauksen ohjeen mukaan.",
+      "Paista broilerisuikaleita öljyssä 6–8 minuuttia, kunnes ne ovat kypsiä.",
+      "Lisää kasvikset ja paista 5 minuuttia. Mausta suolalla ja pippurilla ja tarjoa riisin kanssa."
+    ],
+    "sv": [
+      "Koka riset enligt förpackningen.",
+      "Stek kycklingstrimlorna i oljan i 6–8 minuter tills de är genomstekta.",
+      "Tillsätt grönsakerna och stek i 5 minuter. Smaksätt med salt och peppar och servera med riset."
+    ],
+    "en": [
+      "Cook the rice as the package says.",
+      "Fry the chicken strips in the oil for 6–8 minutes, until cooked through.",
+      "Add the vegetables and fry for 5 minutes. Season with salt and pepper and serve with the rice."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "chicken-breast-strips",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 350
+    },
+    {
+      "key": "white-rice",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 70,
+      "maxG": 250
+    },
+    {
+      "key": "frozen-mixed-vegetables",
+      "role": "fixed",
+      "minG": 100,
+      "baseG": 150,
+      "maxG": 250
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 30
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

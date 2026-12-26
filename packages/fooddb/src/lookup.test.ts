@@ -14,10 +14,21 @@ import { catalog, foods, lookup, mockupDay } from "./test-data";
 describe("createNutritionLookup", () => {
   test("nutrients per edible gram, edible share and piece weight (eggs, Fineli 29160)", () => {
     const eggs = lookup("eggs");
-    expect(eggs.kcalPerG).toBeCloseTo(1.1864, 6);
+    // Fineli gives 118.64 kcal per 100 g weighed with shell, 88% edible: 134.82 per edible 100 g.
+    expect(eggs.kcalPerG).toBeCloseTo(1.1864 / 0.88, 6);
     expect(eggs.ediblePct).toBe(88);
     expect(eggs.pieceGrams).toBe(60);
     expect(eggs.tags).toEqual({ allergens: ["eggs"], vegan: false, vegetarian: true });
+  });
+
+  test.each([
+    ["banana", 11049], // BANANA, WITH SKIN (28934) vs BANANA, PEELED
+    ["eggs", 858], // EGG, WITH SHELL (29160) vs EGG, WITHOUT SHELL
+    ["apple", 11060], // APPLE, AVERAGE, WITH SKIN (28916) vs domestic, peeled: within 6%
+    ["potatoes", 205], // POTATO, WITH SKIN (28913) is per edible gram, like POTATO, PEELED
+  ])("%s per edible gram matches Fineli's peeled entry %d", (key, peeled) => {
+    const ref = foods.find((f) => f.id === peeled)?.per100g?.kcal ?? NaN;
+    expect(lookup(key).kcalPerG * 100).toBeCloseTo(ref, key === "apple" ? -1 : 0);
   });
 
   test("a staple with no Fineli data counts as 0 (F12)", () => {

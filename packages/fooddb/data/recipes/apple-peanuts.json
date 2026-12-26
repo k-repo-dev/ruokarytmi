@@ -1,0 +1,44 @@
+{
+  "id": "apple-peanuts",
+  "slots": [
+    "snack"
+  ],
+  "names": {
+    "fi": "Omena ja maapähkinät",
+    "sv": "Äpple och jordnötter",
+    "en": "Apple and peanuts"
+  },
+  "steps": {
+    "fi": [
+      "Viipaloi omena ja tarjoa maapähkinöiden kanssa."
+    ],
+    "sv": [
+      "Skiva äpplet och servera med jordnötterna."
+    ],
+    "en": [
+      "Slice the apple and serve with the peanuts."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "apple",
+      "role": "carb",
+      "minG": 100,
+      "baseG": 150,
+      "maxG": 300
+    },
+    {
+      "key": "peanuts",
+      "role": "protein",
+      "minG": 10,
+      "baseG": 20,
+      "maxG": 40
+    }
+  ],
+  "source": "library"
+}

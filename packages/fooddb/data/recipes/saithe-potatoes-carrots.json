@@ -1,0 +1,70 @@
+{
+  "id": "saithe-potatoes-carrots",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Uuniseiti, perunat ja porkkanat",
+    "sv": "Ugnsbakad gråsej med potatis och morötter",
+    "en": "Oven saithe with potatoes and carrots"
+  },
+  "steps": {
+    "fi": [
+      "Sulata seiti. Keitä perunoita ja porkkanaviipaleita 20 minuuttia.",
+      "Nosta kala uunivuokaan, sivele öljyllä, mausta suolalla ja pippurilla ja paista 200 asteessa 15–20 minuuttia."
+    ],
+    "sv": [
+      "Tina gråsejen. Koka potatis och skivade morötter i 20 minuter.",
+      "Lägg fisken i en ugnsform, pensla med oljan, smaksätt med salt och peppar och tillaga i 200 grader i 15–20 minuter."
+    ],
+    "en": [
+      "Thaw the saithe. Boil the potatoes and sliced carrots for 20 minutes.",
+      "Place the fish in an oven dish, brush with the oil, season with salt and pepper and bake at 200 °C for 15–20 minutes."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "saithe",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 350
+    },
+    {
+      "key": "potatoes",
+      "role": "carb",
+      "minG": 150,
+      "baseG": 300,
+      "maxG": 1000
+    },
+    {
+      "key": "carrot",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 30
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

@@ -4,8 +4,9 @@ import type { Ingredient } from "./ingredient";
 
 /**
  * The `NutritionLookup` core's planner uses, from the catalog and Fineli: nutrients per edible
- * gram (a food without data counts as 0, F12), the ingredient's tags, Fineli's edible share and
- * the piece weight. Throws on a key that is not in the catalog.
+ * gram (a food without data counts as 0, F12; values Fineli gives per weighed gram are divided by
+ * the edible share), the ingredient's tags, Fineli's edible share and the piece weight. Throws on
+ * a key that is not in the catalog.
  */
 export function createNutritionLookup(catalog: Ingredient[], foods: Food[]): NutritionLookup {
   const byId = new Map(foods.map((f) => [f.id, f]));
@@ -14,11 +15,12 @@ export function createNutritionLookup(catalog: Ingredient[], foods: Food[]): Nut
       const food = byId.get(ing.fineliId);
       if (!food) throw new Error(`${ing.key}: Fineli id ${String(ing.fineliId)} not found`);
       const n = food.per100g;
+      const per = ing.nutrientBasis === "asWeighed" ? food.ediblePct : 100;
       const entry = {
-        kcalPerG: (n?.kcal ?? 0) / 100,
-        proteinPerG: (n?.proteinG ?? 0) / 100,
-        fatPerG: (n?.fatG ?? 0) / 100,
-        carbPerG: (n?.carbG ?? 0) / 100,
+        kcalPerG: (n?.kcal ?? 0) / per,
+        proteinPerG: (n?.proteinG ?? 0) / per,
+        fatPerG: (n?.fatG ?? 0) / per,
+        carbPerG: (n?.carbG ?? 0) / per,
         tags: { allergens: ing.allergens, vegan: ing.vegan, vegetarian: ing.vegetarian },
         ediblePct: food.ediblePct,
         ...(ing.piece && { pieceGrams: ing.piece.grams }),

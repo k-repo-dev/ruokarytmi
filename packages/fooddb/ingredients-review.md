@@ -9,3 +9,21 @@ Check each one by hand against the product.
 ## oat-flakes (Fineli 153, OATS, ROLLED, OAT FLAKES)
 
 - tagged gluten, but THL flags GLUTFREE
+
+## dates (Fineli 28937, DATE, DRIED, WITH STONE)
+
+- not tagged milk, but THL does not flag MILKFREE
+- not tagged eggs, but THL does not flag EGGFREE
+- not tagged gluten, but THL does not flag GLUTFREE
+- not tagged soy, but THL does not flag SOYAFREE
+- tagged vegan; THL has no diet flags for this food
+- tagged vegetarian; THL has no diet flags for this food
+
+## pear (Fineli 28917, PEAR, WITH SKIN)
+
+- not tagged milk, but THL does not flag MILKFREE
+- not tagged eggs, but THL does not flag EGGFREE
+- not tagged gluten, but THL does not flag GLUTFREE
+- not tagged soy, but THL does not flag SOYAFREE
+- tagged vegan; THL has no diet flags for this food
+- tagged vegetarian; THL has no diet flags for this food
