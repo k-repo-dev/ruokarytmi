@@ -24,7 +24,9 @@
   },
   "common": {
     "close": "Stäng",
-    "cancel": "Avbryt"
+    "cancel": "Avbryt",
+    "yes": "Ja",
+    "no": "Nej"
   },
   "storage": {
     "unreadable": "En del sparade uppgifter kunde inte läsas."
@@ -38,5 +40,30 @@
     "confirmText": "Din profil, dina planer, vägningar och sparade recept raderas från den här webbläsaren. Det går inte att ångra.",
     "confirmDelete": "Radera",
     "failed": "Något gick fel. Försök igen."
+  },
+  "onboarding": {
+    "progress": "Steg {{step}} av {{count}}",
+    "back": "Tillbaka",
+    "continue": "Fortsätt",
+    "welcome": {
+      "title": "Välkommen till Ruokarytmi",
+      "intro": "Berätta lite om dig själv, så planerar Ruokarytmi en vecka med måltider som når ditt dagliga energi- och proteinmål, med en inköpslista.",
+      "private": "Inget du skriver här lämnar den här webbläsaren.",
+      "notMedical": "Ruokarytmi ger uppskattningar, inte medicinska råd."
+    },
+    "eligibility": {
+      "title": "Vem appen passar",
+      "adult": "Är du 18 år eller äldre?",
+      "pregnant": "Är du gravid eller ammar du?",
+      "medical": "Har du haft en ätstörning, eller har du en sjukdom som påverkar vad du äter?",
+      "maintenanceOnly": "Vi planerar på underhållsnivå: energi för ditt dagliga behov, inget underskott eller överskott.",
+      "professional": "Tala med en läkare eller dietist innan du ändrar hur du äter. Du kan fortsätta, och planen stöder det de råder.",
+      "unanswered": "Svara på alla tre frågorna för att fortsätta.",
+      "blocked": "Under 18"
+    },
+    "blocked": {
+      "title": "Ruokarytmi är för vuxna",
+      "text": "Beräkningarna är gjorda för vuxna, så appen kan inte göra en plan åt dig. Skolhälsovården, en läkare eller en dietist kan hjälpa till med att äta i din ålder."
+    }
   }
 }

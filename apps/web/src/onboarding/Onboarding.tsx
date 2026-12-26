@@ -1,0 +1,127 @@
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Button } from "react-aria-components";
+import { useTranslation } from "react-i18next";
+import { Blocked } from "./Blocked";
+import { checkEligibility, type Draft, EMPTY_DRAFT, type StepCheck } from "./draft";
+import { EligibilityStep } from "./EligibilityStep";
+import { WelcomeStep } from "./WelcomeStep";
+
+export const STEP_COUNT = 5;
+
+const button =
+  "min-h-11 rounded-full border px-5 font-bold outline-accent outline-offset-2 focus-visible:outline-2";
+
+interface Step {
+  key: string;
+  render: (draft: Draft, setDraft: (next: Draft) => void) => ReactNode;
+  check: (draft: Draft) => StepCheck;
+}
+
+const STEPS: Step[] = [
+  { key: "welcome", render: () => <WelcomeStep />, check: () => null },
+  {
+    key: "eligibility",
+    render: (draft, setDraft) => (
+      <EligibilityStep
+        draft={draft}
+        update={(change) => {
+          setDraft({ ...draft, eligibility: { ...draft.eligibility, ...change } });
+        }}
+      />
+    ),
+    check: checkEligibility,
+  },
+];
+
+/** The five onboarding steps (D4, E1–E7), from nothing to the first week plan. */
+export function Onboarding() {
+  const { t } = useTranslation();
+  const [index, setIndex] = useState(0);
+  const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
+  const [blocked, setBlocked] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const first = useRef(true);
+
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    heading.current?.focus();
+  }, [index, blocked]);
+
+  const step = STEPS[index] ?? STEPS[0];
+  if (!step) throw new Error("No onboarding steps");
+  const title = blocked ? t("onboarding.blocked.title") : t(`onboarding.${step.key}.title`);
+
+  const change = (next: Draft) => {
+    setDraft(next);
+    setError(null);
+  };
+  const back = () => {
+    setError(null);
+    if (blocked) setBlocked(false);
+    else setIndex((i) => Math.max(0, i - 1));
+  };
+  const next = () => {
+    const problem = step.check(draft);
+    if (problem === "onboarding.eligibility.blocked") {
+      setBlocked(true);
+      return;
+    }
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    setIndex((i) => Math.min(STEPS.length - 1, i + 1));
+  };
+
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-3xl flex-col gap-6 px-4 py-6">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <span className="font-display text-xl font-extrabold text-accent">{t("app.name")}</span>
+        <span className="flex items-center gap-2.5 text-sm text-muted">
+          {t("onboarding.progress", { step: index + 1, count: STEP_COUNT })}
+          <span aria-hidden="true" className="flex gap-1">
+            {Array.from({ length: STEP_COUNT }, (_, i) => (
+              <span
+                key={i}
+                className={`h-1.5 w-6 rounded-full ${i <= index ? "bg-accent" : "bg-line"}`}
+              />
+            ))}
+          </span>
+        </span>
+      </header>
+      <main className="flex flex-col gap-6">
+        <h1
+          ref={heading}
+          tabIndex={-1}
+          className="font-display text-3xl font-extrabold outline-none md:text-4xl"
+        >
+          {title}
+        </h1>
+        {blocked ? <Blocked /> : step.render(draft, change)}
+        {error && (
+          <p role="alert" className="font-bold text-accent">
+            {t(error)}
+          </p>
+        )}
+        <div className="flex justify-between gap-3">
+          {index > 0 || blocked ? (
+            <Button onPress={back} className={`${button} border-line bg-white`}>
+              {t("onboarding.back")}
+            </Button>
+          ) : (
+            <span />
+          )}
+          {!blocked && (
+            <Button onPress={next} className={`${button} border-accent bg-accent text-white`}>
+              {t("onboarding.continue")}
+            </Button>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}

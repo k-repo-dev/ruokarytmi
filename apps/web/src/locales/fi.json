@@ -24,7 +24,9 @@
   },
   "common": {
     "close": "Sulje",
-    "cancel": "Peruuta"
+    "cancel": "Peruuta",
+    "yes": "Kyllä",
+    "no": "Ei"
   },
   "storage": {
     "unreadable": "Osaa tallennetuista tiedoista ei voitu lukea."
@@ -38,5 +40,30 @@
     "confirmText": "Profiilisi, suunnitelmasi, punnitukset ja tallennetut reseptit poistetaan tästä selaimesta. Poistoa ei voi perua.",
     "confirmDelete": "Poista",
     "failed": "Jokin meni vikaan. Yritä uudelleen."
+  },
+  "onboarding": {
+    "progress": "Vaihe {{step}}/{{count}}",
+    "back": "Takaisin",
+    "continue": "Jatka",
+    "welcome": {
+      "title": "Tervetuloa Ruokarytmiin",
+      "intro": "Kerro hieman itsestäsi, niin Ruokarytmi suunnittelee viikon ateriat, jotka osuvat päivän energia- ja proteiinitavoitteeseen, ja tekee ostoslistan.",
+      "private": "Mikään tänne kirjoittamasi ei lähde tästä selaimesta.",
+      "notMedical": "Ruokarytmi antaa arvioita, ei lääketieteellisiä neuvoja."
+    },
+    "eligibility": {
+      "title": "Kenelle sovellus sopii",
+      "adult": "Oletko vähintään 18-vuotias?",
+      "pregnant": "Oletko raskaana tai imetätkö?",
+      "medical": "Onko sinulla ollut syömishäiriö, tai onko sinulla sairaus, joka vaikuttaa syömiseesi?",
+      "maintenanceOnly": "Suunnittelemme ylläpitotasolla: energiaa päivittäiseen tarpeeseesi, ei vajetta eikä ylijäämää.",
+      "professional": "Keskustele lääkärin tai ravitsemusterapeutin kanssa ennen kuin muutat syömistäsi. Voit jatkaa, ja suunnitelma tukee heidän ohjeitaan.",
+      "unanswered": "Vastaa kaikkiin kolmeen kysymykseen jatkaaksesi.",
+      "blocked": "Alle 18-vuotias"
+    },
+    "blocked": {
+      "title": "Ruokarytmi on aikuisille",
+      "text": "Laskelmat on tehty aikuisille, joten sovellus ei voi tehdä sinulle suunnitelmaa. Kouluterveydenhoitaja, lääkäri tai ravitsemusterapeutti voi auttaa syömisessä sinun iässäsi."
+    }
   }
 }

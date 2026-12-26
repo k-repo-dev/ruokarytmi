@@ -21,7 +21,7 @@ async function useLanguage(page: Page, language: keyof typeof LOCALES): Promise<
 for (const [language, strings] of Object.entries(LOCALES)) {
   test(`every route shows its heading in ${language}`, async ({ page }) => {
     await useLanguage(page, language as keyof typeof LOCALES);
-    for (const p of PAGES) {
+    for (const p of PAGES.filter((p) => p.key !== "onboarding")) {
       await page.goto(p.path);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(strings.page[p.key]);
       await expect(page.locator("html")).toHaveAttribute("lang", language);

@@ -24,7 +24,9 @@
   },
   "common": {
     "close": "Close",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "yes": "Yes",
+    "no": "No"
   },
   "storage": {
     "unreadable": "Some saved data couldn’t be read."
@@ -38,5 +40,30 @@
     "confirmText": "Your profile, plans, weigh-ins and saved recipes are deleted from this browser. This can’t be undone.",
     "confirmDelete": "Delete",
     "failed": "Something went wrong. Try again."
+  },
+  "onboarding": {
+    "progress": "Step {{step}} of {{count}}",
+    "back": "Back",
+    "continue": "Continue",
+    "welcome": {
+      "title": "Welcome to Ruokarytmi",
+      "intro": "Tell us a little about yourself and Ruokarytmi plans a week of meals that hits your daily energy and protein targets, with a shopping list.",
+      "private": "Nothing you type here leaves this browser.",
+      "notMedical": "Ruokarytmi gives estimates, not medical advice."
+    },
+    "eligibility": {
+      "title": "Who it’s for",
+      "adult": "Are you 18 or older?",
+      "pregnant": "Are you pregnant or breastfeeding?",
+      "medical": "Have you had an eating disorder, or do you have a medical condition that affects what you eat?",
+      "maintenanceOnly": "We’ll plan at maintenance: enough energy for your daily needs, no deficit or surplus.",
+      "professional": "Please talk to a doctor or dietitian before changing how you eat. You can continue, and the plan is there to support what they advise.",
+      "unanswered": "Answer all three questions to continue.",
+      "blocked": "Under 18"
+    },
+    "blocked": {
+      "title": "Ruokarytmi is for adults",
+      "text": "The calculations are made for adults, so the app can’t make a plan for you. A school nurse, doctor or dietitian can help with eating at your age."
+    }
   }
 }
