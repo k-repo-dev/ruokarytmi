@@ -1,6 +1,12 @@
 {
-  "app": { "name": "Ruokarytmi" },
-  "nav": { "main": "Huvudmeny", "more": "Mer", "tabs": "Flikar" },
+  "app": {
+    "name": "Ruokarytmi"
+  },
+  "nav": {
+    "main": "Huvudmeny",
+    "more": "Mer",
+    "tabs": "Flikar"
+  },
   "page": {
     "onboarding": "Kom igång",
     "today": "I dag",
@@ -10,5 +16,27 @@
     "saved": "Sparade",
     "settings": "Inställningar"
   },
-  "language": { "label": "Språk", "fi": "Suomi", "sv": "Svenska", "en": "English" }
+  "language": {
+    "label": "Språk",
+    "fi": "Suomi",
+    "sv": "Svenska",
+    "en": "English"
+  },
+  "common": {
+    "close": "Stäng",
+    "cancel": "Avbryt"
+  },
+  "storage": {
+    "unreadable": "En del sparade uppgifter kunde inte läsas."
+  },
+  "data": {
+    "title": "Dina uppgifter",
+    "intro": "Allt du sparar stannar i den här webbläsaren.",
+    "export": "Exportera uppgifter",
+    "delete": "Radera alla uppgifter",
+    "confirmTitle": "Radera alla uppgifter?",
+    "confirmText": "Din profil, dina planer, vägningar och sparade recept raderas från den här webbläsaren. Det går inte att ångra.",
+    "confirmDelete": "Radera",
+    "failed": "Något gick fel. Försök igen."
+  }
 }

@@ -20,6 +20,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite": "^8.4.6",
@@ -28,11 +29,14 @@
   "dependencies": {
     "@fontsource/nunito": "^5.3.1",
     "@fontsource/nunito-sans": "^5.3.1",
+    "@ruokarytmi/core": "workspace:*",
     "i18next": "^27.2.17",
+    "idb": "^8.0.4",
     "react": "^19.3.1",
     "react-aria-components": "^1.23.0",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.5",
-    "react-router": "^8.5.5"
+    "react-router": "^8.5.5",
+    "zod": "^4.6.7"
   }
 }

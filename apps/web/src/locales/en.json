@@ -1,6 +1,12 @@
 {
-  "app": { "name": "Ruokarytmi" },
-  "nav": { "main": "Main", "more": "More", "tabs": "Tabs" },
+  "app": {
+    "name": "Ruokarytmi"
+  },
+  "nav": {
+    "main": "Main",
+    "more": "More",
+    "tabs": "Tabs"
+  },
   "page": {
     "onboarding": "Get started",
     "today": "Today",
@@ -10,5 +16,27 @@
     "saved": "Saved",
     "settings": "Settings"
   },
-  "language": { "label": "Language", "fi": "Suomi", "sv": "Svenska", "en": "English" }
+  "language": {
+    "label": "Language",
+    "fi": "Suomi",
+    "sv": "Svenska",
+    "en": "English"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel"
+  },
+  "storage": {
+    "unreadable": "Some saved data couldn’t be read."
+  },
+  "data": {
+    "title": "Your data",
+    "intro": "Everything you save stays in this browser.",
+    "export": "Export data",
+    "delete": "Delete all data",
+    "confirmTitle": "Delete all data?",
+    "confirmText": "Your profile, plans, weigh-ins and saved recipes are deleted from this browser. This can’t be undone.",
+    "confirmDelete": "Delete",
+    "failed": "Something went wrong. Try again."
+  }
 }
