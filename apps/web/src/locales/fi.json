@@ -258,6 +258,27 @@
     "molluscs": "Nilviäiset"
   },
   "today": {
-    "targets": "Tämän viikon tavoite: {{kcal}} kcal päivässä · proteiini {{protein}} g · rasva {{fat}} g · hiilihydraatit {{carbs}} g"
+    "dateLine": "{{date}} · Viikko {{week}}",
+    "nav": {
+      "label": "Päivät",
+      "previous": "Edellinen päivä:",
+      "next": "Seuraava päivä:"
+    },
+    "card": {
+      "label": "Päivän tavoitteet",
+      "planned": "/ {{target}} kcal suunniteltu",
+      "onTarget": "✓ Tavoitteessa · {{diffs}}",
+      "gap": "Ei tavoitteessa · {{diffs}}",
+      "diffs": "kcal {{kcal}} · proteiini {{protein}} g",
+      "limits": "Rajat: kcal ±{{kcal}} %, proteiini ±{{protein}} g",
+      "protein": "Proteiini",
+      "fat": "Rasva",
+      "carbs": "Hiilihydraatit"
+    },
+    "empty": {
+      "title": "Tälle päivälle ei ole suunnitelmaa",
+      "text": "Suunnitelmasi eivät vielä kata tätä päivää.",
+      "plan": "Suunnittele seuraavat 7 päivää"
+    }
   }
 }

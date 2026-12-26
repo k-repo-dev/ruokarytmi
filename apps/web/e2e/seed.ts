@@ -64,3 +64,25 @@ export async function seedOnboarded(page: Page): Promise<void> {
     Object.entries(ONBOARDED).map(([store, value]) => [store, "current", value]),
   );
 }
+
+/** Every record of a store, as stored. */
+export async function getRecords(page: Page, store: string): Promise<unknown[]> {
+  return page.evaluate(
+    (name) =>
+      new Promise<unknown[]>((resolve, reject) => {
+        const open = indexedDB.open("ruokarytmi");
+        open.onsuccess = () => {
+          const tx = open.result.transaction(name);
+          const request = tx.objectStore(name).getAll();
+          tx.oncomplete = () => {
+            open.result.close();
+            resolve(request.result as unknown[]);
+          };
+          tx.onerror = () => {
+            reject(tx.error ?? new Error("read failed"));
+          };
+        };
+      }),
+    store,
+  );
+}

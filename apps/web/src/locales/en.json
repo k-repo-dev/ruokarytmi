@@ -258,6 +258,27 @@
     "molluscs": "Molluscs"
   },
   "today": {
-    "targets": "This week’s target: {{kcal}} kcal a day · protein {{protein}} g · fat {{fat}} g · carbs {{carbs}} g"
+    "dateLine": "{{date}} · Week {{week}}",
+    "nav": {
+      "label": "Days",
+      "previous": "Previous day:",
+      "next": "Next day:"
+    },
+    "card": {
+      "label": "Daily targets",
+      "planned": "/ {{target}} kcal planned",
+      "onTarget": "✓ On target · {{diffs}}",
+      "gap": "Off target · {{diffs}}",
+      "diffs": "kcal {{kcal}} · protein {{protein}} g",
+      "limits": "Limits: kcal ±{{kcal}}%, protein ±{{protein}} g",
+      "protein": "Protein",
+      "fat": "Fat",
+      "carbs": "Carbs"
+    },
+    "empty": {
+      "title": "No plan for this day",
+      "text": "Your plans don’t cover this day yet.",
+      "plan": "Plan the next 7 days"
+    }
   }
 }

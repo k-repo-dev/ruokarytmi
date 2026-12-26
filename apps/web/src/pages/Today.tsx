@@ -1,37 +1,118 @@
+import { useState } from "react";
+import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
-import { useLoaderData } from "react-router";
-import { formatNumber } from "../format";
-import { weekTargets } from "../plan";
+import { Link, useLoaderData, useRevalidator } from "react-router";
+import { planFirstWeek } from "../plan";
 import { SINGLE_KEY, storage } from "../storage";
-import { Placeholder } from "./Placeholder";
+import { nutritionLookup } from "@ruokarytmi/fooddb";
+import { dateOf, findDay, isoWeek, neighbours } from "../today/day";
+import type { TodayData } from "../today/data";
+import { TargetsCard } from "../today/TargetsCard";
 
-/** This week's targets from the saved profile and phase; null when one can't be read. */
-export async function todayLoader() {
-  const [profile, phase] = await Promise.all([
-    storage.get("profile", SINGLE_KEY),
-    storage.get("phase", SINGLE_KEY),
-  ]);
-  return { targets: profile && phase ? weekTargets(profile, phase) : null };
-}
+export { todayLoader } from "../today/data";
 
-/** Today: for now the heading and this week's targets (#18); #19 builds the screen. */
+const button =
+  "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-line bg-white px-4 font-bold outline-accent outline-offset-2 focus-visible:outline-2";
+
+/** The day's plan (D5): targets, meals and the actions people take during the day. */
 export function Today() {
   const { t, i18n } = useTranslation();
-  const { targets } = useLoaderData<typeof todayLoader>();
-  const n = (value: number) => formatNumber(value, i18n.language);
+  const data = useLoaderData<TodayData>();
+  const revalidator = useRevalidator();
+  const [failed, setFailed] = useState(false);
+  const [planning, setPlanning] = useState(false);
+  const lang = i18n.language;
+  const ref = findDay(data.plans, data.date);
+  const { previous, next } = neighbours(data.plans, data.date);
+  const when = dateOf(data.date);
+  const weekday = (d: string, style: "long" | "short") =>
+    new Intl.DateTimeFormat(lang, { weekday: style, timeZone: "UTC" }).format(dateOf(d));
+  const title = data.date === data.today ? t("page.today") : weekday(data.date, "long");
+  const dateLine = t("today.dateLine", {
+    date: new Intl.DateTimeFormat(lang, {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      timeZone: "UTC",
+    }).format(when),
+    week: isoWeek(data.date),
+  });
+
+  const planFromDate = async () => {
+    const [profile, phase] = await Promise.all([
+      storage.get("profile", SINGLE_KEY),
+      storage.get("phase", SINGLE_KEY),
+    ]);
+    if (!profile || !phase || !data.settings) throw new Error("No saved profile or settings");
+    const record = planFirstWeek({
+      profile,
+      phase,
+      settings: data.settings,
+      startDate: data.date,
+      seed: Math.floor(Math.random() * 2 ** 32),
+      recipes: data.recipes,
+      lookup: nutritionLookup,
+    });
+    await storage.put("plans", record);
+    await revalidator.revalidate();
+  };
+
   return (
-    <>
-      <Placeholder page="today" />
-      {targets && (
-        <p className="mt-3 text-lg" data-testid="today-targets">
-          {t("today.targets", {
-            kcal: n(targets.kcal),
-            protein: n(targets.proteinG),
-            fat: n(targets.fatG),
-            carbs: n(targets.carbG),
-          })}
-        </p>
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm text-muted">{dateLine}</p>
+          <h1 className="font-display text-3xl font-extrabold md:text-4xl">{title}</h1>
+        </div>
+        <nav aria-label={t("today.nav.label")} className="flex gap-2">
+          {previous && (
+            <Link to={`/today?date=${previous}`} className={button}>
+              <span aria-hidden="true">‹</span>
+              <span className="sr-only">{t("today.nav.previous")}</span>
+              {weekday(previous, "short")}
+            </Link>
+          )}
+          {next && (
+            <Link to={`/today?date=${next}`} className={button}>
+              <span className="sr-only">{t("today.nav.next")}</span>
+              {weekday(next, "short")}
+              <span aria-hidden="true">›</span>
+            </Link>
+          )}
+        </nav>
+      </div>
+      {ref && data.targets ? (
+        <TargetsCard day={ref.day} targets={data.targets} />
+      ) : (
+        <section className="flex flex-col items-start gap-3 rounded-[20px] bg-white p-5">
+          <h2 className="font-display text-xl font-extrabold">{t("today.empty.title")}</h2>
+          <p className="text-muted">{t("today.empty.text")}</p>
+          {data.targets && data.settings && (
+            <Button
+              onPress={() => {
+                setFailed(false);
+                setPlanning(true);
+                planFromDate()
+                  .catch(() => {
+                    setFailed(true);
+                  })
+                  .finally(() => {
+                    setPlanning(false);
+                  });
+              }}
+              isDisabled={planning}
+              className="min-h-11 rounded-full bg-accent px-5 font-bold text-white outline-accent outline-offset-2 focus-visible:outline-2"
+            >
+              {t("today.empty.plan")}
+            </Button>
+          )}
+          {failed && (
+            <p role="alert" className="font-bold text-accent">
+              {t("data.failed")}
+            </p>
+          )}
+        </section>
       )}
-    </>
+    </div>
   );
 }

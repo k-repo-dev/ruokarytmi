@@ -258,6 +258,27 @@
     "molluscs": "Blötdjur"
   },
   "today": {
-    "targets": "Veckans mål: {{kcal}} kcal om dagen · protein {{protein}} g · fett {{fat}} g · kolhydrater {{carbs}} g"
+    "dateLine": "{{date}} · Vecka {{week}}",
+    "nav": {
+      "label": "Dagar",
+      "previous": "Föregående dag:",
+      "next": "Nästa dag:"
+    },
+    "card": {
+      "label": "Dagens mål",
+      "planned": "/ {{target}} kcal planerat",
+      "onTarget": "✓ Inom målet · {{diffs}}",
+      "gap": "Utanför målet · {{diffs}}",
+      "diffs": "kcal {{kcal}} · protein {{protein}} g",
+      "limits": "Gränser: kcal ±{{kcal}} %, protein ±{{protein}} g",
+      "protein": "Protein",
+      "fat": "Fett",
+      "carbs": "Kolhydrater"
+    },
+    "empty": {
+      "title": "Ingen plan för den här dagen",
+      "text": "Dina planer täcker inte den här dagen än.",
+      "plan": "Planera de kommande 7 dagarna"
+    }
   }
 }
