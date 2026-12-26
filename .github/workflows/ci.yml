@@ -36,4 +36,4 @@ jobs:
         run: pnpm --dir apps/web exec playwright install --with-deps chromium
       - name: E2E (Chromium)
         if: hashFiles('apps/web/playwright.config.ts') != ''
-        run: pnpm --dir apps/web exec playwright test --project=chromium
+        run: pnpm --dir apps/web exec playwright test --project=desktop --project=phone

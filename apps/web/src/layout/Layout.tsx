@@ -4,7 +4,7 @@ import { SIDE_PAGES, TAB_PAGES } from "../routes";
 import { LanguageSwitch } from "./LanguageSwitch";
 
 const link = ({ isActive }: { isActive: boolean }) =>
-  `rounded-full px-3 py-1.5 font-semibold ${isActive ? "bg-honey text-ink" : "text-muted hover:text-ink"}`;
+  `rounded-full px-2 py-1.5 text-sm font-semibold md:px-3 md:text-base ${isActive ? "bg-honey text-ink" : "text-muted hover:text-ink"}`;
 
 /**
  * The app frame (U5): from 768 px a top bar with every page; below it a header with Saved and
@@ -15,8 +15,11 @@ export function Layout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-line bg-ground">
-        <div className="mx-auto flex max-w-5xl items-center gap-4 px-4 py-3">
-          <NavLink to="/today" className="font-display text-xl font-extrabold text-accent">
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-3 py-3 md:gap-4 md:px-4">
+          <NavLink
+            to="/today"
+            className="font-display text-lg font-extrabold text-accent md:text-xl"
+          >
             {t("app.name")}
           </NavLink>
           <nav

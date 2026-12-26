@@ -10,7 +10,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "playwright test --project=desktop --project=phone"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

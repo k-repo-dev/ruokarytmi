@@ -12,7 +12,7 @@ export function LanguageSwitch() {
         onChange={(e) => {
           setLanguage(pickLanguage(e.target.value, []));
         }}
-        className="rounded-full border border-line bg-ground px-2 py-1 text-ink"
+        className="rounded-full border border-line bg-ground px-1.5 py-1 text-ink md:px-2"
       >
         {LANGUAGES.map((l) => (
           <option key={l} value={l} lang={l}>
