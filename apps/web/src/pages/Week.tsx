@@ -1,11 +1,17 @@
 import { nutritionLookup } from "@ruokarytmi/fooddb";
 import { useMemo, useState } from "react";
-import { Button, ToggleButton, ToggleButtonGroup } from "react-aria-components";
+import {
+  Button,
+  CheckboxButton,
+  CheckboxField,
+  ToggleButton,
+  ToggleButtonGroup,
+} from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useRevalidator } from "react-router";
 import { formatNumber } from "../format";
 import { planSevenDays, type TodayData } from "../today/data";
-import { storage } from "../storage";
+import { type SettingsRecord, storage } from "../storage";
 import { dateOf, findDay, isoWeek } from "../today/day";
 import { ConfirmDialog } from "../week/ConfirmDialog";
 import { DayCard } from "../week/DayCard";
@@ -30,6 +36,7 @@ export function Week() {
   const recipes = useMemo(() => new Map(data.recipes.map((r) => [r.id, r])), [data.recipes]);
   const [picked, setPicked] = useState(data.date);
   const [confirmNew, setConfirmNew] = useState(false);
+  const [askBatch, setAskBatch] = useState<SettingsRecord | null>(null);
   const lang = i18n.language;
   const format = (date: string, options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(lang, { ...options, timeZone: "UTC" }).format(dateOf(date));
@@ -102,8 +109,8 @@ export function Week() {
           timeZone: "UTC",
         }).formatRange(dateOf(a), dateOf(b));
 
-  const replan = () => {
-    const { targets, settings } = data;
+  const replan = (settings = data.settings) => {
+    const { targets } = data;
     if (!from || !targets || !settings) return;
     run(() =>
       storage.put(
@@ -138,6 +145,45 @@ export function Week() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {data.settings && (
+            <CheckboxField
+              isSelected={data.settings.batchCooking}
+              isDisabled={busy}
+              onChange={(on) => {
+                const { settings } = data;
+                if (!settings) return;
+                const next = { ...settings, batchCooking: on };
+                run(async () => {
+                  await storage.put("settings", next);
+                  if (from) setAskBatch(next);
+                });
+              }}
+            >
+              <CheckboxButton className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg pr-1.5 font-bold outline-accent outline-offset-2 data-[focus-visible]:outline-2">
+                {({ isSelected }) => (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className={`flex size-5.5 items-center justify-center rounded-md border-2 ${isSelected ? "border-accent bg-accent text-white" : "border-muted bg-white"}`}
+                    >
+                      {isSelected && (
+                        <svg
+                          viewBox="0 0 12 10"
+                          className="size-3"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path d="M1 5l3.5 3.5L11 1" />
+                        </svg>
+                      )}
+                    </span>
+                    {t("onboarding.food.batch")}
+                  </>
+                )}
+              </CheckboxButton>
+            </CheckboxField>
+          )}
           <Button
             className={button}
             isDisabled={busy || !from || !data.targets || !data.settings}
@@ -218,7 +264,9 @@ export function Week() {
           title={t("week.newPlan.title")}
           confirm={t("week.newPlan.confirm")}
           cancel={t("common.cancel")}
-          onConfirm={replan}
+          onConfirm={() => {
+            replan();
+          }}
         >
           <p>{t("week.newPlan.changes", { range: formatRange(from, last) })}</p>
           <p>
@@ -227,6 +275,29 @@ export function Week() {
               : t("week.newPlan.noneKept")}
           </p>
           {from > first && <p>{t("week.newPlan.earlier")}</p>}
+        </ConfirmDialog>
+      )}
+
+      {from && (
+        <ConfirmDialog
+          isOpen={askBatch !== null}
+          onOpenChange={(open) => {
+            if (!open) setAskBatch(null);
+          }}
+          title={t("week.batchCooking.title")}
+          confirm={t("week.batchCooking.confirm")}
+          cancel={t("week.batchCooking.keep")}
+          onConfirm={() => {
+            if (askBatch) replan(askBatch);
+          }}
+        >
+          <p>{askBatch?.batchCooking ? t("week.batchCooking.on") : t("week.batchCooking.off")}</p>
+          <p>{t("week.newPlan.changes", { range: formatRange(from, last) })}</p>
+          <p>
+            {keptMeals(record, from) > 0
+              ? t("week.newPlan.kept", { count: keptMeals(record, from) })
+              : t("week.newPlan.noneKept")}
+          </p>
         </ConfirmDialog>
       )}
     </div>

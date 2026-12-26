@@ -344,6 +344,13 @@
       "noneKept": "No meal is eaten or locked, so every meal can change.",
       "earlier": "Earlier days stay as they are.",
       "confirm": "Make a new plan"
+    },
+    "batchCooking": {
+      "title": "Re-plan the remaining days?",
+      "on": "Batch cooking is on: a dinner is cooked once and eaten on two days.",
+      "off": "Batch cooking is off: every day gets its own dinner.",
+      "confirm": "Re-plan",
+      "keep": "Keep this plan"
     }
   }
 }

@@ -344,6 +344,13 @@
       "noneKept": "Ingen måltid är äten eller låst, så alla måltider kan ändras.",
       "earlier": "Tidigare dagar blir kvar som de är.",
       "confirm": "Gör en ny plan"
+    },
+    "batchCooking": {
+      "title": "Planera om de återstående dagarna?",
+      "on": "Laga mat för två dagar är på: en middag lagas en gång och äts två dagar.",
+      "off": "Laga mat för två dagar är av: varje dag får en egen middag.",
+      "confirm": "Planera om",
+      "keep": "Behåll den här planen"
     }
   }
 }

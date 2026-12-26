@@ -344,6 +344,13 @@
       "noneKept": "Mitään ateriaa ei ole syöty tai lukittu, joten kaikki ateriat voivat vaihtua.",
       "earlier": "Aiemmat päivät säilyvät ennallaan.",
       "confirm": "Tee uusi suunnitelma"
+    },
+    "batchCooking": {
+      "title": "Suunnitellaanko loput päivät uudelleen?",
+      "on": "Ruoanlaitto kerralla kahdeksi päiväksi on päällä: päivällinen tehdään kerran ja syödään kahtena päivänä.",
+      "off": "Ruoanlaitto kerralla kahdeksi päiväksi on pois päältä: joka päivä saa oman päivällisen.",
+      "confirm": "Suunnittele uudelleen",
+      "keep": "Pidä tämä suunnitelma"
     }
   }
 }
