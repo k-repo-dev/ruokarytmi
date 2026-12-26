@@ -182,6 +182,16 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     record failing validation. Named `ruokarytmi-export-YYYY-MM-DD.json` by local date. Delete
     removes the database (other tabs' connections close for it) but keeps the language in
     `localStorage`.
+  - Onboarding (#18): a readable saved profile marks onboarding as done. Without one every route
+    goes to `/onboarding`; with one `/onboarding` goes to `/today`. The profile is saved last.
+  - Onboarding (#18): under 18 blocks as soon as it is answered "no". Goal + pace map to −5/−10
+    (lose), +5/+10 (gain), 0 (maintain, not sure); a direction with no allowed goal is disabled
+    with its reason (pregnancy, or the deficit floor); a disabled card keeps full contrast.
+  - Onboarding (#18): the phase schedule runs from `previousPhaseToGoal(recent)` to the goal in
+    the chosen style; the style is asked only when the goal is more than 5 points from the start.
+    Week 1's targets use `schedule[0]`, so they can differ from the panel's target for the goal.
+  - Onboarding (#18): 3–5 slots: breakfast, lunch, dinner (each optional), then 0–2 snacks. The
+    first plan starts on today's local date; the seed is random.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
