@@ -199,6 +199,15 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     Swap and Lock; a locked one hides Swap. A swap always goes through `swapMealInWeek`.
   - Today (#19): ingredient notes: dry goods show "≈ X g cooked" (`cookedFactor`, to 10 g), gram
     items under 100% edible say "edible part", piece items show pieces × piece weight as bought.
+  - Re-plan (#20): `replanWeek` keeps days before `fromDate`; a re-planned day keeps its eaten and
+    locked meals exactly and, if it has any, its slots (other days take the new ones). A slot
+    left with no recipe moves the kept indices; the returned `fixed` has the new ones.
+  - Re-plan (#20): batch pairs stay by position (1→2, 3→4, 5→6); a kept or past first dinner
+    still repeats on a re-planned partner, unless that day's dinner is kept. Other links into
+    re-planned days go. From the first day with nothing kept, it equals `planWeek`.
+  - Week (#20): shows the plan that holds today; New plan and the batch re-plan start at today.
+    The grid shows from 1024 px (`lg`), day chips below. A gap card lists only what is outside
+    the tolerance (both when on the edge). Toggling batch cooking saves it, then asks.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 

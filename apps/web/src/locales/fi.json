@@ -313,5 +313,44 @@
       "offTarget": "päivä ei tavoitteessa",
       "none": "Mikään muu resepti ei sovi tähän ateriaan."
     }
+  },
+  "week": {
+    "title": "Viikko {{week}}",
+    "summary": "{{range}} · {{kcal}} kcal · {{protein}} g proteiinia päivässä",
+    "days": "Päivät",
+    "dayShort": "{{weekday}} {{day}}.",
+    "dayLong": "{{weekday}} {{day}}.",
+    "dinnerPhoto": "Päivällisen kuva",
+    "onTarget": "✓ tavoitteessa",
+    "kcalOff": "kcal {{value}}",
+    "proteinOff": "Proteiini {{value}} g",
+    "batch": "Erä {{part}}/2",
+    "shopping": "Ostoslista",
+    "empty": {
+      "title": "Tälle viikolle ei ole suunnitelmaa",
+      "text": "Suunnitelmasi eivät vielä kata tätä päivää."
+    },
+    "gap": {
+      "title": "{{day}} ei ole tavoitteessa: {{numbers}}.",
+      "text": "Mikään reseptiyhdistelmä ei sopinut asetuksiisi sinä päivänä. Vaihda ateria, niin ero pienenee.",
+      "open": "Avaa {{day}}"
+    },
+    "newPlan": {
+      "button": "Uusi suunnitelma",
+      "title": "Tehdäänkö uusi suunnitelma?",
+      "changes": "{{range}}: uudet reseptit.",
+      "kept_one": "{{count}} syöty tai lukittu ateria säilyy ennallaan.",
+      "kept_other": "{{count}} syötyä tai lukittua ateriaa säilyy ennallaan.",
+      "noneKept": "Mitään ateriaa ei ole syöty tai lukittu, joten kaikki ateriat voivat vaihtua.",
+      "earlier": "Aiemmat päivät säilyvät ennallaan.",
+      "confirm": "Tee uusi suunnitelma"
+    },
+    "batchCooking": {
+      "title": "Suunnitellaanko loput päivät uudelleen?",
+      "on": "Ruoanlaitto kerralla kahdeksi päiväksi on päällä: päivällinen tehdään kerran ja syödään kahtena päivänä.",
+      "off": "Ruoanlaitto kerralla kahdeksi päiväksi on pois päältä: joka päivä saa oman päivällisen.",
+      "confirm": "Suunnittele uudelleen",
+      "keep": "Pidä tämä suunnitelma"
+    }
   }
 }

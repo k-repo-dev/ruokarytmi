@@ -313,5 +313,44 @@
       "offTarget": "dagen utanför målet",
       "none": "Inget annat recept passar den här måltiden."
     }
+  },
+  "week": {
+    "title": "Vecka {{week}}",
+    "summary": "{{range}} · {{kcal}} kcal · {{protein}} g protein per dag",
+    "days": "Dagar",
+    "dayShort": "{{weekday}} {{day}}",
+    "dayLong": "{{weekday}} {{day}}",
+    "dinnerPhoto": "Middagsbild",
+    "onTarget": "✓ inom målet",
+    "kcalOff": "kcal {{value}}",
+    "proteinOff": "Protein {{value}} g",
+    "batch": "Sats {{part}}/2",
+    "shopping": "Inköpslista",
+    "empty": {
+      "title": "Ingen plan för den här veckan",
+      "text": "Dina planer täcker inte i dag än."
+    },
+    "gap": {
+      "title": "{{day}} är utanför målet: {{numbers}}.",
+      "text": "Ingen receptkombination passade dina inställningar den dagen. Byt en måltid för att minska skillnaden.",
+      "open": "Öppna {{day}}"
+    },
+    "newPlan": {
+      "button": "Ny plan",
+      "title": "Göra en ny plan?",
+      "changes": "{{range}} får nya recept.",
+      "kept_one": "{{count}} äten eller låst måltid blir kvar som den är.",
+      "kept_other": "{{count}} ätna eller låsta måltider blir kvar som de är.",
+      "noneKept": "Ingen måltid är äten eller låst, så alla måltider kan ändras.",
+      "earlier": "Tidigare dagar blir kvar som de är.",
+      "confirm": "Gör en ny plan"
+    },
+    "batchCooking": {
+      "title": "Planera om de återstående dagarna?",
+      "on": "Laga mat för två dagar är på: en middag lagas en gång och äts två dagar.",
+      "off": "Laga mat för två dagar är av: varje dag får en egen middag.",
+      "confirm": "Planera om",
+      "keep": "Behåll den här planen"
+    }
   }
 }

@@ -4,6 +4,7 @@ import { Onboarding } from "./onboarding/Onboarding";
 import { Placeholder } from "./pages/Placeholder";
 import { Settings } from "./pages/Settings";
 import { Today, todayLoader } from "./pages/Today";
+import { Week } from "./pages/Week";
 import { PAGES, type PageKey } from "./routes";
 import { SINGLE_KEY, storage } from "./storage";
 
@@ -14,6 +15,7 @@ async function onboarded(): Promise<boolean> {
 
 function page(key: PageKey) {
   if (key === "today") return { element: <Today />, loader: todayLoader };
+  if (key === "week") return { element: <Week />, loader: todayLoader };
   if (key === "settings") return { element: <Settings /> };
   return { element: <Placeholder page={key} /> };
 }

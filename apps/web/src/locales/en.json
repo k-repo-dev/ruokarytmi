@@ -313,5 +313,44 @@
       "offTarget": "day off target",
       "none": "No other recipe fits this meal."
     }
+  },
+  "week": {
+    "title": "Week {{week}}",
+    "summary": "{{range}} · {{kcal}} kcal · {{protein}} g protein a day",
+    "days": "Days",
+    "dayShort": "{{weekday}} {{day}}",
+    "dayLong": "{{weekday}} {{day}}",
+    "dinnerPhoto": "Dinner photo",
+    "onTarget": "✓ on target",
+    "kcalOff": "kcal {{value}}",
+    "proteinOff": "Protein {{value}} g",
+    "batch": "Batch {{part}}/2",
+    "shopping": "Shopping list",
+    "empty": {
+      "title": "No plan for this week",
+      "text": "Your plans don’t cover today yet."
+    },
+    "gap": {
+      "title": "{{day}} is off target: {{numbers}}.",
+      "text": "No recipe combination fit your settings that day. Swap a meal to close the gap.",
+      "open": "Open {{day}}"
+    },
+    "newPlan": {
+      "button": "New plan",
+      "title": "Make a new plan?",
+      "changes": "{{range}} get new recipes.",
+      "kept_one": "{{count}} eaten or locked meal stays as it is.",
+      "kept_other": "{{count}} eaten or locked meals stay as they are.",
+      "noneKept": "No meal is eaten or locked, so every meal can change.",
+      "earlier": "Earlier days stay as they are.",
+      "confirm": "Make a new plan"
+    },
+    "batchCooking": {
+      "title": "Re-plan the remaining days?",
+      "on": "Batch cooking is on: a dinner is cooked once and eaten on two days.",
+      "off": "Batch cooking is off: every day gets its own dinner.",
+      "confirm": "Re-plan",
+      "keep": "Keep this plan"
+    }
   }
 }
