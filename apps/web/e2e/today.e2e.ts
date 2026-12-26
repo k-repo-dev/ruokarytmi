@@ -1,5 +1,6 @@
 import { expect, type Page, test } from "@playwright/test";
 import en from "../src/locales/en.json" with { type: "json" };
+import fi from "../src/locales/fi.json" with { type: "json" };
 import { expectNoAxeViolations } from "./axe";
 import { getRecords, ONBOARDED, putRecords, seedOnboarded } from "./seed";
 
@@ -115,8 +116,8 @@ test("meal cards show the recipe, chips, ingredient rows and steps; the footer h
   await expect(
     card.getByRole("list", { name: T.meal.ingredients }).getByRole("listitem").first(),
   ).toBeVisible();
-  // The library's English texts aren't reviewed yet (#15), so every card says so.
-  await expect(card).toContainText(T.meal.aiTranslated.toUpperCase(), { ignoreCase: true });
+  // English texts are the originals (R4): no card says "AI-translated", reviewed or not.
+  await expect(page.getByText(T.meal.aiTranslated, { exact: false })).toHaveCount(0);
 
   const steps = card.getByRole("list").nth(1);
   await expect(steps).toBeHidden();
@@ -218,4 +219,19 @@ test("swap works with the keyboard alone, and the dialog passes axe", async ({ p
   await expect
     .poll(async () => (await storedPlan(page)).plan.days[0]?.meals[1]?.recipeId)
     .not.toBe(plan.plan.days[0]?.meals[1]?.recipeId);
+});
+
+test("in Finnish, the unreviewed library cards say they are AI-translated", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("ruokarytmi.language", "fi");
+  });
+  await seedOnboarded(page);
+  await page.goto("/today");
+  await page.getByRole("button", { name: fi.today.empty.plan }).click();
+  const cards = page.getByRole("region", { name: fi.today.meals }).getByRole("article");
+  await expect(cards.first()).toBeVisible();
+  const count = await cards.count();
+  for (let i = 0; i < count; i++) {
+    await expect(cards.nth(i)).toContainText(fi.today.meal.aiTranslated, { ignoreCase: true });
+  }
 });

@@ -2,7 +2,7 @@ import type { PlannedMeal, Recipe } from "@ruokarytmi/core";
 import { catalog, nutritionLookup } from "@ruokarytmi/fooddb";
 import { describe, expect, test } from "vitest";
 import { libraryRecipes } from "./data";
-import { ingredientRows, mealTotals } from "./meal";
+import { ingredientRows, mealTotals, showsAiTranslated } from "./meal";
 
 const byKey = new Map(catalog.map((i) => [i.key, i]));
 const recipe = (id: string): Recipe => {
@@ -10,6 +10,26 @@ const recipe = (id: string): Recipe => {
   if (!r) throw new Error(`no recipe ${id}`);
   return r;
 };
+
+describe("showsAiTranslated", () => {
+  const unreviewed: Recipe = {
+    ...recipe("ham-cheese-rye"),
+    reviewed: { fi: false, sv: false, en: false },
+  };
+
+  test("an unreviewed recipe is labelled in fi and sv, never in en", () => {
+    expect(showsAiTranslated(unreviewed, "en")).toBe(false);
+    expect(showsAiTranslated(unreviewed, "fi")).toBe(true);
+    expect(showsAiTranslated(unreviewed, "sv")).toBe(true);
+  });
+
+  test("a reviewed Finnish text drops the Finnish label only", () => {
+    const fiReviewed: Recipe = { ...unreviewed, reviewed: { fi: true, sv: false, en: false } };
+    expect(showsAiTranslated(fiReviewed, "fi")).toBe(false);
+    expect(showsAiTranslated(fiReviewed, "sv")).toBe(true);
+    expect(showsAiTranslated(fiReviewed, "en")).toBe(false);
+  });
+});
 
 describe("ingredientRows", () => {
   test("dry rice shows its cooked weight, rounded to 10 g; to-taste has no amount", () => {

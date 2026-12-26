@@ -7,6 +7,15 @@ import {
   type Recipe,
 } from "@ruokarytmi/core";
 import type { Ingredient, Names } from "@ruokarytmi/fooddb";
+import type { Language } from "../language";
+
+/**
+ * Whether a card says "AI-translated" (R4): only for the Finnish and Swedish texts, which are
+ * translated from English, until they are reviewed. The English texts are the originals.
+ */
+export function showsAiTranslated(recipe: Recipe, lang: Language): boolean {
+  return lang !== "en" && !recipe.reviewed[lang];
+}
 
 /** A meal's kcal and macros, counted the way the planner counts them. */
 export function mealTotals(meal: PlannedMeal, recipe: Recipe, lookup: NutritionLookup): DayTotals {

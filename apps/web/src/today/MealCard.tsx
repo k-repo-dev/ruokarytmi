@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "../format";
 import { pickLanguage } from "../language";
-import { type IngredientRow, ingredientRows, mealTotals } from "./meal";
+import { type IngredientRow, ingredientRows, mealTotals, showsAiTranslated } from "./meal";
 
 const SLOT_TINT = {
   breakfast: "bg-[#f6e7c8]",
@@ -32,7 +32,7 @@ export function MealCard(props: {
     t(`slots.${meal.slot}`),
     ...(eaten ? [t("today.meal.eaten")] : []),
     ...(recipe.source === "generated" ? [t("today.meal.generated")] : []),
-    ...(recipe.reviewed[lang] ? [] : [t("today.meal.aiTranslated")]),
+    ...(showsAiTranslated(recipe, lang) ? [t("today.meal.aiTranslated")] : []),
   ];
 
   const amount = (row: IngredientRow) => {
