@@ -68,12 +68,12 @@ describe("validateDraft", () => {
 
   test("tiny amounts still give an ordered range of at least 5 g", () => {
     const rice = ["white-rice", 50] as [string, number];
-    expect(lines(rice, ["honey", 0])[1]).toMatchObject({ minG: 0, baseG: 5, maxG: 5 });
+    expect(lines(rice, ["honey", 1])[1]).toMatchObject({ minG: 0, baseG: 5, maxG: 5 });
     expect(lines(rice, ["honey", 5])[1]).toMatchObject({ minG: 5, baseG: 5, maxG: 10 });
   });
 
   test.each([
-    [0, [1]],
+    [1, [1]],
     [55, [1]],
     [110, [1, 2, 3]],
     [165, [2, 3, 4]],
@@ -90,6 +90,8 @@ describe("validateDraft", () => {
     ["no steps", { ...draft, steps: [] }, "invalid_draft"],
     ["an amount over 1 kg", withIngredients(["white-rice", 1001]), "invalid_draft"],
     ["a negative amount", withIngredients(["white-rice", -5]), "invalid_draft"],
+    ["0 g of a main ingredient", withIngredients(["white-rice", 0]), "missing_amount"],
+    ["0 g of eggs", withIngredients(["white-rice", 50], ["eggs", 0]), "missing_amount"],
     ["a key not in the catalog", withIngredients(["caviar", 50]), "unknown_ingredient"],
     ["a catalog key not allowed", withIngredients(["tuna", 100]), "unknown_ingredient"],
     [

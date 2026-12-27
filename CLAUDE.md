@@ -260,6 +260,8 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - AI recipes (#25): only the request's language is translated; the other keeps the English text.
     So a generated recipe's `steps[lang]` equal to `steps.en` is English, not machine translated,
     and must be labelled so (#26).
+  - AI recipes (#25): 0 g is only for `toTaste` ingredients; any other rejects the draft. A generation
+    is a 200 with `{ recipe }`, or with `{ fallback: true }` after one retry; both count.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 

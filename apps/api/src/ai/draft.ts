@@ -68,7 +68,8 @@ function recipeLine(ing: Ingredient, baseG: number, lookup: NutritionLookup): Re
 export type DraftResult = { ok: true; recipe: Recipe } | { ok: false; reason: string };
 
 /**
- * Checks an AI draft and makes it a recipe (R5): the answer's shape, only allowed keys, no
+ * Checks an AI draft and makes it a recipe (R5): the answer's shape, only allowed keys, an amount
+ * for all but the to-taste ones, no
  * exclusion broken by the ingredients' tags, ranges of ±50% rounded to 5 g and roles from the
  * catalog, and no excluded food named in the title or steps (R9). The text is English in all three languages until it is translated.
  */
@@ -88,6 +89,7 @@ export function validateDraft(
   for (const { key, baseG } of ingredients) {
     const ing = byKey.get(key);
     if (!ing || !allowed.has(key)) return { ok: false, reason: "unknown_ingredient" };
+    if (baseG === 0 && ing.role !== "toTaste") return { ok: false, reason: "missing_amount" };
     lines.push(recipeLine(ing, baseG, lookup));
   }
 

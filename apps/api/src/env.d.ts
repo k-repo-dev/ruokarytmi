@@ -3,6 +3,8 @@ declare namespace Cloudflare {
   interface Env {
     /** Daily generation counters. */
     LIMITS: KVNamespace;
+    /** Workers AI, for drafting and translating recipes. */
+    AI: Ai;
     /** Salts the visitor ids. */
     VISITOR_SECRET: string;
   }
