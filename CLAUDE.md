@@ -247,6 +247,11 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Empty slots (#53): the notice on Week lists the plan's `emptySlots`; Today's leaves out a slot the
     shown day still has a meal for. The food forms compute them live with `eligibleRecipes` on the
     library. When no slot has a recipe, it says the plan has no meals, not that others grow.
+  - API (#24): checks run in this order: body over 4,096 bytes → 413, schema → 400, neuron guard or
+    visitor limit → 429 `{ fallback: true }`. Only a request that passes is counted, before the AI
+    call. If KV or `VISITOR_SECRET` fails, the answer is 429 without `X-Generations-Left`.
+  - API (#24): a day is a UTC day, as for the free quotas. The guard refuses a call that would take
+    the estimate above 9,000 neurons; the visitor then keeps the generation.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
