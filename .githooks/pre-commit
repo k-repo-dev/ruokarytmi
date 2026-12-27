@@ -1,10 +1,15 @@
 #!/usr/bin/env sh
-# Pre-commit: Prettier check on staged files, ESLint on staged JS/TS files.
+# Pre-commit: no release-age exceptions in a staged pnpm-workspace.yaml, Prettier check on staged
+# files, ESLint on staged JS/TS files.
 # Enable once per clone: git config core.hooksPath .githooks
 set -eu
 
 files=$(git diff --cached --name-only --diff-filter=ACMR)
 [ -z "$files" ] && exit 0
+
+if printf '%s\n' "$files" | grep -qx 'pnpm-workspace.yaml'; then
+  git show :pnpm-workspace.yaml | .github/scripts/check-release-age.sh
+fi
 
 printf '%s\n' "$files" | tr '\n' '\0' |
   xargs -0 pnpm exec prettier --check --ignore-unknown --log-level=warn
