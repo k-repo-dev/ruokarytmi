@@ -1,0 +1,897 @@
+{
+  "gluten": {
+    "fi": {
+      "words": [
+        "gluteeni*",
+        "vehnä*",
+        "vehnää",
+        "ohra*",
+        "ruis",
+        "ruis*",
+        "rukii*",
+        "kaura*",
+        "*kaura",
+        "*kauraa",
+        "*kauran",
+        "speltti*",
+        "speltt*",
+        "spelti*",
+        "leipä*",
+        "leivä*",
+        "leivi*",
+        "*leipä",
+        "*leipää",
+        "*leivän",
+        "*leivällä",
+        "leip*",
+        "*jauho*",
+        "pasta",
+        "pastaa",
+        "pastan",
+        "*pasta",
+        "*pastaa",
+        "spagetti*",
+        "spageti*",
+        "makaroni*",
+        "nuudeli*",
+        "kuskus*",
+        "couscous*",
+        "bulgur*",
+        "mannasuurimo*",
+        "korppujauho*",
+        "seitan*",
+        "olut",
+        "olutta",
+        "oluen",
+        "härkis*"
+      ],
+      "except": [
+        "gluteeniton",
+        "gluteenittom*",
+        "ruisku*",
+        "leivinpaperi*",
+        "leivinjauhe*",
+        "riisinuudeli*",
+        "jauholiha*",
+        "tomaattipasta*"
+      ]
+    },
+    "sv": {
+      "words": [
+        "gluten*",
+        "*vete*",
+        "korn",
+        "kornet",
+        "korngryn*",
+        "kornfling*",
+        "kornmjöl*",
+        "korngröt*",
+        "matkorn*",
+        "råg*",
+        "*råg",
+        "havre*",
+        "*havre",
+        "dinkel*",
+        "*bröd*",
+        "*mjöl",
+        "*mjölet",
+        "pasta*",
+        "*pasta",
+        "*pastan",
+        "spag*tti*",
+        "makaron*",
+        "nudl*",
+        "nudel*",
+        "couscous*",
+        "bulgur*",
+        "mannagryn*",
+        "seitan*",
+        "öl",
+        "ölet",
+        "pulled oats",
+        "härkis*"
+      ],
+      "except": [
+        "glutenfri*",
+        "bovete*",
+        "risnudl*",
+        "tomatpasta*"
+      ]
+    },
+    "en": {
+      "words": [
+        "gluten*",
+        "wheat*",
+        "barley*",
+        "rye*",
+        "oat",
+        "oats",
+        "oatmeal*",
+        "spelt*",
+        "semolina*",
+        "couscous*",
+        "bulgur*",
+        "seitan*",
+        "*bread*",
+        "*flour",
+        "toast",
+        "pasta*",
+        "spaghetti*",
+        "macaroni*",
+        "noodle*",
+        "cracker*",
+        "crouton*",
+        "beer*",
+        "soy sauce",
+        "härkis*",
+        "harkis*"
+      ],
+      "except": [
+        "gluten free",
+        "gluten-free",
+        "rice noodle*",
+        "rice flour",
+        "corn flour",
+        "buckwheat flour",
+        "barley-free",
+        "pasta sauce"
+      ]
+    }
+  },
+  "crustaceans": {
+    "fi": {
+      "words": [
+        "katkarap*",
+        "katkarav*",
+        "rapu*",
+        "ravun*",
+        "*rapuja",
+        "hummeri*",
+        "äyriäi*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "räka",
+        "räkan",
+        "räkor*",
+        "krabb*",
+        "hummer*",
+        "humrar*",
+        "kräft*",
+        "skaldjur*"
+      ],
+      "except": []
+    },
+    "en": {
+      "words": [
+        "shrimp*",
+        "prawn*",
+        "crab*",
+        "lobster*",
+        "crayfish*",
+        "langoustine*",
+        "shellfish*"
+      ],
+      "except": []
+    }
+  },
+  "eggs": {
+    "fi": {
+      "words": [
+        "*muna",
+        "*munaa",
+        "*munan",
+        "*munat",
+        "*munia",
+        "*munien",
+        "*munalla",
+        "*munassa",
+        "kananmun*",
+        "munakas*",
+        "munakka*",
+        "munakokkel*",
+        "keltuai*",
+        "valkuai*",
+        "majonee*",
+        "marenki*",
+        "marenge*"
+      ],
+      "except": [
+        "valkuaisain*"
+      ]
+    },
+    "sv": {
+      "words": [
+        "ägg*",
+        "hönsägg*",
+        "omelett*",
+        "majonnäs*",
+        "maräng*",
+        "aioli*"
+      ],
+      "except": [
+        "äggplant*"
+      ]
+    },
+    "en": {
+      "words": [
+        "egg*",
+        "omelet*",
+        "mayo",
+        "mayonnaise*",
+        "meringue*",
+        "aioli*"
+      ],
+      "except": [
+        "eggplant*"
+      ]
+    }
+  },
+  "fish": {
+    "fi": {
+      "words": [
+        "kala",
+        "kalaa",
+        "kalan",
+        "kalat",
+        "kaloja",
+        "kalaliem*",
+        "*kala",
+        "*kalaa",
+        "*kalan",
+        "lohi*",
+        "lohta",
+        "lohe*",
+        "*lohi",
+        "*lohta",
+        "*lohen",
+        "*lohta",
+        "seiti*",
+        "seitä",
+        "silakka*",
+        "silakoi*",
+        "silli*",
+        "turska*",
+        "anjovi*",
+        "sardiini*",
+        "makrilli*",
+        "taimen*",
+        "kirjolohe*",
+        "ahven*",
+        "siika*",
+        "hauki*",
+        "muikku*",
+        "muiku*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "*fisk*",
+        "lax*",
+        "*lax",
+        "*laxen",
+        "torsk*",
+        "gråsej*",
+        "sej",
+        "sejen",
+        "sill*",
+        "strömming*",
+        "ansjovis*",
+        "sardin*",
+        "makrill*",
+        "öring*",
+        "kolja*"
+      ],
+      "except": []
+    },
+    "en": {
+      "words": [
+        "fish*",
+        "*fish",
+        "salmon*",
+        "tuna*",
+        "cod",
+        "saithe*",
+        "pollock*",
+        "haddock*",
+        "trout*",
+        "herring*",
+        "anchov*",
+        "sardine*",
+        "mackerel*",
+        "worcester*"
+      ],
+      "except": [
+        "shellfish",
+        "crayfish"
+      ]
+    }
+  },
+  "peanuts": {
+    "fi": {
+      "words": [
+        "*maapähkin*",
+        "satay*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "*jordnöt*",
+        "satay*"
+      ],
+      "except": []
+    },
+    "en": {
+      "words": [
+        "peanut*",
+        "groundnut*",
+        "satay*"
+      ],
+      "except": []
+    }
+  },
+  "soy": {
+    "fi": {
+      "words": [
+        "*soija*",
+        "tofu*",
+        "tempeh*",
+        "edamame*",
+        "miso*",
+        "tamari*",
+        "*tofu",
+        "*tofua"
+      ],
+      "except": [
+        "tamarind*"
+      ]
+    },
+    "sv": {
+      "words": [
+        "*soja*",
+        "*soya*",
+        "tofu*",
+        "*tofu",
+        "*tofun",
+        "tempeh*",
+        "edamame*",
+        "miso*",
+        "tamari*"
+      ],
+      "except": [
+        "tamarind*"
+      ]
+    },
+    "en": {
+      "words": [
+        "soy*",
+        "tofu*",
+        "tempeh*",
+        "edamame*",
+        "miso*",
+        "tamari*"
+      ],
+      "except": [
+        "tamarind*"
+      ]
+    }
+  },
+  "milk": {
+    "fi": {
+      "words": [
+        "*maito*",
+        "*maido*",
+        "piimä*",
+        "*rahka*",
+        "*rahkaa",
+        "*juusto*",
+        "jogurt*",
+        "*jogurtti*",
+        "*jogurtin",
+        "kerma*",
+        "*kerma",
+        "*kermaa",
+        "*kerman",
+        "smetana*",
+        "jäätelö*",
+        "skyr*",
+        "vilii*",
+        "viili*",
+        "hera",
+        "heraa",
+        "heraprot*",
+        "voi",
+        "voin",
+        "voita",
+        "voissa",
+        "voilla",
+        "voista",
+        "voihin",
+        "voinokare*",
+        "voisula*",
+        "ruokavoi*",
+        "feta*",
+        "mozzarella*",
+        "parmesaani*",
+        "pesto*"
+      ],
+      "except": [
+        "kookosmai*",
+        "kauramai*",
+        "soijamai*",
+        "mantelimai*",
+        "riisimai*",
+        "maidoton*",
+        "maidottom*",
+        "kermais*",
+        "maapähkinävoi*",
+        "mantelivoi*",
+        "kaakaovoi*",
+        "voi tarjota",
+        "voi tarjoilla",
+        "voi korvata",
+        "voi valmistaa",
+        "voi tehdä",
+        "voi käyttää",
+        "voi säilyttää",
+        "voi lisätä",
+        "voi jättää",
+        "voi syödä",
+        "voi olla",
+        "voi myös",
+        "voi halutessa*"
+      ]
+    },
+    "sv": {
+      "words": [
+        "*mjölk*",
+        "*yoghurt*",
+        "kvarg*",
+        "*kvarg",
+        "*kvargen",
+        "skyr*",
+        "keso*",
+        "smör",
+        "smöret",
+        "smörklick*",
+        "*grädde*",
+        "*ost",
+        "*osten",
+        "ostskiv*",
+        "ostsås*",
+        "grynost*",
+        "färskost*",
+        "fetaost*",
+        "glass",
+        "glassen",
+        "vassle*",
+        "crème fraiche",
+        "creme fraiche",
+        "feta*",
+        "mozzarella*",
+        "parmesan*",
+        "kasein*",
+        "pesto*"
+      ],
+      "except": [
+        "kokosmjölk*",
+        "havremjölk*",
+        "sojamjölk*",
+        "mandelmjölk*",
+        "rismjölk*",
+        "mjölkfri*",
+        "kokosgrädde*",
+        "jordnötssmör*",
+        "mandelsmör*",
+        "kakaosmör*",
+        "*kost",
+        "*rost",
+        "*frost",
+        "*kosten",
+        "*frosten"
+      ]
+    },
+    "en": {
+      "words": [
+        "*milk*",
+        "yogurt*",
+        "yoghurt*",
+        "quark*",
+        "skyr*",
+        "cheese*",
+        "cottage cheese",
+        "butter",
+        "buttered",
+        "buttery",
+        "cream",
+        "creme",
+        "whey*",
+        "casein*",
+        "ghee*",
+        "custard*",
+        "feta*",
+        "mozzarella*",
+        "parmesan*",
+        "kefir*",
+        "ice cream",
+        "dairy",
+        "pesto*"
+      ],
+      "except": [
+        "coconut milk",
+        "oat milk",
+        "soy milk",
+        "almond milk",
+        "rice milk",
+        "plant milk",
+        "plant-based milk",
+        "coconut cream",
+        "coconut yogurt",
+        "coconut yoghurt",
+        "soy yogurt",
+        "soy yoghurt",
+        "peanut butter",
+        "almond butter",
+        "nut butter",
+        "cocoa butter",
+        "dairy-free",
+        "milk-free"
+      ]
+    }
+  },
+  "nuts": {
+    "fi": {
+      "words": [
+        "*pähkin*",
+        "mantel*",
+        "cashew*",
+        "pistaasi*",
+        "macadamia*",
+        "marsipaani*",
+        "pesto*"
+      ],
+      "except": [
+        "maapähkin*",
+        "muskottipähkin*",
+        "kookospähkin*"
+      ]
+    },
+    "sv": {
+      "words": [
+        "nöt",
+        "nötter",
+        "nötterna",
+        "nötmix*",
+        "mandel*",
+        "mandl*",
+        "valnöt*",
+        "hasselnöt*",
+        "cashew*",
+        "pekannöt*",
+        "pistasch*",
+        "pistage*",
+        "macadamia*",
+        "paranöt*",
+        "marsipan*",
+        "pesto*"
+      ],
+      "except": [
+        "mandelpotatis*"
+      ]
+    },
+    "en": {
+      "words": [
+        "nut",
+        "nuts",
+        "nutty",
+        "almond*",
+        "walnut*",
+        "hazelnut*",
+        "cashew*",
+        "pecan*",
+        "pistachio*",
+        "macadamia*",
+        "marzipan*",
+        "praline*",
+        "pesto*"
+      ],
+      "except": []
+    }
+  },
+  "celery": {
+    "fi": {
+      "words": [
+        "*selleri*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "*selleri*"
+      ],
+      "except": []
+    },
+    "en": {
+      "words": [
+        "celery*",
+        "celeriac*"
+      ],
+      "except": []
+    }
+  },
+  "mustard": {
+    "fi": {
+      "words": [
+        "*sinap*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "*senap*"
+      ],
+      "except": []
+    },
+    "en": {
+      "words": [
+        "mustard*"
+      ],
+      "except": []
+    }
+  },
+  "sesame": {
+    "fi": {
+      "words": [
+        "seesam*",
+        "tahini*",
+        "hummus*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "sesam*",
+        "tahini*",
+        "hummus*"
+      ],
+      "except": []
+    },
+    "en": {
+      "words": [
+        "sesame*",
+        "tahini*",
+        "hummus*",
+        "houmous*"
+      ],
+      "except": []
+    }
+  },
+  "sulphites": {
+    "fi": {
+      "words": [
+        "sulfiit*",
+        "viini",
+        "viiniä",
+        "viinin",
+        "valkoviini*",
+        "punaviini*",
+        "*viinietikka*",
+        "*etikka*",
+        "kuivattuja aprikoos*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "sulfit*",
+        "vin",
+        "vinet",
+        "vitt vin",
+        "rödvin*",
+        "vitvin*",
+        "vinäger*",
+        "*vinäger",
+        "*vinägern",
+        "torkade aprikos*"
+      ],
+      "except": []
+    },
+    "en": {
+      "words": [
+        "sulphite*",
+        "sulfite*",
+        "wine",
+        "wines",
+        "vinegar*",
+        "dried apricot*"
+      ],
+      "except": []
+    }
+  },
+  "lupin": {
+    "fi": {
+      "words": [
+        "lupiini*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "lupin*"
+      ],
+      "except": []
+    },
+    "en": {
+      "words": [
+        "lupin*"
+      ],
+      "except": []
+    }
+  },
+  "molluscs": {
+    "fi": {
+      "words": [
+        "simpuk*",
+        "*simpuk*",
+        "osteri*",
+        "mustekala*",
+        "kalmari*",
+        "etana*"
+      ],
+      "except": [
+        "osterivinok*"
+      ]
+    },
+    "sv": {
+      "words": [
+        "mussl*",
+        "*mussl*",
+        "ostron*",
+        "bläckfisk*",
+        "kalmar*",
+        "snigel*",
+        "sniglar*"
+      ],
+      "except": [
+        "ostronskivling*"
+      ]
+    },
+    "en": {
+      "words": [
+        "mussel*",
+        "clam",
+        "clams",
+        "oyster*",
+        "squid*",
+        "octopus*",
+        "scallop*",
+        "snail*",
+        "calamari*"
+      ],
+      "except": [
+        "oyster mushroom*"
+      ]
+    }
+  },
+  "meat": {
+    "fi": {
+      "words": [
+        "*liha",
+        "*lihaa",
+        "*lihan",
+        "*lihat",
+        "*lihaliem*",
+        "lihaliem*",
+        "jauheliha*",
+        "kana",
+        "kanaa",
+        "kanan",
+        "kanat",
+        "kanas*",
+        "kanaf*",
+        "kanaliem*",
+        "kanar*",
+        "broileri*",
+        "kalkkuna*",
+        "kinkku*",
+        "kinku*",
+        "pekoni*",
+        "makkara*",
+        "nakki*",
+        "nakke*",
+        "naudan*",
+        "nauta*",
+        "sian*",
+        "possu*",
+        "porsa*",
+        "lammas*",
+        "lampaan*",
+        "salami*",
+        "chorizo*",
+        "liivat*",
+        "gelatiini*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "*kött*",
+        "kyckling*",
+        "kalkon*",
+        "skink*",
+        "*skinka",
+        "bacon*",
+        "korv*",
+        "*korv",
+        "*korven",
+        "nötfärs*",
+        "blandfärs*",
+        "kycklingf*",
+        "fläsk*",
+        "lamm*",
+        "salami*",
+        "chorizo*",
+        "gelatin*",
+        "ister*"
+      ],
+      "except": [
+        "köttfri*"
+      ]
+    },
+    "en": {
+      "words": [
+        "meat",
+        "meats",
+        "meatball*",
+        "beef*",
+        "pork*",
+        "chicken*",
+        "turkey*",
+        "ham",
+        "hams",
+        "bacon*",
+        "sausage*",
+        "lamb*",
+        "steak*",
+        "veal*",
+        "duck*",
+        "salami*",
+        "chorizo*",
+        "prosciutto*",
+        "gelatin*",
+        "lard",
+        "bone broth"
+      ],
+      "except": [
+        "beefsteak tomato*",
+        "turkey tail*"
+      ]
+    }
+  },
+  "honey": {
+    "fi": {
+      "words": [
+        "hunaja*"
+      ],
+      "except": []
+    },
+    "sv": {
+      "words": [
+        "honung*"
+      ],
+      "except": []
+    },
+    "en": {
+      "words": [
+        "honey*"
+      ],
+      "except": [
+        "honeydew*"
+      ]
+    }
+  }
+}

@@ -111,4 +111,15 @@ describe("validateDraft", () => {
     expect(validate(quark, { exclusions: { allergens: [], diet: "vegan" } })).toEqual(refused);
     expect(validate(draft, { exclusions: { allergens: [], diet: "vegetarian" } })).toEqual(refused);
   });
+
+  test("rejects a title or step that names an excluded food", () => {
+    const refused = { ok: false, reason: "excluded_text" };
+    const peanuts = { exclusions: { allergens: ["peanuts" as const], diet: "omnivore" as const } };
+    const sprinkled = { ...draft, steps: [...draft.steps, "Sprinkle with peanuts."] };
+    expect(validate(sprinkled, peanuts)).toEqual(refused);
+    expect(validate({ ...draft, title: "Peanut chicken" }, peanuts)).toEqual(refused);
+    expect(validate(sprinkled).ok).toBe(true);
+    const rice = { ...withIngredients(["white-rice", 70]), title: "Rice" };
+    expect(validate(rice, { exclusions: { allergens: [], diet: "vegan" } })).toEqual(refused);
+  });
 });

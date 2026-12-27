@@ -8,6 +8,7 @@ import {
 } from "@ruokarytmi/core";
 import type { Ingredient } from "@ruokarytmi/fooddb";
 import { z } from "zod";
+import { scanForExclusions } from "./scan";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 
@@ -68,8 +69,8 @@ export type DraftResult = { ok: true; recipe: Recipe } | { ok: false; reason: st
 
 /**
  * Checks an AI draft and makes it a recipe (R5): the answer's shape, only allowed keys, no
- * exclusion broken by the ingredients' tags, then ranges of ±50% rounded to 5 g and roles from
- * the catalog. The text is English in all three languages until it is translated.
+ * exclusion broken by the ingredients' tags, ranges of ±50% rounded to 5 g and roles from the
+ * catalog, and no excluded food named in the title or steps (R9). The text is English in all three languages until it is translated.
  */
 export function validateDraft(
   raw: unknown,
@@ -103,5 +104,8 @@ export function validateDraft(
     return { ok: false, reason: "excluded_ingredient" };
   }
   if (!RecipeSchema.safeParse(recipe).success) return { ok: false, reason: "invalid_recipe" };
+  if (scanForExclusions([title, ...steps].join("\n"), req.exclusions, "en").length > 0) {
+    return { ok: false, reason: "excluded_text" };
+  }
   return { ok: true, recipe };
 }
