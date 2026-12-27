@@ -1,0 +1,79 @@
+{
+  "id": "broad-bean-potato-hash",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Härkäpapu-perunapytti",
+    "sv": "Pytt med bondbönor och potatis",
+    "en": "Broad bean and potato hash"
+  },
+  "steps": {
+    "fi": [
+      "Keitä härkäpapurouhe pakkauksen ohjeen mukaan ja valuta.",
+      "Kuutioi perunat ja paista niitä öljyssä 15 minuuttia välillä käännellen.",
+      "Lisää hienonnettu sipuli ja härkäpapurouhe ja paista vielä 5 minuuttia. Mausta suolalla ja pippurilla ja tarjoa tomaattiviipaleiden kanssa."
+    ],
+    "sv": [
+      "Koka bondbönskrosset enligt förpackningen och låt rinna av.",
+      "Tärna potatisen och stek den i oljan i 15 minuter, vänd då och då.",
+      "Tillsätt hackad lök och bondbönskrosset och stek i 5 minuter till. Smaksätt med salt och peppar och servera med skivad tomat."
+    ],
+    "en": [
+      "Cook the broad bean groats as the package says and drain them.",
+      "Dice the potatoes and fry them in the oil for 15 minutes, turning now and then.",
+      "Add the chopped onion and broad bean groats and fry for 5 more minutes. Season with salt and pepper and serve with sliced tomato."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "broad-bean-groats",
+      "role": "protein",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 130
+    },
+    {
+      "key": "potatoes",
+      "role": "carb",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 600
+    },
+    {
+      "key": "onion",
+      "role": "fixed",
+      "minG": 20,
+      "baseG": 40,
+      "maxG": 80
+    },
+    {
+      "key": "tomato",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 20
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

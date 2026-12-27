@@ -919,5 +919,47 @@
     ],
     "vegan": false,
     "vegetarian": false
+  },
+  {
+    "key": "buckwheat",
+    "fineliId": 161,
+    "names": {
+      "fi": "Tattarisuurimot",
+      "sv": "Bovete, hela korn",
+      "en": "Buckwheat groats"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "pumpkin-seeds",
+    "fineliId": 31211,
+    "names": {
+      "fi": "Kurpitsansiemenet",
+      "sv": "Pumpafrön",
+      "en": "Pumpkin seeds"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "broad-bean-groats",
+    "fineliId": 34743,
+    "names": {
+      "fi": "Härkäpapurouhe",
+      "sv": "Bondbönskross",
+      "en": "Broad bean groats, dried"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
   }
 ]

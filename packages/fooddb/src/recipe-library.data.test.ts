@@ -12,11 +12,7 @@ test("data/recipes holds the v1 library", () => {
 
 /** Gaps still open; each commit of #57 removes the ones it fills. */
 const KNOWN_GAPS = [
-  "breakfast: 0 vegan recipes without gluten; needs 3",
-  "breakfast: 0 vegan recipes without soy; needs 3",
-  "breakfast: 0 vegetarian recipes without gluten; needs 3",
-  "breakfast: 2 vegetarian recipes without soy; needs 3",
-  "breakfast: 0 omnivore recipes without gluten; needs 3",
+  "breakfast: 1 vegan recipes without soy; needs 3",
   "lunch: 2 vegan recipes without soy; needs 3",
   "dinner: 2 vegan recipes without soy; needs 3",
 ];

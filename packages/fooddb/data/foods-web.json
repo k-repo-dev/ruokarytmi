@@ -285,6 +285,62 @@
       ]
     },
     {
+      "id": 161,
+      "names": {
+        "fi": "JAUHO, TATTARISUURIMO TAI -JAUHO",
+        "sv": "MJÖL, BOVETEGRYN/-MJÖL",
+        "en": "FLOUR, BUCKWHEAT, WHOLE OR CRUSHED GRAINS"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "RAW",
+      "per100g": {
+        "kcal": 323.4,
+        "proteinG": 13,
+        "fatG": 2,
+        "carbG": 60.45,
+        "fibreG": 5.8,
+        "sugarG": 0.45,
+        "saltG": 0.01,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 75
+        },
+        {
+          "unit": "PORTL",
+          "grams": 35
+        },
+        {
+          "unit": "PORTM",
+          "grams": 25
+        },
+        {
+          "unit": "PORTS",
+          "grams": 15
+        },
+        {
+          "unit": "RKL",
+          "grams": 11
+        }
+      ],
+      "specdiet": [
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
       "id": 300,
       "names": {
         "fi": "PORKKANA",
@@ -2642,6 +2698,65 @@
       ]
     },
     {
+      "id": 31211,
+      "names": {
+        "fi": "KURPITSANSIEMEN",
+        "sv": "PUMPAFRÖN",
+        "en": "PUMPKIN SEED"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "DRIE",
+      "per100g": {
+        "kcal": 595.92,
+        "proteinG": 35.1,
+        "fatG": 48,
+        "carbG": 2.88,
+        "fibreG": 6,
+        "sugarG": 1.41,
+        "saltG": 0.05,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 70
+        },
+        {
+          "unit": "PORTL",
+          "grams": 30
+        },
+        {
+          "unit": "PORTM",
+          "grams": 15
+        },
+        {
+          "unit": "PORTS",
+          "grams": 5
+        },
+        {
+          "unit": "RKL",
+          "grams": 10.5
+        },
+        {
+          "unit": "TL",
+          "grams": 3.5
+        }
+      ],
+      "specdiet": [
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
       "id": 31218,
       "names": {
         "fi": "KIKHERNE, KUIVATTU",
@@ -3008,6 +3123,56 @@
         "MILKFREE",
         "SALTFREE",
         "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 34743,
+      "names": {
+        "fi": "PAPU, HÄRKÄPAPU, KUIVATTU, HÄRKÄPAPUROUHE",
+        "sv": "BONDBÖNOR, TORR, BONDBÖNSKROSS",
+        "en": "BEAN, BROAD BEAN, FAVA BEAN, DRY, BROAD BEAN GROATS"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "DRIE",
+      "per100g": {
+        "kcal": 327.7,
+        "proteinG": 28.53,
+        "fatG": 1.94,
+        "carbG": 42.24,
+        "fibreG": 13.55,
+        "sugarG": 5.27,
+        "saltG": 0.02,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 45
+        },
+        {
+          "unit": "PORTM",
+          "grams": 37.5
+        },
+        {
+          "unit": "PORTS",
+          "grams": 30
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "SUCSFREE",
         "UNSWEET",
         "VEGAN"
       ]
