@@ -1,5 +1,6 @@
-import type { Exclusions, GenerateRecipeRequest } from "@ruokarytmi/core";
+import type { Exclusions, GenerateRecipeRequest, Recipe } from "@ruokarytmi/core";
 import type { Ingredient } from "@ruokarytmi/fooddb";
+import type { TranslationLang } from "./generator";
 
 export interface Prompt {
   system: string;
@@ -41,6 +42,31 @@ export function buildPrompt(req: GenerateRecipeRequest, catalog: Ingredient[]): 
       `Never use or mention: ${allergens.length > 0 ? allergens.join(", ") : "nothing excluded"}`,
       "Ingredients (key | name | role):",
       ...list,
+    ].join("\n"),
+  };
+}
+
+const LANGUAGE: Record<TranslationLang, string> = { fi: "Finnish", sv: "Swedish" };
+
+/** The prompt that translates a recipe's title and steps; it holds only the recipe's text (R7). */
+export function buildTranslationPrompt(
+  recipe: Recipe,
+  lang: TranslationLang,
+  catalog: Ingredient[],
+): Prompt {
+  const keys = new Set(recipe.ingredients.map((i) => i.key));
+  const names = catalog
+    .filter((i) => keys.has(i.key))
+    .map((i) => `${i.names.en} = ${i.names[lang]}`);
+  return {
+    system: `You translate recipes from English to ${LANGUAGE[lang]}.
+Answer with one JSON object and nothing else: {"title": string, "steps": [string]}
+Keep the same number of steps in the same order. Write natural ${LANGUAGE[lang]} cooking instructions in the imperative. Add nothing and leave nothing out.`,
+    user: [
+      "Ingredient names:",
+      ...names,
+      "Recipe:",
+      JSON.stringify({ title: recipe.names.en, steps: recipe.steps.en }),
     ].join("\n"),
   };
 }

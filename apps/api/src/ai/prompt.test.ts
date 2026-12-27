@@ -1,7 +1,7 @@
 import type { GenerateRecipeRequest } from "@ruokarytmi/core";
-import { catalog } from "@ruokarytmi/fooddb";
+import { catalog, loadRecipeLibrary } from "@ruokarytmi/fooddb";
 import { describe, expect, test } from "vitest";
-import { buildPrompt, usableIngredients } from "./prompt";
+import { buildPrompt, buildTranslationPrompt, usableIngredients } from "./prompt";
 
 const request: GenerateRecipeRequest = {
   slot: "dinner",
@@ -53,4 +53,18 @@ describe("buildPrompt", () => {
     const other = { ...request, slot: "snack" as const, lang: "sv" as const };
     expect(buildPrompt(other, catalog).system).toBe(buildPrompt(request, catalog).system);
   });
+});
+
+test("buildTranslationPrompt: the language, the ingredients' names and the English text", () => {
+  const recipe = loadRecipeLibrary().find((r) => r.id === "banana-almonds");
+  if (!recipe) throw new Error("no recipe");
+  const { system, user } = buildTranslationPrompt(recipe, "sv", catalog);
+  expect(system).toContain("from English to Swedish");
+  expect(user.split("\n")).toEqual([
+    "Ingredient names:",
+    "Banana = Banan",
+    "Almonds = Mandlar",
+    "Recipe:",
+    JSON.stringify({ title: recipe.names.en, steps: recipe.steps.en }),
+  ]);
 });
