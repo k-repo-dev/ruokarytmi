@@ -99,7 +99,7 @@ describe("validateDraft", () => {
       withIngredients(["white-rice", 50], ["white-rice", 60]),
       "invalid_recipe",
     ],
-    ["no protein or carb to scale", withIngredients(["tomato", 100]), "invalid_recipe"],
+    ["no protein or carb to scale", withIngredients(["tomato", 100]), "no_main_ingredient"],
   ])("rejects %s", (_, raw, reason) => {
     expect(validate(raw)).toEqual({ ok: false, reason });
   });
@@ -156,6 +156,53 @@ describe("validateDraft", () => {
       const kcal = rice.baseG * nutritionLookup("white-rice").kcalPerG;
       expect(Math.abs(kcal - target)).toBeLessThan(10);
     }
+  });
+
+  test.each<[string, [string, number][]]>([
+    [
+      "broccoli and spinach",
+      [
+        ["broccoli", 200],
+        ["spinach", 100],
+      ],
+    ],
+    [
+      "vegetables and oil",
+      [
+        ["broccoli", 200],
+        ["rapeseed-oil", 20],
+      ],
+    ],
+    [
+      "eggs, which are whole pieces, and vegetables",
+      [
+        ["eggs", 106],
+        ["spinach", 100],
+      ],
+    ],
+  ])("rejects a draft with no protein or carb ingredient: %s", (_, ingredients) => {
+    const refused = { ok: false, reason: "no_main_ingredient" };
+    expect(validate(withIngredients(...ingredients))).toEqual(refused);
+  });
+
+  test("rejects a recipe with over 500 g of one ingredient after scaling", () => {
+    const refused = { ok: false, reason: "portion_too_large" };
+    const berries = withIngredients(["blueberries", 150], ["honey", 10], ["rapeseed-oil", 5]);
+    expect(validate(berries)).toEqual(refused);
+    expect(validate(berries, { slot: "snack" }).ok).toBe(true);
+  });
+
+  test("the 500 g limit is on the scaled amount, not the model's, and just under it is fine", () => {
+    const kcalPerG = (key: string) => nutritionLookup(key).kcalPerG;
+    /** Broccoli that scales to `g` grams, with rice for the rest of the 600 kcal, in half amounts. */
+    const broccoli = (g: number) =>
+      withIngredients(
+        ["broccoli", g / 2],
+        ["white-rice", (600 - g * kcalPerG("broccoli")) / kcalPerG("white-rice") / 2],
+      );
+    expect(validate(broccoli(499.9)).ok).toBe(true);
+    expect(validate(broccoli(501))).toEqual({ ok: false, reason: "portion_too_large" });
+    expect(validate(withIngredients(["white-rice", 900])).ok).toBe(true);
   });
 
   test("still rejects a recipe outside the kcal bounds: a snack whose one egg can't shrink", () => {

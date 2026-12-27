@@ -45,6 +45,9 @@ const TARGET_KCAL: Record<MealSlot, number> = {
   snack: 250,
 };
 
+/** A larger base amount of one ingredient means the draft had too little energy to scale. */
+const MAX_BASE_G = 500;
+
 const STEP_G = 5;
 const round5 = (g: number) => Math.round(g / STEP_G) * STEP_G;
 
@@ -78,8 +81,8 @@ export type DraftResult = { ok: true; recipe: Recipe } | { ok: false; reason: st
 
 /**
  * Checks an AI draft and makes it a recipe (R5). The answer needs the right shape, only allowed
- * keys, and an amount for all but the to-taste ones. Then one factor scales every amount to the
- * slot's target kcal, code sets ranges of ±50% rounded to 5 g, and the catalog gives the roles.
+ * keys, an amount for all but the to-taste ones, and a protein or carb ingredient. Then one factor
+ * scales every amount to the slot's target kcal, to at most 500 g each, code sets ranges of ±50% rounded to 5 g, and the catalog gives the roles.
  * The result may break no exclusion by its ingredients' tags or in its text (R9), and must fit
  * the library's kcal bounds (#15). The text is English in all three languages until translated.
  */
@@ -103,12 +106,17 @@ export function validateDraft(
     amounts.push({ ing, baseG });
   }
 
+  if (!amounts.some(({ ing }) => ing.role === "protein" || ing.role === "carb")) {
+    return { ok: false, reason: "no_main_ingredient" };
+  }
+
   // The model picks the proportions; code sets the portion size (D14).
-  const kcal = amounts
-    .filter(({ ing }) => ing.role !== "toTaste")
-    .reduce((sum, { ing, baseG }) => sum + baseG * lookup(ing.key).kcalPerG, 0);
-  if (kcal === 0) return { ok: false, reason: "kcal_range" };
+  const measured = amounts.filter(({ ing }) => ing.role !== "toTaste");
+  const kcal = measured.reduce((sum, { ing, baseG }) => sum + baseG * lookup(ing.key).kcalPerG, 0);
   const factor = TARGET_KCAL[req.slot] / kcal;
+  if (measured.some(({ baseG }) => baseG * factor > MAX_BASE_G)) {
+    return { ok: false, reason: "portion_too_large" };
+  }
   const lines = amounts.map(({ ing, baseG }) => recipeLine(ing, baseG * factor, lookup));
 
   const recipe: Recipe = {

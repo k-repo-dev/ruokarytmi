@@ -255,6 +255,9 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - AI recipes (#25): before the ranges, one factor scales every amount but the to-taste ones, so the
     base portion is 600 kcal (breakfast, lunch, dinner) or 250 kcal (snack). The model gives only
     proportions; the prompt never mentions kcal (D14).
+  - AI recipes (#25): a draft needs a `protein` or `carb` ingredient (honey counts, eggs don't), else
+    `no_main_ingredient`; over 500 g of one ingredient after scaling, before rounding, is
+    `portion_too_large`.
   - AI recipes (#25): code sets every range: base to 5 g (at least 5), ±50% rounded to 5 g; the role
     is the catalog's `role`. Eggs (`pieces`) become whole pieces: base 2 → `[1, 2, 3]`.
   - AI recipes (#25): the text scan matches whole words from `allergen-words.json` (`*` = any
