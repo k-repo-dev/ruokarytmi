@@ -467,7 +467,7 @@
       "title": "Ei vielä tallennettuja reseptejä",
       "text": "Tänään-sivulla tallentamasi reseptit näkyvät täällä."
     },
-    "intro": "Tallennetut reseptit ovat sinulle selattavaksi. Ne eivät vielä vaikuta suunnitelmien tekoon.",
+    "intro": "Voit selata tallentamiasi reseptejä täällä. Ne eivät vielä vaikuta suunnitelmien tekoon.",
     "back": "Kaikki tallennetut reseptit",
     "missing": "Tätä reseptiä ei ole tallennettu.",
     "base": "Perusmäärät: {{kcal}} kcal, {{protein}} g proteiinia. Suunnitelma sovittaa ne tavoitteisiisi.",
@@ -485,7 +485,7 @@
   "settings": {
     "save": "Tallenna",
     "saved": "Tallennettu.",
-    "replans": "Muutoksen tallentaminen suunnittelee uudelleen päivät {{range}}.",
+    "replans": "Kun tallennat muutoksen, päivät {{range}} suunnitellaan uudelleen.",
     "noPlan": "Seuraava suunnitelmasi käyttää muutosta.",
     "profile": {
       "title": "Profiili"
@@ -536,7 +536,7 @@
     "macros": {
       "title": "Proteiini, rasva ja hiilihydraatit",
       "protein": "Proteiini: {{deficit}} g painokiloa kohti painoa pudottaessa, {{maintenance}} g/kg ylläpidossa ja {{surplus}} g/kg painoa nostaessa.",
-      "bmi": "Jos painoindeksisi on vähintään 30, käytetään pituutesi painoa painoindeksillä 25.",
+      "bmi": "Jos painoindeksisi on vähintään 30, proteiini lasketaan painosta, joka vastaa pituudellasi painoindeksiä 25.",
       "fat": "Rasva: 25 % energiasta, mutta vähintään {{min}} g/kg.",
       "carbs": "Hiilihydraatit: loput energiasta.",
       "energy": "Proteiinissa ja hiilihydraateissa on 4 kcal grammaa kohti, rasvassa 9. Määrät pyöristetään kokonaisiin grammoihin."

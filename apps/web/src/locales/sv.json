@@ -474,7 +474,7 @@
     "steps": "Steg",
     "labels": "Märkningar",
     "contains": "Innehåller: {{allergens}}",
-    "containsNone": "Inget av EU:s 14 allergener i ingredienserna",
+    "containsNone": "Ingen av EU:s 14 allergener i ingredienserna",
     "vegan": "Vegansk",
     "vegetarian": "Vegetarisk",
     "remove": "Ta bort",
@@ -536,7 +536,7 @@
     "macros": {
       "title": "Protein, fett och kolhydrater",
       "protein": "Protein: {{deficit}} g per kilo kroppsvikt när du går ner, {{maintenance}} g/kg vid underhåll och {{surplus}} g/kg när du går upp.",
-      "bmi": "Om ditt BMI är 30 eller mer används i stället vikten vid BMI 25 för din längd.",
+      "bmi": "Om ditt BMI är 30 eller mer räknas proteinet på den vikt som ger BMI 25 för din längd.",
       "fat": "Fett: 25 % av energin, men minst {{min}} g/kg.",
       "carbs": "Kolhydrater: resten av energin.",
       "energy": "Protein och kolhydrater räknas som 4 kcal per gram, fett som 9. Mängderna avrundas till hela gram."

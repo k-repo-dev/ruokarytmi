@@ -536,7 +536,7 @@
     "macros": {
       "title": "Protein, fat and carbs",
       "protein": "Protein: {{deficit}} g per kg of body weight when losing, {{maintenance}} g/kg at maintenance and {{surplus}} g/kg when gaining.",
-      "bmi": "If your BMI is 30 or more, the weight at BMI 25 for your height is used instead.",
+      "bmi": "If your BMI is 30 or more, protein is calculated from the weight that gives BMI 25 at your height.",
       "fat": "Fat: 25% of the energy, but at least {{min}} g/kg.",
       "carbs": "Carbs: the rest of the energy.",
       "energy": "Protein and carbs count as 4 kcal per gram, fat as 9. Amounts are rounded to whole grams."
