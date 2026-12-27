@@ -1,0 +1,58 @@
+{
+  "id": "oat-porridge-pumpkin-seeds",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Kaurapuuro marjoilla ja kurpitsansiemenillä",
+    "sv": "Havregrynsgröt med bär och pumpafrön",
+    "en": "Oat porridge with berries and pumpkin seeds"
+  },
+  "steps": {
+    "fi": [
+      "Kiehauta kaurahiutaleet vedessä (noin 5 dl vettä 100 g hiutaleita kohden) ja keitä 3–5 minuuttia sekoittaen. Mausta suolalla.",
+      "Lisää pinnalle marjat ja kurpitsansiemenet."
+    ],
+    "sv": [
+      "Koka upp havregrynen i vatten (cirka 5 dl vatten per 100 g gryn) och låt sjuda i 3–5 minuter under omrörning. Smaksätt med salt.",
+      "Toppa med bären och pumpafröna."
+    ],
+    "en": [
+      "Bring the oat flakes to a boil in water (about 5 dl of water per 100 g of flakes) and simmer for 3–5 minutes, stirring. Season with salt.",
+      "Top with the berries and pumpkin seeds."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "oat-flakes",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 70,
+      "maxG": 150
+    },
+    {
+      "key": "blueberries",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "pumpkin-seeds",
+      "role": "fat",
+      "minG": 10,
+      "baseG": 25,
+      "maxG": 60
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

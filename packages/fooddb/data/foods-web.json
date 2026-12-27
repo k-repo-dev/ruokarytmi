@@ -2970,6 +2970,59 @@
       ]
     },
     {
+      "id": 34229,
+      "names": {
+        "fi": "HERNE, VIHREÄ, PAKASTE",
+        "sv": "ÄRTER, GRÖNA, DJUPFRYSTA",
+        "en": "PEA, GREEN, FROZEN"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "FROZ",
+      "per100g": {
+        "kcal": 72.5,
+        "proteinG": 5.06,
+        "fatG": 0.86,
+        "carbG": 9.36,
+        "fibreG": 3.1,
+        "sugarG": 5.67,
+        "saltG": 0.02,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 60
+        },
+        {
+          "unit": "PORTL",
+          "grams": 65
+        },
+        {
+          "unit": "PORTM",
+          "grams": 45
+        },
+        {
+          "unit": "PORTS",
+          "grams": 25
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "GLUTFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "NAGLUFRE",
+        "SALTFREE",
+        "SOYAFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
       "id": 34255,
       "names": {
         "fi": "LOHI, FILEE, KASVATETTU",
@@ -3173,6 +3226,105 @@
         "SALTFREE",
         "SOYAFREE",
         "SUCSFREE",
+        "UNSWEET",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 34893,
+      "names": {
+        "fi": "HÄRKIS, HÄRKÄPAPUVALMISTE",
+        "sv": "HÄRKIS, BONDBÖNPRODUKT",
+        "en": "HÄRKIS, BROAD BEAN PRODUCT"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 209.56,
+        "proteinG": 17,
+        "fatG": 9.02,
+        "carbG": 13.08,
+        "fibreG": 4.01,
+        "sugarG": 1.81,
+        "saltG": 1.48,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "DL",
+          "grams": 55
+        },
+        {
+          "unit": "PORTL",
+          "grams": 90
+        },
+        {
+          "unit": "PORTM",
+          "grams": 75
+        },
+        {
+          "unit": "PORTS",
+          "grams": 60
+        },
+        {
+          "unit": "RKL",
+          "grams": 9
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "SOYAFREE",
+        "VEGAN"
+      ]
+    },
+    {
+      "id": 34909,
+      "names": {
+        "fi": "NYHTÖKAURA, MAUSTAMATON, NUDE",
+        "sv": "PULLED HAVRE",
+        "en": "PULLED OATS"
+      },
+      "type": "FOOD",
+      "ediblePct": 100,
+      "process": "IND",
+      "per100g": {
+        "kcal": 199.4,
+        "proteinG": 30,
+        "fatG": 4.4,
+        "carbG": 8.1,
+        "fibreG": 3.7,
+        "sugarG": 1.2,
+        "saltG": 1.22,
+        "alcoholG": 0
+      },
+      "measures": [
+        {
+          "unit": "PORTL",
+          "grams": 200
+        },
+        {
+          "unit": "PORTM",
+          "grams": 100
+        },
+        {
+          "unit": "PORTS",
+          "grams": 60
+        }
+      ],
+      "specdiet": [
+        "CHOLFREE",
+        "EGGFREE",
+        "LACOVEGE",
+        "LACSFREE",
+        "LACVEGE",
+        "MILKFREE",
+        "SOYAFREE",
         "UNSWEET",
         "VEGAN"
       ]

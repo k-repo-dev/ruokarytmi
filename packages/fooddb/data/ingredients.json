@@ -961,5 +961,51 @@
     "allergens": [],
     "vegan": true,
     "vegetarian": true
+  },
+  {
+    "key": "pulled-oats",
+    "fineliId": 34909,
+    "names": {
+      "fi": "Nyhtökaura, maustamaton",
+      "sv": "Pulled oats, naturell",
+      "en": "Pulled oats, plain"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [
+      "gluten"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "harkis",
+    "fineliId": 34893,
+    "names": {
+      "fi": "Härkis, härkäpapuvalmiste",
+      "sv": "Härkis, bondbönsprodukt",
+      "en": "Härkis (broad bean mince)"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [
+      "gluten"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "frozen-peas",
+    "fineliId": 34229,
+    "names": {
+      "fi": "Herneet, pakaste",
+      "sv": "Ärter, frysta",
+      "en": "Peas, frozen"
+    },
+    "section": "frozen",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
   }
 ]

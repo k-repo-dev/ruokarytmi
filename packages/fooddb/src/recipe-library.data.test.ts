@@ -10,14 +10,6 @@ test("data/recipes holds the v1 library", () => {
   expect(library.length).toBeGreaterThanOrEqual(30);
 });
 
-/** Gaps still open; each commit of #57 removes the ones it fills. */
-const KNOWN_GAPS = [
-  "breakfast: 1 vegan recipes without soy; needs 3",
-  "lunch: 2 vegan recipes without soy; needs 3",
-  "dinner: 2 vegan recipes without soy; needs 3",
-];
-
 test("the library passes the lint: catalog keys, 5 g ranges, kcal ranges and coverage (R2)", () => {
-  const issues = lintRecipes(library, (k) => keys.has(k), lookup);
-  expect(issues.map((i) => `${i.id}: ${i.message}`)).toEqual(KNOWN_GAPS);
+  expect(lintRecipes(library, (k) => keys.has(k), lookup)).toEqual([]);
 });
