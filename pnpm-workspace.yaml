@@ -4,3 +4,6 @@ packages:
 
 allowBuilds:
   esbuild: false
+
+minimumReleaseAgeExclude:
+  - "@fontsource/nunito@6.0.0"
