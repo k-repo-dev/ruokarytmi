@@ -1,0 +1,76 @@
+{
+  "id": "pulled-oats-rye",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Nyhtökauraa ruisleivällä",
+    "sv": "Pulled oats på rågbröd",
+    "en": "Pulled oats on rye bread"
+  },
+  "steps": {
+    "fi": [
+      "Paista nyhtökauraa öljyssä 5 minuuttia ja mausta suolalla ja pippurilla.",
+      "Tarjoa ruisleivän päällä tomaatti- ja kurkkuviipaleiden kanssa."
+    ],
+    "sv": [
+      "Stek pulled oats i oljan i 5 minuter och smaksätt med salt och peppar.",
+      "Servera på rågbrödet med skivad tomat och gurka."
+    ],
+    "en": [
+      "Fry the pulled oats in the oil for 5 minutes and season with salt and pepper.",
+      "Serve on the rye bread with sliced tomato and cucumber."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "pulled-oats",
+      "role": "protein",
+      "minG": 50,
+      "baseG": 120,
+      "maxG": 250
+    },
+    {
+      "key": "rye-bread",
+      "role": "carb",
+      "minG": 40,
+      "baseG": 90,
+      "maxG": 220
+    },
+    {
+      "key": "tomato",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "cucumber",
+      "role": "fixed",
+      "minG": 25,
+      "baseG": 50,
+      "maxG": 100
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 15
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

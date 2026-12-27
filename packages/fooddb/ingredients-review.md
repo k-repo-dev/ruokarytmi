@@ -27,3 +27,7 @@ Check each one by hand against the product.
 - not tagged soy, but THL does not flag SOYAFREE
 - tagged vegan; THL has no diet flags for this food
 - tagged vegetarian; THL has no diet flags for this food
+
+## pumpkin-seeds (Fineli 31211, PUMPKIN SEED)
+
+- not tagged eggs, but THL does not flag EGGFREE

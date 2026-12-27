@@ -1,9 +1,11 @@
+import type { Exclusions } from "@ruokarytmi/core";
 import { expect, test } from "vitest";
 import {
   caseTargets,
   GATE_CASES,
   GATE_MIN_ON_TARGET,
   onTargetShare,
+  runExclusionGate,
   runQualityGate,
 } from "./quality-gate";
 import { loadRecipeLibrary } from "./recipe-library";
@@ -27,3 +29,18 @@ test("planner quality gate: cases A–F × 3 diets × 5 seeds, ≥ 90% of days o
     `on target ${(share * 100).toFixed(1)}%; weeks with misses:\n${failing.join("\n")}`,
   ).toBeGreaterThanOrEqual(GATE_MIN_ON_TARGET);
 }, 60_000);
+
+test.each<[string, Exclusions]>([
+  ["everything without gluten", { diet: "omnivore", allergens: ["gluten"] }],
+  ["vegan without soy", { diet: "vegan", allergens: ["soy"] }],
+])(
+  "planner quality gate: case A × 5 seeds, enough days on target: %s",
+  (_, exclusions) => {
+    const row = runExclusionGate(exclusions, loadRecipeLibrary(), lookup);
+    expect(
+      onTargetShare([row]),
+      `on-target days: ${row.onTarget.join(" ")}`,
+    ).toBeGreaterThanOrEqual(GATE_MIN_ON_TARGET);
+  },
+  60_000,
+);

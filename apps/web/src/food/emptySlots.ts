@@ -3,6 +3,7 @@ import {
   eligibleRecipes,
   type Exclusions,
   type MealSlot,
+  type Recipe,
   type WeekPlan,
 } from "@ruokarytmi/core";
 import { nutritionLookup } from "@ruokarytmi/fooddb";
@@ -17,8 +18,12 @@ export function emptySlotsOn(plan: WeekPlan, day: DayPlan): MealSlot[] {
  * The slots a plan with these choices would leave empty, before there is one: the planner's
  * eligibility check on the recipes it picks from. Each slot once, as in `WeekPlan.emptySlots`.
  */
-export function slotsWithoutRecipe(slots: MealSlot[], exclusions: Exclusions): MealSlot[] {
+export function slotsWithoutRecipe(
+  slots: MealSlot[],
+  exclusions: Exclusions,
+  recipes: Recipe[] = libraryRecipes(),
+): MealSlot[] {
   return [...new Set(slots)].filter(
-    (slot) => eligibleRecipes(libraryRecipes(), slot, exclusions, nutritionLookup).length === 0,
+    (slot) => eligibleRecipes(recipes, slot, exclusions, nutritionLookup).length === 0,
   );
 }

@@ -1,0 +1,70 @@
+{
+  "id": "pulled-oats-potatoes-broccoli",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Nyhtökauraa, perunoita ja parsakaalia",
+    "sv": "Pulled oats med potatis och broccoli",
+    "en": "Pulled oats with potatoes and broccoli"
+  },
+  "steps": {
+    "fi": [
+      "Keitä perunat kypsiksi, noin 20 minuuttia. Lisää parsakaali viimeisten 4 minuutin ajaksi ja valuta.",
+      "Paista nyhtökauraa öljyssä 5 minuuttia ja mausta suolalla ja pippurilla. Tarjoa perunoiden ja parsakaalin kanssa."
+    ],
+    "sv": [
+      "Koka potatisen mjuk, cirka 20 minuter. Tillsätt broccolin de sista 4 minuterna och låt rinna av.",
+      "Stek pulled oats i oljan i 5 minuter och smaksätt med salt och peppar. Servera med potatisen och broccolin."
+    ],
+    "en": [
+      "Boil the potatoes until tender, about 20 minutes. Add the broccoli for the last 4 minutes and drain.",
+      "Fry the pulled oats in the oil for 5 minutes and season with salt and pepper. Serve with the potatoes and broccoli."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "pulled-oats",
+      "role": "protein",
+      "minG": 60,
+      "baseG": 130,
+      "maxG": 280
+    },
+    {
+      "key": "potatoes",
+      "role": "carb",
+      "minG": 100,
+      "baseG": 250,
+      "maxG": 900
+    },
+    {
+      "key": "broccoli",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 200
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 30
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

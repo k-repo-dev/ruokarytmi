@@ -1,0 +1,84 @@
+{
+  "id": "pulled-oats-pasta",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Nyhtökaura-tomaattipasta",
+    "sv": "Pasta med pulled oats och tomat",
+    "en": "Pasta with pulled oats and tomato"
+  },
+  "steps": {
+    "fi": [
+      "Keitä pasta pakkauksen ohjeen mukaan.",
+      "Paista hienonnettua sipulia, valkosipulia ja nyhtökauraa öljyssä 5 minuuttia.",
+      "Lisää tomaattimurska ja hauduta 10 minuuttia. Mausta suolalla ja pippurilla ja tarjoa pastan kanssa."
+    ],
+    "sv": [
+      "Koka pastan enligt förpackningen.",
+      "Stek hackad lök, vitlök och pulled oats i oljan i 5 minuter.",
+      "Tillsätt krossade tomater och låt sjuda i 10 minuter. Smaksätt med salt och peppar och servera med pastan."
+    ],
+    "en": [
+      "Cook the pasta as the package says.",
+      "Fry the chopped onion, garlic and pulled oats in the oil for 5 minutes.",
+      "Add the crushed tomatoes and simmer for 10 minutes. Season with salt and pepper and serve with the pasta."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "pulled-oats",
+      "role": "protein",
+      "minG": 60,
+      "baseG": 130,
+      "maxG": 280
+    },
+    {
+      "key": "wholegrain-pasta",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 70,
+      "maxG": 200
+    },
+    {
+      "key": "crushed-tomatoes",
+      "role": "fixed",
+      "minG": 100,
+      "baseG": 200,
+      "maxG": 300
+    },
+    {
+      "key": "onion",
+      "role": "fixed",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 100
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 25
+    },
+    {
+      "key": "garlic",
+      "role": "toTaste"
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

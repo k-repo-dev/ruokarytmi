@@ -159,6 +159,10 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     ranged minimum (smallest piece option) and every maximum.
   - Library (#15): a range passes if it holds a multiple of 5 g or is one whole number (12–12).
     The quality gate uses 4 slots, default protein, case D at maintenance (1,120 kcal).
+  - Library (#57): each diet keeps at least 3 recipes per slot with any one allergen left out (lint
+    rule `allergen-coverage`). Case A without gluten, and vegan without soy, must each be on target
+    on ≥ 90% of days. The library fills every slot for any choice, so the empty-slots notice (#53)
+    only shows for a plan already stored with an empty slot.
   - Catalog (#15): a Fineli food under 100% edible needs `nutrientBasis`; `asWeighed` divides
     its nutrients by the edible share (banana, eggs, apple, orange, pear, dates); potatoes are
     `edible`. A fully edible food may not have one.

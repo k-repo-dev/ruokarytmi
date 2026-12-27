@@ -1,0 +1,68 @@
+{
+  "id": "buckwheat-porridge-berries",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Tattaripuuro soijajuomalla ja marjoilla",
+    "sv": "Bovetegröt med sojadryck och bär",
+    "en": "Buckwheat porridge with soy drink and berries"
+  },
+  "steps": {
+    "fi": [
+      "Huuhtele tattarisuurimot kuumalla vedellä. Kuumenna ne soijajuoman kanssa kiehuvaksi ja hauduta miedolla lämmöllä noin 15 minuuttia välillä sekoittaen. Lisää tarvittaessa vettä.",
+      "Sekoita joukkoon soijaproteiini ja lisää pinnalle marjat ja auringonkukansiemenet."
+    ],
+    "sv": [
+      "Skölj bovetet i hett vatten. Koka upp det med sojadrycken och låt sjuda på svag värme i cirka 15 minuter, rör då och då. Tillsätt vatten vid behov.",
+      "Rör ner sojaproteinet och toppa med bären och solrosfröna."
+    ],
+    "en": [
+      "Rinse the buckwheat with hot water. Bring it to a boil with the soy drink and simmer on low heat for about 15 minutes, stirring now and then. Add water if needed.",
+      "Stir in the soy protein and top with the berries and sunflower seeds."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "buckwheat",
+      "role": "carb",
+      "minG": 30,
+      "baseG": 60,
+      "maxG": 150
+    },
+    {
+      "key": "soy-drink",
+      "role": "protein",
+      "minG": 150,
+      "baseG": 250,
+      "maxG": 400
+    },
+    {
+      "key": "soy-protein",
+      "role": "protein",
+      "minG": 0,
+      "baseG": 15,
+      "maxG": 40
+    },
+    {
+      "key": "blueberries",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "sunflower-seeds",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 25
+    }
+  ],
+  "source": "library"
+}

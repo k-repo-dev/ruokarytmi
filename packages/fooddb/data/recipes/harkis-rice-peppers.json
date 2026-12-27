@@ -1,0 +1,80 @@
+{
+  "id": "harkis-rice-peppers",
+  "slots": [
+    "lunch",
+    "dinner"
+  ],
+  "names": {
+    "fi": "Härkis-paprikapannu ja riisi",
+    "sv": "Härkis- och paprikapanna med ris",
+    "en": "Härkis and bell pepper stir-fry with rice"
+  },
+  "steps": {
+    "fi": [
+      "Keitä riisi pakkauksen ohjeen mukaan.",
+      "Paista paprikasuikaleita öljyssä 3 minuuttia. Lisää Härkis ja herneet ja paista vielä 5 minuuttia.",
+      "Mausta suolalla ja pippurilla ja tarjoa riisin kanssa."
+    ],
+    "sv": [
+      "Koka riset enligt förpackningen.",
+      "Stek strimlad paprika i oljan i 3 minuter. Tillsätt Härkis och ärterna och stek i 5 minuter till.",
+      "Smaksätt med salt och peppar och servera med riset."
+    ],
+    "en": [
+      "Cook the rice as the package says.",
+      "Fry the sliced bell pepper in the oil for 3 minutes. Add the Härkis and peas and fry for 5 more minutes.",
+      "Season with salt and pepper and serve with the rice."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "harkis",
+      "role": "protein",
+      "minG": 80,
+      "baseG": 150,
+      "maxG": 300
+    },
+    {
+      "key": "white-rice",
+      "role": "carb",
+      "minG": 20,
+      "baseG": 60,
+      "maxG": 220
+    },
+    {
+      "key": "bell-pepper",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "frozen-peas",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 200
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 20
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

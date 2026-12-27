@@ -1,0 +1,79 @@
+{
+  "id": "cottage-cheese-potato-hash",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Peruna-pinaattipannu ja raejuustoa",
+    "sv": "Potatis- och spenatpanna med keso",
+    "en": "Potato and spinach hash with cottage cheese"
+  },
+  "steps": {
+    "fi": [
+      "Kuutioi perunat ja paista niitä öljyssä 15 minuuttia välillä käännellen.",
+      "Lisää hienonnettu sipuli ja paista 5 minuuttia. Lisää pinaatti ja anna sen nuutua.",
+      "Mausta suolalla ja pippurilla ja tarjoa raejuuston kanssa."
+    ],
+    "sv": [
+      "Tärna potatisen och stek den i oljan i 15 minuter, vänd då och då.",
+      "Tillsätt hackad lök och stek i 5 minuter. Tillsätt spenaten och låt den sjunka ihop.",
+      "Smaksätt med salt och peppar och servera med keson."
+    ],
+    "en": [
+      "Dice the potatoes and fry them in the oil for 15 minutes, turning now and then.",
+      "Add the chopped onion and fry for 5 minutes. Add the spinach and let it wilt.",
+      "Season with salt and pepper and serve with the cottage cheese."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "cottage-cheese",
+      "role": "protein",
+      "minG": 100,
+      "baseG": 150,
+      "maxG": 350
+    },
+    {
+      "key": "potatoes",
+      "role": "carb",
+      "minG": 100,
+      "baseG": 250,
+      "maxG": 700
+    },
+    {
+      "key": "spinach",
+      "role": "fixed",
+      "minG": 25,
+      "baseG": 50,
+      "maxG": 100
+    },
+    {
+      "key": "onion",
+      "role": "fixed",
+      "minG": 20,
+      "baseG": 40,
+      "maxG": 80
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 20
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "quark-banana-pumpkin-seeds",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Rahkaa banaanin, marjojen ja kurpitsansiementen kera",
+    "sv": "Kvarg med banan, bär och pumpafrön",
+    "en": "Quark with banana, berries and pumpkin seeds"
+  },
+  "steps": {
+    "fi": [
+      "Lusikoi rahka kulhoon ja sekoita joukkoon hunaja.",
+      "Lisää pinnalle viipaloitu banaani, mustikat ja kurpitsansiemenet."
+    ],
+    "sv": [
+      "Lägg kvargen i en skål och rör ner honungen.",
+      "Toppa med skivad banan, blåbär och pumpafrön."
+    ],
+    "en": [
+      "Spoon the quark into a bowl and mix in the honey.",
+      "Top with the sliced banana, blueberries and pumpkin seeds."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "quark",
+      "role": "protein",
+      "minG": 150,
+      "baseG": 250,
+      "maxG": 450
+    },
+    {
+      "key": "banana",
+      "role": "carb",
+      "minG": 50,
+      "baseG": 120,
+      "maxG": 250
+    },
+    {
+      "key": "blueberries",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 100,
+      "maxG": 150
+    },
+    {
+      "key": "honey",
+      "role": "carb",
+      "minG": 0,
+      "baseG": 10,
+      "maxG": 25
+    },
+    {
+      "key": "pumpkin-seeds",
+      "role": "fat",
+      "minG": 5,
+      "baseG": 20,
+      "maxG": 50
+    }
+  ],
+  "source": "library"
+}

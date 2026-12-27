@@ -1,0 +1,79 @@
+{
+  "id": "tofu-potato-scramble",
+  "slots": [
+    "breakfast"
+  ],
+  "names": {
+    "fi": "Tofukokkeli perunoilla",
+    "sv": "Tofuröra med potatis",
+    "en": "Tofu scramble with potatoes"
+  },
+  "steps": {
+    "fi": [
+      "Kuutioi perunat ja paista niitä öljyssä 15 minuuttia välillä käännellen.",
+      "Murenna joukkoon tofu, lisää paprikakuutiot ja paista 5 minuuttia.",
+      "Lisää pinaatti ja anna sen nuutua. Mausta suolalla ja pippurilla."
+    ],
+    "sv": [
+      "Tärna potatisen och stek den i oljan i 15 minuter, vänd då och då.",
+      "Smula ner tofun, tillsätt tärnad paprika och stek i 5 minuter.",
+      "Tillsätt spenaten och låt den sjunka ihop. Smaksätt med salt och peppar."
+    ],
+    "en": [
+      "Dice the potatoes and fry them in the oil for 15 minutes, turning now and then.",
+      "Crumble in the tofu, add the diced bell pepper and fry for 5 minutes.",
+      "Add the spinach and let it wilt. Season with salt and pepper."
+    ]
+  },
+  "reviewed": {
+    "fi": false,
+    "sv": false,
+    "en": false
+  },
+  "ingredients": [
+    {
+      "key": "firm-tofu",
+      "role": "protein",
+      "minG": 75,
+      "baseG": 150,
+      "maxG": 300
+    },
+    {
+      "key": "potatoes",
+      "role": "carb",
+      "minG": 100,
+      "baseG": 250,
+      "maxG": 600
+    },
+    {
+      "key": "bell-pepper",
+      "role": "fixed",
+      "minG": 50,
+      "baseG": 75,
+      "maxG": 150
+    },
+    {
+      "key": "spinach",
+      "role": "fixed",
+      "minG": 25,
+      "baseG": 50,
+      "maxG": 100
+    },
+    {
+      "key": "rapeseed-oil",
+      "role": "fat",
+      "minG": 0,
+      "baseG": 5,
+      "maxG": 20
+    },
+    {
+      "key": "salt",
+      "role": "toTaste"
+    },
+    {
+      "key": "black-pepper",
+      "role": "toTaste"
+    }
+  ],
+  "source": "library"
+}

@@ -919,5 +919,93 @@
     ],
     "vegan": false,
     "vegetarian": false
+  },
+  {
+    "key": "buckwheat",
+    "fineliId": 161,
+    "names": {
+      "fi": "Tattarisuurimot",
+      "sv": "Bovete, hela korn",
+      "en": "Buckwheat groats"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "pumpkin-seeds",
+    "fineliId": 31211,
+    "names": {
+      "fi": "Kurpitsansiemenet",
+      "sv": "Pumpafrön",
+      "en": "Pumpkin seeds"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "broad-bean-groats",
+    "fineliId": 34743,
+    "names": {
+      "fi": "Härkäpapurouhe",
+      "sv": "Bondbönskross",
+      "en": "Broad bean groats, dried"
+    },
+    "section": "breadDry",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "pulled-oats",
+    "fineliId": 34909,
+    "names": {
+      "fi": "Nyhtökaura, maustamaton",
+      "sv": "Pulled oats, naturell",
+      "en": "Pulled oats, plain"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [
+      "gluten"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "harkis",
+    "fineliId": 34893,
+    "names": {
+      "fi": "Härkis, härkäpapuvalmiste",
+      "sv": "Härkis, bondbönsprodukt",
+      "en": "Härkis (broad bean mince)"
+    },
+    "section": "other",
+    "staple": false,
+    "allergens": [
+      "gluten"
+    ],
+    "vegan": true,
+    "vegetarian": true
+  },
+  {
+    "key": "frozen-peas",
+    "fineliId": 34229,
+    "names": {
+      "fi": "Herneet, pakaste",
+      "sv": "Ärter, frysta",
+      "en": "Peas, frozen"
+    },
+    "section": "frozen",
+    "staple": false,
+    "allergens": [],
+    "vegan": true,
+    "vegetarian": true
   }
 ]
