@@ -390,5 +390,31 @@
     "print": "Skriv ut",
     "share": "Dela",
     "copied": "Kopierat"
+  },
+  "progress": {
+    "kg": "{{value}} kg",
+    "weight": "Vikt",
+    "since": "följs sedan {{date}}",
+    "log": {
+      "label": "Dagens vikt",
+      "submit": "Spara vikt",
+      "done": "Sparat: {{kg}} kg i dag."
+    },
+    "list": {
+      "title": "Vägningar",
+      "edit": "Ändra",
+      "delete": "Radera",
+      "editDate": "Ändra {{date}}",
+      "deleteDate": "Radera {{date}}",
+      "all": "Visa alla {{count}}",
+      "editTitle": "Vikt {{date}}",
+      "save": "Spara",
+      "deleteTitle": "Radera den här vägningen?",
+      "deleteText": "{{date}}: {{kg}} kg"
+    },
+    "empty": {
+      "title": "Inga vägningar än",
+      "text": "Spara din vikt för att se hur den ändras. Väg dig på morgonen, efter toalettbesöket och före maten, minst 3 dagar i veckan."
+    }
   }
 }

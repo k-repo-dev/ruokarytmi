@@ -390,5 +390,31 @@
     "print": "Print",
     "share": "Share",
     "copied": "Copied"
+  },
+  "progress": {
+    "kg": "{{value}} kg",
+    "weight": "Weight",
+    "since": "tracking since {{date}}",
+    "log": {
+      "label": "Today’s weight",
+      "submit": "Log weight",
+      "done": "Saved: {{kg}} kg today."
+    },
+    "list": {
+      "title": "Weigh-ins",
+      "edit": "Edit",
+      "delete": "Delete",
+      "editDate": "Edit {{date}}",
+      "deleteDate": "Delete {{date}}",
+      "all": "Show all {{count}}",
+      "editTitle": "Weight on {{date}}",
+      "save": "Save",
+      "deleteTitle": "Delete this weigh-in?",
+      "deleteText": "{{date}}: {{kg}} kg"
+    },
+    "empty": {
+      "title": "No weigh-ins yet",
+      "text": "Log your weight to see how it changes. Weigh yourself in the morning, after the toilet and before eating, at least 3 days a week."
+    }
   }
 }

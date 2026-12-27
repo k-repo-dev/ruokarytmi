@@ -390,5 +390,31 @@
     "print": "Tulosta",
     "share": "Jaa",
     "copied": "Kopioitu"
+  },
+  "progress": {
+    "kg": "{{value}} kg",
+    "weight": "Paino",
+    "since": "seurattu {{date}} alkaen",
+    "log": {
+      "label": "Paino tänään",
+      "submit": "Tallenna paino",
+      "done": "Tallennettu: {{kg}} kg tänään."
+    },
+    "list": {
+      "title": "Punnitukset",
+      "edit": "Muokkaa",
+      "delete": "Poista",
+      "editDate": "Muokkaa {{date}}",
+      "deleteDate": "Poista {{date}}",
+      "all": "Näytä kaikki {{count}}",
+      "editTitle": "Paino {{date}}",
+      "save": "Tallenna",
+      "deleteTitle": "Poistetaanko tämä punnitus?",
+      "deleteText": "{{date}}: {{kg}} kg"
+    },
+    "empty": {
+      "title": "Ei vielä punnituksia",
+      "text": "Tallenna painosi, niin näet, miten se muuttuu. Punnitse itsesi aamulla vessakäynnin jälkeen ennen syömistä, vähintään 3 päivänä viikossa."
+    }
   }
 }
