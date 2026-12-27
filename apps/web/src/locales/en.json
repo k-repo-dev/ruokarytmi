@@ -547,5 +547,12 @@
       "macros": "Protein {{protein}} g, fat {{fat}} g, carbs {{carbs}} g"
     },
     "limits": "Not medical advice."
+  },
+  "emptySlots": {
+    "title": "No recipe fits your choices for: {{slots}}.",
+    "spread_one": "Its energy is spread over your other meals.",
+    "spread_other": "Their energy is spread over your other meals.",
+    "all": "The plan has no meals.",
+    "change": "Change your food settings"
   }
 }

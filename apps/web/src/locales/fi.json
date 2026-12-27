@@ -547,5 +547,12 @@
       "macros": "Proteiinia {{protein}} g, rasvaa {{fat}} g, hiilihydraatteja {{carbs}} g"
     },
     "limits": "Ei lääketieteellinen neuvo."
+  },
+  "emptySlots": {
+    "title": "Valintoihisi ei löydy sopivaa reseptiä: {{slots}}.",
+    "spread_one": "Aterian energia jaetaan muille aterioillesi.",
+    "spread_other": "Aterioiden energia jaetaan muille aterioillesi.",
+    "all": "Suunnitelmassa ei ole yhtään ateriaa.",
+    "change": "Muuta ruoka-asetuksia"
   }
 }

@@ -9,6 +9,7 @@ import {
 } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useRevalidator } from "react-router";
+import { EmptySlotsNotice } from "../food/EmptySlotsNotice";
 import { formatNumber } from "../format";
 import { planSevenDays, type TodayData } from "../today/data";
 import { type SettingsRecord, storage } from "../storage";
@@ -204,6 +205,12 @@ export function Week() {
           {t("data.failed")}
         </p>
       )}
+
+      <EmptySlotsNotice
+        slots={record.plan.emptySlots}
+        all={days.every((d) => d.meals.length === 0)}
+        link
+      />
 
       <div className="hidden flex-col gap-2.5 lg:flex">
         {days.map((day) => (
