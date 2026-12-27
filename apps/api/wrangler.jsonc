@@ -2,4 +2,7 @@
   "name": "ruokarytmi",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  // Placeholder id until the namespace exists (#27).
+  "kv_namespaces": [{ "binding": "LIMITS", "id": "00000000000000000000000000000000" }],
+  "secrets": { "required": ["VISITOR_SECRET"] },
 }
