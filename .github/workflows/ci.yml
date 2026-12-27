@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: No release-age exceptions
+        run: .github/scripts/check-release-age.sh < pnpm-workspace.yaml
       - uses: ./.github/actions/setup
       - run: pnpm format:check
       - run: pnpm lint
