@@ -46,14 +46,11 @@
         "härkis*"
       ],
       "except": [
-        "gluteeniton",
-        "gluteenittom*",
         "ruisku*",
         "leivinpaperi*",
         "leivinjauhe*",
         "riisinuudeli*",
-        "jauholiha*",
-        "tomaattipasta*"
+        "jauholiha*"
       ]
     },
     "sv": {
@@ -92,10 +89,8 @@
         "härkis*"
       ],
       "except": [
-        "glutenfri*",
         "bovete*",
-        "risnudl*",
-        "tomatpasta*"
+        "risnudl*"
       ]
     },
     "en": {
@@ -127,13 +122,10 @@
         "harkis*"
       ],
       "except": [
-        "gluten free",
-        "gluten-free",
         "rice noodle*",
         "rice flour",
         "corn flour",
         "buckwheat flour",
-        "barley-free",
         "pasta sauce"
       ]
     }
@@ -425,9 +417,6 @@
         "soijamai*",
         "mantelimai*",
         "riisimai*",
-        "maidoton*",
-        "maidottom*",
-        "kermais*",
         "maapähkinävoi*",
         "mantelivoi*",
         "kaakaovoi*",
@@ -483,7 +472,6 @@
         "sojamjölk*",
         "mandelmjölk*",
         "rismjölk*",
-        "mjölkfri*",
         "kokosgrädde*",
         "jordnötssmör*",
         "mandelsmör*",
@@ -537,9 +525,7 @@
         "peanut butter",
         "almond butter",
         "nut butter",
-        "cocoa butter",
-        "dairy-free",
-        "milk-free"
+        "cocoa butter"
       ]
     }
   },
@@ -838,9 +824,7 @@
         "gelatin*",
         "ister*"
       ],
-      "except": [
-        "köttfri*"
-      ]
+      "except": []
     },
     "en": {
       "words": [

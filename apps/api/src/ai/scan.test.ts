@@ -18,6 +18,12 @@ describe("scanForAllergens", () => {
     ["sv", "Riv osten och tillsätt grädden", ["milk"]],
     ["en", "Serve with bread,butter and jam", ["gluten", "milk"]],
     ["en", "Add coconut milk and milk", ["milk"]],
+    ["fi", "Valmista kermainen kastike", ["milk"]],
+    ["fi", "Käytä maidotonta juomaa ja gluteenitonta tomaattipastaa", ["gluten", "milk"]],
+    ["en", "Use gluten-free pasta", ["gluten"]],
+    ["en", "Pour in a dairy-free drink", ["milk"]],
+    ["sv", "Använd glutenfri pasta", ["gluten"]],
+    ["sv", "Använd en mjölkfri dryck", ["milk"]],
   ])("%s: %s → %j", (lang, text, found) => {
     expect(scanForAllergens(text, [...ALLERGENS], lang)).toEqual(found);
   });
@@ -51,6 +57,10 @@ describe("scanForExclusions", () => {
     expect(found(text, "omnivore")).toEqual([]);
     expect(found(text, "vegetarian")).toEqual(["meat", "fish"]);
     expect(found(text, "vegan")).toEqual(["meat", "fish", "milk", "eggs", "honey"]);
+  });
+
+  test("a free-from claim counts as naming the food", () => {
+    expect(found("Använd köttfri färs", "vegetarian", "sv")).toEqual(["meat"]);
   });
 
   test("chickpeas are not chicken, in any language", () => {

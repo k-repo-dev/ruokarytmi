@@ -8,6 +8,7 @@ export type WordGroup = Allergen | "meat" | "honey";
 /**
  * Whole words or phrases that name something; `*` stands for any letters, so `*mjölk*` matches
  * "lättmjölken". `except` lists phrases that contain a word but don't mean it: "coconut milk".
+ * Never a free-from claim ("gluten-free"): the AI text must not make one.
  */
 export interface WordList {
   words: string[];
