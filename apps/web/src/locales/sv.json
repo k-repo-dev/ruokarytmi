@@ -390,5 +390,74 @@
     "print": "Skriv ut",
     "share": "Dela",
     "copied": "Kopierat"
+  },
+  "progress": {
+    "kg": "{{value}} kg",
+    "weight": "Vikt",
+    "since": "följs sedan {{date}}",
+    "log": {
+      "label": "Dagens vikt",
+      "submit": "Spara vikt",
+      "done": "Sparat: {{kg}} kg i dag."
+    },
+    "list": {
+      "title": "Vägningar",
+      "edit": "Ändra",
+      "delete": "Radera",
+      "editDate": "Ändra {{date}}",
+      "deleteDate": "Radera {{date}}",
+      "all": "Visa alla {{count}}",
+      "editTitle": "Vikt {{date}}",
+      "save": "Spara",
+      "deleteTitle": "Radera den här vägningen?",
+      "deleteText": "{{date}}: {{kg}} kg"
+    },
+    "empty": {
+      "title": "Inga vägningar än",
+      "text": "Spara din vikt för att se hur den ändras. Väg dig på morgonen, efter toalettbesöket och före maten, minst 3 dagar i veckan."
+    },
+    "average": "7-dagarssnitt",
+    "chart": {
+      "range": "Tidsperiod",
+      "ranges": {
+        "week": "Vecka",
+        "month": "Månad",
+        "threeMonths": "3 mån",
+        "year": "År",
+        "all": "Allt"
+      },
+      "weighIn": "Vägning",
+      "weekly": "Veckosnitt",
+      "note": "Perioder längre än en månad visar veckosnitt.",
+      "empty": "Inga vägningar under den här perioden.",
+      "summaryWeighIns": "Vikt: {{from}} kg den {{fromDate}}, {{to}} kg den {{toDate}}.",
+      "summaryAverage": "7-dagarssnitt: {{from}} kg den {{fromDate}}, {{to}} kg den {{toDate}}.",
+      "summaryWeekly": "Veckosnitt: {{from}} kg veckan från {{fromDate}}, {{to}} kg veckan från {{toDate}}."
+    },
+    "summary": {
+      "label": "Sammanfattning",
+      "none": "–",
+      "weighIns_one": "{{count}} vägning de senaste 7 dagarna",
+      "weighIns_other": "{{count}} vägningar de senaste 7 dagarna",
+      "trend": "Förändring per vecka",
+      "expected": "beräknat ungefär {{kg}} kg",
+      "next": "Målen uppdateras",
+      "withPlan": "Med nästa plan",
+      "uses": "efter ditt 7-dagarssnitt"
+    },
+    "feedback": {
+      "noTrend": "Förändringen visas när du har vägt dig i ungefär två veckor.",
+      "close": "Din vikt ändras ungefär som beräknat.",
+      "losingFaster": "Du går ner snabbare än beräknat, vilket är vanligt de första veckorna.",
+      "lower": "Din vikttrend ligger lägre än beräknat.",
+      "higher": "Din vikttrend ligger högre än beräknat. Vätska och salt kan dölja en förändring i en vecka eller två.",
+      "stays": "Trenden ensam ändrar aldrig dina mål.",
+      "tooFast": "Du har gått ner mer än 1 % av din kroppsvikt i veckan två veckor i rad. Det är snabbare än rekommenderat. Ät lite mer och prata med en läkare eller dietist om det fortsätter."
+    },
+    "update": {
+      "recomputed": "Senast uppdaterat {{date}}: dina mål räknas nu på ditt 7-dagarssnitt, {{kg}} kg.",
+      "tooFewWeighIns": "Senast uppdaterat {{date}}: det fanns färre än 3 vägningar på 7 dagar, så dina mål räknas fortfarande på {{kg}} kg.",
+      "floor": "Veckans mål är {{goal}} i stället för {{planned}}, eftersom {{planned}} skulle ge mindre än {{kcal}} kcal per dag."
+    }
   }
 }

@@ -17,4 +17,6 @@ test("differences carry their sign", () => {
   expect(formatSigned(-10, "en")).toBe("-10");
   expect(formatSigned(-9.6, "en")).toBe("-10");
   expect(formatSigned(0, "en")).toBe("0");
+  expect(formatSigned(-0.126, "fi", 2)).toBe("\u22120,13");
+  expect(formatSigned(-0.04, "en", 1)).toBe("0.0");
 });

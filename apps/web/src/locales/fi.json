@@ -390,5 +390,74 @@
     "print": "Tulosta",
     "share": "Jaa",
     "copied": "Kopioitu"
+  },
+  "progress": {
+    "kg": "{{value}} kg",
+    "weight": "Paino",
+    "since": "seurattu {{date}} alkaen",
+    "log": {
+      "label": "Paino tänään",
+      "submit": "Tallenna paino",
+      "done": "Tallennettu: {{kg}} kg tänään."
+    },
+    "list": {
+      "title": "Punnitukset",
+      "edit": "Muokkaa",
+      "delete": "Poista",
+      "editDate": "Muokkaa {{date}}",
+      "deleteDate": "Poista {{date}}",
+      "all": "Näytä kaikki {{count}}",
+      "editTitle": "Paino {{date}}",
+      "save": "Tallenna",
+      "deleteTitle": "Poistetaanko tämä punnitus?",
+      "deleteText": "{{date}}: {{kg}} kg"
+    },
+    "empty": {
+      "title": "Ei vielä punnituksia",
+      "text": "Tallenna painosi, niin näet, miten se muuttuu. Punnitse itsesi aamulla vessakäynnin jälkeen ennen syömistä, vähintään 3 päivänä viikossa."
+    },
+    "average": "7 päivän keskiarvo",
+    "chart": {
+      "range": "Aikaväli",
+      "ranges": {
+        "week": "Viikko",
+        "month": "Kuukausi",
+        "threeMonths": "3 kk",
+        "year": "Vuosi",
+        "all": "Kaikki"
+      },
+      "weighIn": "Punnitus",
+      "weekly": "Viikkokeskiarvo",
+      "note": "Yli kuukauden aikavälit näyttävät viikkokeskiarvot.",
+      "empty": "Ei punnituksia tällä aikavälillä.",
+      "summaryWeighIns": "Paino: {{from}} kg {{fromDate}}, {{to}} kg {{toDate}}.",
+      "summaryAverage": "7 päivän keskiarvo: {{from}} kg {{fromDate}}, {{to}} kg {{toDate}}.",
+      "summaryWeekly": "Viikkokeskiarvo: {{from}} kg viikolla, joka alkoi {{fromDate}}, {{to}} kg viikolla, joka alkoi {{toDate}}."
+    },
+    "summary": {
+      "label": "Yhteenveto",
+      "none": "–",
+      "weighIns_one": "{{count}} punnitus viimeisten 7 päivän aikana",
+      "weighIns_other": "{{count}} punnitusta viimeisten 7 päivän aikana",
+      "trend": "Muutos viikossa",
+      "expected": "arvio noin {{kg}} kg",
+      "next": "Tavoitteet päivittyvät",
+      "withPlan": "Seuraava suunnitelma",
+      "uses": "7 päivän keskiarvosi mukaan"
+    },
+    "feedback": {
+      "noTrend": "Muutos näkyy, kun olet punninnut itsesi noin kahden viikon ajan.",
+      "close": "Painosi muuttuu suunnilleen arvion mukaan.",
+      "losingFaster": "Painosi laskee arviota nopeammin, mikä on tavallista ensimmäisinä viikkoina.",
+      "lower": "Painosi trendi on arviota alempi.",
+      "higher": "Painosi trendi on arviota ylempi. Neste ja suola voivat peittää muutoksen viikoksi tai kahdeksi.",
+      "stays": "Trendi ei yksin muuta tavoitteitasi.",
+      "tooFast": "Painosi on laskenut yli 1 % viikossa kahtena viikkona peräkkäin. Se on suositeltua nopeammin. Syö hieman enemmän ja keskustele lääkärin tai ravitsemusterapeutin kanssa, jos tahti jatkuu."
+    },
+    "update": {
+      "recomputed": "Päivitetty viimeksi {{date}}: tavoitteesi lasketaan nyt 7 päivän keskiarvostasi, {{kg}} kg.",
+      "tooFewWeighIns": "Päivitetty viimeksi {{date}}: punnituksia oli alle 3 seitsemässä päivässä, joten tavoitteesi lasketaan yhä painosta {{kg}} kg.",
+      "floor": "Tämän viikon tavoite on {{goal}} eikä {{planned}}, koska {{planned}} alittaisi {{kcal}} kcal päivässä."
+    }
   }
 }

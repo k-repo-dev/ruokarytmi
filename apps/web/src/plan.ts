@@ -1,6 +1,8 @@
 import {
+  allowedGoals,
   bmrKcal,
   type DailyTargets,
+  type GoalPercent,
   macroTargets,
   type NutritionLookup,
   planWeek,
@@ -15,10 +17,23 @@ export function weekGoal(phase: PhaseRecord) {
   return phase.schedule[Math.min(phase.weekIndex, phase.schedule.length - 1)] ?? phase.goal;
 }
 
+/**
+ * This week's goal, or the nearest one toward maintenance that the profile still allows (E5, E6):
+ * a lower weight can put a deficit chosen earlier under the floor.
+ */
+export function allowedWeekGoal(profile: ProfileRecord, phase: PhaseRecord): GoalPercent {
+  const allowed = allowedGoals(profile.profile);
+  let goal = weekGoal(phase);
+  while (goal !== 0 && !allowed.includes(goal)) {
+    goal = (goal + (goal < 0 ? 5 : -5)) as GoalPercent;
+  }
+  return goal;
+}
+
 /** Daily kcal and macro targets for this week (D4, E9), or null when carbs would go negative. */
 export function weekTargets(profile: ProfileRecord, phase: PhaseRecord): DailyTargets | null {
   const p = profile.profile;
-  const goal = weekGoal(phase);
+  const goal = allowedWeekGoal(profile, phase);
   const kcal = targetKcal(tdeeKcal(bmrKcal(p), p.activity), goal);
   const macros = macroTargets({
     kcal,

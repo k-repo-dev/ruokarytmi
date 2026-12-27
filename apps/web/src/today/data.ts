@@ -2,6 +2,7 @@ import type { DailyTargets, Recipe } from "@ruokarytmi/core";
 import { loadRecipeLibrary, nutritionLookup } from "@ruokarytmi/fooddb";
 import type { LoaderFunctionArgs } from "react-router";
 import { localDate, planFirstWeek, weekTargets } from "../plan";
+import { weeklyUpdate } from "../progress/update";
 import { type PlanRecord, type SettingsRecord, SINGLE_KEY, storage } from "../storage";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -29,23 +30,36 @@ export interface TodayData {
   saved: Recipe[];
 }
 
-/** Plans 7 days from `startDate` with the saved profile, phase and settings, and saves it. */
+/**
+ * Plans 7 days from `startDate` with the saved profile, phase and settings, and saves it. A plan
+ * that starts today first runs the weekly update (E8), so it uses the new targets.
+ */
 export async function planSevenDays(startDate: string, recipes: Recipe[]): Promise<void> {
-  const [profile, phase, settings] = await Promise.all([
+  const today = localDate(new Date());
+  const [profile, phase, settings, plans, weighIns] = await Promise.all([
     storage.get("profile", SINGLE_KEY),
     storage.get("phase", SINGLE_KEY),
     storage.get("settings", SINGLE_KEY),
+    storage.list("plans"),
+    storage.list("weighIns"),
   ]);
   if (!profile || !phase || !settings) throw new Error("No saved profile, phase or settings");
+  const update =
+    startDate === today ? weeklyUpdate({ profile, phase, plans, weighIns, today }) : null;
   const record = planFirstWeek({
-    profile,
-    phase,
+    profile: update?.profile ?? profile,
+    phase: update?.phase ?? phase,
     settings,
     startDate,
     seed: Math.floor(Math.random() * 2 ** 32),
     recipes,
     lookup: nutritionLookup,
   });
+  if (update) {
+    // The phase goes second: its `lastUpdate` is what marks today's update as done.
+    await storage.put("profile", update.profile);
+    await storage.put("phase", update.phase);
+  }
   await storage.put("plans", record);
 }
 

@@ -49,7 +49,12 @@ const SettingsRecordSchema: z.ZodType<SettingsRecord> = z.object({
 });
 
 const PhaseRecordSchema: z.ZodType<PhaseRecord> = z
-  .object({ goal, schedule: z.array(goal).min(1), weekIndex: index })
+  .object({
+    goal,
+    schedule: z.array(goal).min(1),
+    weekIndex: index,
+    lastUpdate: z.object({ date, recomputed: z.boolean() }).exactOptional(),
+  })
   .refine((p) => p.weekIndex < p.schedule.length, { path: ["weekIndex"] });
 
 const PlannedMealSchema = z.object({

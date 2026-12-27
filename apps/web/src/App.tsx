@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate, redirect, RouterProvider } from "react-r
 import { Layout } from "./layout/Layout";
 import { Onboarding } from "./onboarding/Onboarding";
 import { Placeholder } from "./pages/Placeholder";
+import { Progress, progressLoader } from "./pages/Progress";
 import { Settings } from "./pages/Settings";
 import { Shopping, shoppingLoader } from "./pages/Shopping";
 import { Today, todayLoader } from "./pages/Today";
@@ -18,6 +19,7 @@ function page(key: PageKey) {
   if (key === "today") return { element: <Today />, loader: todayLoader };
   if (key === "week") return { element: <Week />, loader: todayLoader };
   if (key === "shopping") return { element: <Shopping />, loader: shoppingLoader };
+  if (key === "progress") return { element: <Progress />, loader: progressLoader };
   if (key === "settings") return { element: <Settings /> };
   return { element: <Placeholder page={key} /> };
 }

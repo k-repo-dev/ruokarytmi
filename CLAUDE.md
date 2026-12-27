@@ -218,6 +218,18 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Shopping (#21): copied text is the title with dates (fi "ma 21.12.", sv "mån 21/12", en
     "Mon 21 Dec"), a blank line, each section as "- name amount", pieces as "2 kpl (380 g)",
     then the pantry lower-cased on one line. Ticks don't change it; Share sends the same text.
+  - Progress (#22): `movingAverage7` gives one entry per weigh-in (that date and the 6 calendar days
+    before), starting on the 7th day of tracking. `weeklyAverages` weeks start on Monday.
+  - Progress (#22): `trendKgPerWeek` compares the latest average with the closest one at least 7 days
+    older, scaled to 7 days; null when there is none. `tooFast` needs both of the last two weekly
+    losses over 1%; exactly 1% is not.
+  - Progress (#22): the weekly update runs when a plan that starts today is made and an earlier plan
+    exists, at most once a day (`phase.lastUpdate`). The schedule always moves one week, however long
+    the break; the weight changes only with ≥ 3 weigh-ins in the last 7 days (today included).
+  - Progress (#22): a week's deficit that lands under the floor gives way to the nearest allowed goal
+    (−10 → −5 → 0) in `weekTargets`; the saved goal and schedule stay, and Progress says why.
+  - Progress (#22): within 0.25 kg/week of the expected rate counts as "about as estimated". The chart's
+    All range is daily up to 30 days of tracking, then weekly; a weekly dot sits on its Monday.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 

@@ -33,6 +33,8 @@ export interface PhaseRecord {
   goal: GoalPercent;
   schedule: GoalPercent[];
   weekIndex: number;
+  /** The last weekly update (E8) and whether it had enough weigh-ins to change the weight. */
+  lastUpdate?: { date: string; recomputed: boolean };
 }
 
 /** A week's plan with each day's locked and eaten meals, by date. */
