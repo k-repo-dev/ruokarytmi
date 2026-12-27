@@ -25,7 +25,17 @@ afterEach(() => {
 });
 
 describe("recorded answers from the chosen model", () => {
-  test.each(gemma.map((f) => [f.request.slot, f.request.lang, f] as const))(
+  const cases = (passes: boolean) =>
+    gemma
+      .filter((f) => (f.reason === null) === passes)
+      .map((f) => [f.request.slot, f.request.lang, f] as const);
+
+  test.each(cases(false))("%s in %s is outside the kcal bounds", (_slot, _lang, fixture) => {
+    const result = validateDraft(fixture.draft, requestOf(fixture), nutritionLookup, catalog);
+    expect(result).toEqual({ ok: false, reason: fixture.reason });
+  });
+
+  test.each(cases(true))(
     "%s in %s becomes a recipe on the first try",
     async (slot, lang, fixture) => {
       const { ai, run } = fakeAi(fixture.draft, fixture.translation);

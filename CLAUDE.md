@@ -257,6 +257,9 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - AI recipes (#25): the text scan matches whole words from `allergen-words.json` (`*` = any
     letters) after removing the `except` phrases, and covers the diet too: meat and fish for
     vegetarians, also milk, eggs and honey for vegans. When in doubt a word rejects the recipe.
+  - AI recipes (#25): a generated recipe must fit the library's kcal bounds for its slot
+    (`kcalRangeProblems`, #15). A free-from claim ("gluten-free") counts as naming the food, so it is
+    never an `except` phrase.
   - AI recipes (#25): only the request's language is translated; the other keeps the English text.
     So a generated recipe's `steps[lang]` equal to `steps.en` is English, not machine translated,
     and must be labelled so (#26).

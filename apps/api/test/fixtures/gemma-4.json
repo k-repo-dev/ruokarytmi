@@ -9,7 +9,8 @@
       "lang": "fi"
     },
     "draft": "```json\n{\n  \"title\": \"Blueberry Oat Porridge\",\n  \"ingredients\": [\n    {\n      \"key\": \"oat-flakes\",\n      \"baseG\": 50\n    },\n    {\n      \"key\": \"blueberries\",\n      \"baseG\": 30\n    },\n    {\n      \"key\": \"banana\",\n      \"baseG\": 60\n    },\n    {\n      \"key\": \"almonds\",\n      \"baseG\": 10\n    },\n    {\n      \"key\": \"coconut-milk\",\n      \"baseG\": 100\n    }\n  ],\n  \"steps\": [\n    \"Boil the oat flakes with coconut milk and water.\",\n    \"Stir in the blueberries and sliced banana.\",\n    \"Top with crushed almonds.\"\n  ]\n}\n```",
-    "translation": "{\"title\":\"Mustikkainen kaurapuuro\",\"steps\":[\"Keitä kaurahiutaleet kookosmaidon ja veden kanssa.\",\"Sekoita joukkoon mustikat ja viipaloitu banaani.\",\"Ripottele päälle rouhittuja manteleita.\"]}"
+    "translation": "{\"title\":\"Mustikkainen kaurapuuro\",\"steps\":[\"Keitä kaurahiutaleet kookosmaidon ja veden kanssa.\",\"Sekoita joukkoon mustikat ja viipaloitu banaani.\",\"Ripottele päälle rouhittuja manteleita.\"]}",
+    "reason": null
   },
   {
     "request": {
@@ -21,7 +22,8 @@
       "lang": "sv"
     },
     "draft": "{\"title\": \"Salmon with Rice and Vegetables\", \"ingredients\": [{\"key\": \"farmed-salmon\", \"baseG\": 150}, {\"key\": \"white-rice\", \"baseG\": 75}, {\"key\": \"frozen-mixed-vegetables\", \"baseG\": 100}, {\"key\": \"rapeseed-oil\", \"baseG\": 10}, {\"key\": \"salt\", \"baseG\": 0}, {\"key\": \"black-pepper\", \"baseG\": 0}], \"steps\": [\"Cook the white rice in water.\", \"Pan-fry the salmon in rapeseed oil with salt and black pepper.\", \"Sauté the frozen mixed vegetables in the same pan.\", \"Serve the salmon and vegetables over the rice.\"]}",
-    "translation": "{\"title\":\"Lax med ris och grönsaker\",\"steps\":[\"Koka det långkorniga riset i vatten.\",\"Stek laxfilén i rapsolja med salt och svartpeppar.\",\"Fräs den frysta grönsaksblandningen i samma panna.\",\"Servera laxen och grönsakerna över riset.\"]}"
+    "translation": "{\"title\":\"Lax med ris och grönsaker\",\"steps\":[\"Koka det långkorniga riset i vatten.\",\"Stek laxfilén i rapsolja med salt och svartpeppar.\",\"Fräs den frysta grönsaksblandningen i samma panna.\",\"Servera laxen och grönsakerna över riset.\"]}",
+    "reason": null
   },
   {
     "request": {
@@ -33,7 +35,8 @@
       "lang": "fi"
     },
     "draft": "{\"title\": \"Savory Lentil and Vegetable Bowl\", \"ingredients\": [{\"key\": \"green-lentils\", \"baseG\": 80}, {\"key\": \"frozen-mixed-vegetables\", \"baseG\": 100}, {\"key\": \"onion\", \"baseG\": 30}, {\"key\": \"rapeseed-oil\", \"baseG\": 10}, {\"key\": \"salt\", \"baseG\": 0}, {\"key\": \"black-pepper\", \"baseG\": 0}], \"steps\": [\"Boil the green lentils in water until tender.\", \"Sauté the onion in rapeseed oil until soft.\", \"Add the frozen mixed vegetables to the pan.\", \"Mix in the cooked lentils and season with salt and black pepper.\"]}",
-    "translation": "{\"title\":\"Suolainen linssi- ja kasviskulho\",\"steps\":[\"Keitä vihreät linssit vedessä pehmeiksi.\",\"Kuullota sipuli rypsiöljyssä, kunnes se on pehmeää.\",\"Lisää pakastekasvissekoitus pannulle.\",\"Sekoita keitetyt linssit joukkoon ja mausta suolalla ja mustapippurilla.\"] }"
+    "translation": "{\"title\":\"Suolainen linssi- ja kasviskulho\",\"steps\":[\"Keitä vihreät linssit vedessä pehmeiksi.\",\"Kuullota sipuli rypsiöljyssä, kunnes se on pehmeää.\",\"Lisää pakastekasvissekoitus pannulle.\",\"Sekoita keitetyt linssit joukkoon ja mausta suolalla ja mustapippurilla.\"] }",
+    "reason": "kcal_range"
   },
   {
     "request": {
@@ -45,7 +48,8 @@
       "lang": "sv"
     },
     "draft": "{\"title\": \"Sweet Oat Bowl\", \"ingredients\": [{\"key\": \"oat-flakes\", \"baseG\": 50}, {\"key\": \"soy-drink\", \"baseG\": 150}, {\"key\": \"banana\", \"baseG\": 100}, {\"key\": \"blueberries\", \"baseG\": 30}, {\"key\": \"salt\", \"baseG\": 0}], \"steps\": [\"Combine oat flakes and soy drink in a bowl.\", \"Add a pinch of salt and heat until soft.\", \"Top with sliced banana and blueberries.\"]}",
-    "translation": "{\"title\":\"Söt havregrynsskål\",\"steps\":[\"Blanda havreflingor och sojadryck i en skål.\",\"Tillsätt en nypa salt och värm tills det blir mjukt.\",\"Toppa med skivad banan och blåbär.\"]}"
+    "translation": "{\"title\":\"Söt havregrynsskål\",\"steps\":[\"Blanda havreflingor och sojadryck i en skål.\",\"Tillsätt en nypa salt och värm tills det blir mjukt.\",\"Toppa med skivad banan och blåbär.\"]}",
+    "reason": "kcal_range"
   },
   {
     "request": {
@@ -57,7 +61,8 @@
       "lang": "sv"
     },
     "draft": "{\"title\": \"Sweet Oat and Fruit Bowl\", \"ingredients\": [{\"key\": \"oat-flakes\", \"baseG\": 50}, {\"key\": \"coconut-milk\", \"baseG\": 150}, {\"key\": \"banana\", \"baseG\": 60}, {\"key\": \"blueberries\", \"baseG\": 30}, {\"key\": \"walnuts\", \"baseG\": 10}], \"steps\": [\"Boil oat flakes with coconut milk and water.\", \"Add sliced banana and blueberries to the bowl.\", \"Top with crushed walnuts.\"]}",
-    "translation": "{\"title\":\"Söt havregryns- och fruktbowl\",\"steps\":[\"Koka havreflingor med kokosmjölk och vatten.\",\"Tillsätt skivad banan och blåbär i skålen.\",\"Toppa med krossade valnötter.\"]}"
+    "translation": "{\"title\":\"Söt havregryns- och fruktbowl\",\"steps\":[\"Koka havreflingor med kokosmjölk och vatten.\",\"Tillsätt skivad banan och blåbär i skålen.\",\"Toppa med krossade valnötter.\"]}",
+    "reason": null
   },
   {
     "request": {
@@ -69,7 +74,8 @@
       "lang": "fi"
     },
     "draft": "{\"title\": \"Salmon with Rice and Vegetables\", \"ingredients\": [{\"key\": \"farmed-salmon\", \"baseG\": 150}, {\"key\": \"white-rice\", \"baseG\": 75}, {\"key\": \"frozen-mixed-vegetables\", \"baseG\": 100}, {\"key\": \"rapeseed-oil\", \"baseG\": 10}, {\"key\": \"salt\", \"baseG\": 0}, {\"key\": \"black-pepper\", \"baseG\": 0}], \"steps\": [\"Boil the white rice in water until tender.\", \"Pan-fry the salmon fillet in rapeseed oil with salt and black pepper.\", \"Steam the frozen mixed vegetables and serve everything together.\"]}",
-    "translation": "{\"title\":\"Lohi, riisi ja kasvikset\",\"steps\":[\"Keitä pitkäjyväinen riisi vedessä pehmeäksi.\",\"Paista lohifilee rypsiöljyssä suolan ja mustapippurin kera.\",\"Höyrytä pakastekasvissekoitus ja tarjoile kaikki yhdessä.\"]}"
+    "translation": "{\"title\":\"Lohi, riisi ja kasvikset\",\"steps\":[\"Keitä pitkäjyväinen riisi vedessä pehmeäksi.\",\"Paista lohifilee rypsiöljyssä suolan ja mustapippurin kera.\",\"Höyrytä pakastekasvissekoitus ja tarjoile kaikki yhdessä.\"]}",
+    "reason": null
   },
   {
     "request": {
@@ -81,7 +87,8 @@
       "lang": "sv"
     },
     "draft": "{\"title\": \"Savory Lentil and Vegetable Bowl\", \"ingredients\": [{\"key\": \"green-lentils\", \"baseG\": 80}, {\"key\": \"frozen-mixed-vegetables\", \"baseG\": 100}, {\"key\": \"onion\", \"baseG\": 50}, {\"key\": \"rapeseed-oil\", \"baseG\": 10}, {\"key\": \"salt\", \"baseG\": 0}, {\"key\": \"black-pepper\", \"baseG\": 0}], \"steps\": [\"Boil the lentils in water until tender.\", \"Sauté the onion in rapeseed oil until soft.\", \"Add the frozen mixed vegetables to the pan.\", \"Mix in the cooked lentils and season with salt and black pepper.\"]}",
-    "translation": "{\"title\":\"Smakrik lins- och grönsaksskål\",\"steps\":[\"Koka linserna i vatten tills de är mjuka.\",\"Fräs löken i rapsolja tills den är mjuk.\",\"Tillsätt den frysta grönsaksblandningen i pannan.\",\"Blanda ner de kokta linserna och krydda med salt och svartpeppar.\"]}"
+    "translation": "{\"title\":\"Smakrik lins- och grönsaksskål\",\"steps\":[\"Koka linserna i vatten tills de är mjuka.\",\"Fräs löken i rapsolja tills den är mjuk.\",\"Tillsätt den frysta grönsaksblandningen i pannan.\",\"Blanda ner de kokta linserna och krydda med salt och svartpeppar.\"]}",
+    "reason": "kcal_range"
   },
   {
     "request": {
@@ -93,6 +100,7 @@
       "lang": "fi"
     },
     "draft": "```json\n{\n  \"title\": \"Sweet Oat and Fruit Bowl\",\n  \"ingredients\": [\n    {\n      \"key\": \"oat-flakes\",\n      \"baseG\": 40\n    },\n    {\n      \"key\": \"soy-drink\",\n      \"baseG\": 150\n    },\n    {\n      \"key\": \"blueberries\",\n      \"baseG\": 30\n    },\n    {\n      \"key\": \"banana\",\n      \"baseG\": 60\n    },\n    {\n      \"key\": \"apple\",\n      \"baseG\": 50\n    }\n  ],\n  \"steps\": [\n    \"Combine oat flakes and soy drink in a bowl.\",\n    \"Heat the mixture until warm.\",\n    \"Top with sliced banana, apple, and blueberries.\"\n  ]\n}\n```",
-    "translation": "{\"title\":\"Makea kaurapallon hedelmäkulho\",\"steps\":[\"Sekoita kaurahiutaleet ja soijajuoma kulhossa.\",\"Kuumenna seos lämpimäksi.\",\"Lisää päälle viipaloitu banaani, omena ja mustikat.\"] }"
+    "translation": "{\"title\":\"Makea kaurapallon hedelmäkulho\",\"steps\":[\"Sekoita kaurahiutaleet ja soijajuoma kulhossa.\",\"Kuumenna seos lämpimäksi.\",\"Lisää päälle viipaloitu banaani, omena ja mustikat.\"] }",
+    "reason": "kcal_range"
   }
 ]

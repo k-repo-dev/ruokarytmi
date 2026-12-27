@@ -6,7 +6,7 @@ import {
   type RecipeIngredient,
   RecipeSchema,
 } from "@ruokarytmi/core";
-import type { Ingredient } from "@ruokarytmi/fooddb";
+import { type Ingredient, kcalRangeProblems } from "@ruokarytmi/fooddb";
 import { z } from "zod";
 import { scanForExclusions } from "./scan";
 
@@ -71,7 +71,7 @@ export type DraftResult = { ok: true; recipe: Recipe } | { ok: false; reason: st
  * Checks an AI draft and makes it a recipe (R5): the answer's shape, only allowed keys, an amount
  * for all but the to-taste ones, no
  * exclusion broken by the ingredients' tags, ranges of ±50% rounded to 5 g and roles from the
- * catalog, and no excluded food named in the title or steps (R9). The text is English in all three languages until it is translated.
+ * catalog, and no excluded food named in the title or steps (R9), and the library's kcal bounds (#15). The text is English in all three languages until it is translated.
  */
 export function validateDraft(
   raw: unknown,
@@ -109,5 +109,6 @@ export function validateDraft(
   if (scanForExclusions([title, ...steps].join("\n"), req.exclusions, "en").length > 0) {
     return { ok: false, reason: "excluded_text" };
   }
+  if (kcalRangeProblems(recipe, lookup).length > 0) return { ok: false, reason: "kcal_range" };
   return { ok: true, recipe };
 }

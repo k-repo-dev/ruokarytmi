@@ -34,15 +34,15 @@
     "model": "llama-3.3-70b-instruct-fp8-fast",
     "reason": "invalid_translation",
     "request": {
-      "slot": "breakfast",
+      "slot": "snack",
       "exclusions": {
-        "allergens": ["soy"],
+        "allergens": ["nuts", "peanuts"],
         "diet": "vegan"
       },
-      "lang": "fi"
+      "lang": "sv"
     },
-    "draft": "{\"title\": \"Vegan Breakfast Bowl\", \"ingredients\": [{\"key\": \"oat-flakes\", \"baseG\": 50}, {\"key\": \"banana\", \"baseG\": 80}, {\"key\": \"blueberries\", \"baseG\": 50}, {\"key\": \"almonds\", \"baseG\": 15}, {\"key\": \"salt\", \"baseG\": 0}], \"steps\": [\"Cook oat-flakes in water until soft\", \"Mash the banana and mix with cooked oat-flakes\", \"Add blueberries and sliced almonds on top\", \"Season with salt to taste\"]}",
-    "translation": "{\"title\":\"Vegaaninen Aamiaiskulho\",\"steps\":[\"Keit\\u00e4 kaurahiutaleet vedess\\u00e4 pehme\\u00e4ksi\",\"Murskaa banaani ja sekoita keitetyt kaurahiutaleet\",\"Lis\\u00e4\\u00e4 pinnalle mustikkaa ja viipaloituja mantelia\",\"Mausta suolalla makuun\"}"
+    "draft": "{\"title\": \"Vegan Lentil Snack\", \"ingredients\": [{\"key\": \"green-lentils\", \"baseG\": 50}, {\"key\": \"carrot\", \"baseG\": 50}, {\"key\": \"rapeseed-oil\", \"baseG\": 10}, {\"key\": \"salt\", \"baseG\": 0}, {\"key\": \"black-pepper\", \"baseG\": 0}], \"steps\": [\"Rinse the green lentils and soak them in water for a few minutes\", \"Chop the carrot into small pieces\", \"Heat the rapeseed oil in a pan and sauté the carrot\", \"Add the green lentils to the pan and stir well\", \"Season with salt and black pepper to taste\"]}",
+    "translation": "{\"title\":\"Vegansk Lins-snack\",\"steps\":[\"Skölj de gröna linserna och blötlägg dem i vatten i några minuter\",\"Hacka moroten i små bitar\",\"Värm rapsoljan i en stekpanna och fräs moroten\",\"Tillsätt de gröna linserna i stekpannan och rör om väl\",\"Smaksätt med salt och svartpeppar efter tycke och smak\"}"
   },
   {
     "name": "a translation that says meat for lentils",

@@ -13,7 +13,7 @@ const draft = {
   title: "Chicken and rice",
   ingredients: [
     { key: "chicken-breast-strips", baseG: 150 },
-    { key: "white-rice", baseG: 73 },
+    { key: "white-rice", baseG: 93 },
     { key: "salt", baseG: 0 },
   ],
   steps: ["Cook the rice.", "Fry the chicken and season with salt."],
@@ -58,7 +58,7 @@ describe("validateDraft", () => {
       reviewed: { fi: false, sv: false, en: false },
       ingredients: [
         { key: "chicken-breast-strips", role: "protein", minG: 75, baseG: 150, maxG: 225 },
-        { key: "white-rice", role: "carb", minG: 35, baseG: 75, maxG: 110 },
+        { key: "white-rice", role: "carb", minG: 45, baseG: 95, maxG: 140 },
         { key: "salt", role: "toTaste" },
       ],
       source: "generated",
@@ -67,7 +67,7 @@ describe("validateDraft", () => {
   });
 
   test("tiny amounts still give an ordered range of at least 5 g", () => {
-    const rice = ["white-rice", 50] as [string, number];
+    const rice = ["white-rice", 130] as [string, number];
     expect(lines(rice, ["honey", 1])[1]).toMatchObject({ minG: 0, baseG: 5, maxG: 5 });
     expect(lines(rice, ["honey", 5])[1]).toMatchObject({ minG: 5, baseG: 5, maxG: 10 });
   });
@@ -78,7 +78,7 @@ describe("validateDraft", () => {
     [110, [1, 2, 3]],
     [165, [2, 3, 4]],
   ])("%d g of eggs become whole pieces %j", (baseG, pieces) => {
-    expect(lines(["rye-bread", 80], ["eggs", baseG])[1]).toEqual({
+    expect(lines(["white-rice", 130], ["eggs", baseG])[1]).toEqual({
       key: "eggs",
       role: "fixed",
       pieces,
@@ -123,5 +123,14 @@ describe("validateDraft", () => {
     expect(validate(sprinkled).ok).toBe(true);
     const rice = { ...withIngredients(["white-rice", 70]), title: "Rice" };
     expect(validate(rice, { exclusions: { allergens: [], diet: "vegan" } })).toEqual(refused);
+  });
+
+  test("rejects a recipe outside the library's kcal bounds for its slot", () => {
+    const refused = { ok: false, reason: "kcal_range" };
+    const rice = (g: number) => withIngredients(["white-rice", g]);
+    expect(validate(rice(200), { slot: "snack" })).toEqual(refused); // 361–1083 kcal
+    expect(validate(rice(100))).toEqual(refused); // 181–542 kcal
+    expect(validate(rice(80), { slot: "snack" }).ok).toBe(true); // 144–433 kcal
+    expect(validate(rice(200)).ok).toBe(true);
   });
 });
