@@ -230,6 +230,16 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     (−10 → −5 → 0) in `weekTargets`; the saved goal and schedule stay, and Progress says why.
   - Progress (#22): within 0.25 kg/week of the expected rate counts as "about as estimated". The chart's
     All range is daily up to 30 days of tracking, then weekly; a weekly dot sits on its Monday.
+  - Saved (#23): new plans, re-plans and swaps pick library recipes only; saved ones go in as
+    `keptRecipes`, for meals already planned. A recipe that any stored plan uses can't be removed. The
+    detail shows base grams and lower-middle pieces.
+  - Re-plan (#23): exclusions win over kept meals (D8): a locked meal that no longer fits is unlocked
+    and replaced, and a dinner that doesn't fit is not repeated by batch cooking. Eaten meals stay.
+  - Settings (#23): profile, goal and food save separately. A save re-plans every plan with days left,
+    from today, only when the targets, slots, exclusions or batch cooking changed.
+  - Settings (#23): a new goal's schedule runs from this week's allowed goal and its first step applies
+    now; the same goal and style change nothing. Pregnancy also sets the saved goal to 0, and turning
+    it off doesn't bring the old goal back. An unedited weight keeps its full precision.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 

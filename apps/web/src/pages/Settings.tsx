@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData } from "react-router";
 import { setLanguage } from "../i18n";
 import { LANGUAGES, pickLanguage } from "../language";
 import { Choice } from "../onboarding/fields";
@@ -24,6 +24,9 @@ export function Settings() {
       />
       {data.records && <UserSettings data={data} records={data.records} />}
       <DataSection />
+      <Link to="/about" className="self-start font-bold text-accent underline">
+        {t("about.link")}
+      </Link>
     </div>
   );
 }

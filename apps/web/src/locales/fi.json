@@ -15,7 +15,9 @@
     "progress": "Edistyminen",
     "saved": "Tallennetut",
     "settings": "Asetukset",
-    "shoppingList": "Ostoslista"
+    "shoppingList": "Ostoslista",
+    "about": "Tietoja",
+    "calculation": "Näin laskemme"
   },
   "language": {
     "label": "Kieli",
@@ -500,5 +502,50 @@
       "title": "Ruoka",
       "locked": "Lukitut ateriat, jotka eivät sovi ruokavalioosi tai allergeeneihisi, vaihdetaan. Syödyt ateriat säilyvät."
     }
+  },
+  "about": {
+    "link": "Tietoja Ruokarytmistä",
+    "intro": "Ruokarytmi suunnittelee viikon ateriat energia- ja proteiinitavoitteidesi mukaan ja tekee ostoslistan. Kaikki antamasi tiedot pysyvät tässä selaimessa.",
+    "medicalTitle": "Ei lääketieteellinen neuvo",
+    "medical": "Tavoitteet ovat arvioita terveille aikuisille. Keskustele lääkärin tai ravitsemusterapeutin kanssa, jos sinulla on jokin sairaus, sinulla on ollut syömishäiriö tai olet raskaana tai imetät.",
+    "dataTitle": "Ravintoainetiedot",
+    "dataUse": "Ruokarytmi valitsee elintarvikkeet Finelistä, antaa niille lyhyemmät nimet ja laskee energian niiden ravintoaineista.",
+    "calculation": "Tavoitteidesi kaavat ja esimerkki.",
+    "codeTitle": "Lähdekoodi",
+    "code": "Ruokarytmi on harrastusprojekti, ja sen koodi on julkinen.",
+    "repo": "Ruokarytmi GitHubissa"
+  },
+  "calculation": {
+    "intro": "Tavoitteesi lasketaan näillä kaavoilla. Ne ovat arvioita: todellinen kulutus vaihtelee, joten seuraa painoasi Edistyminen-sivulla.",
+    "resting": {
+      "title": "Lepoenergiankulutus",
+      "text": "Mifflin-St Jeorin kaava, kcal päivässä:",
+      "formula": "{{ten}} × paino (kg) + {{height}} × pituus (cm) − {{age}} × ikä (vuotta) + vakio",
+      "constant": "Vakio riippuu kaavaan valitusta sukupuolesta. ”Keskiarvo” on kahden muun puolivälissä."
+    },
+    "daily": {
+      "title": "Päivittäinen kulutus",
+      "formula": "Lepoenergiankulutus × aktiivisuuskerroin"
+    },
+    "target": {
+      "title": "Päivätavoite",
+      "formula": "Päivittäinen kulutus × (100 % + tavoite)",
+      "text": "Tavoite on −10 %, −5 %, 0 %, +5 % tai +10 %. Tulos pyöristetään lähimpään 10 kilokaloriin.",
+      "floor": "Ylläpitoa pienempi tavoite on tarjolla vain, jos päivätavoite on vähintään:"
+    },
+    "macros": {
+      "title": "Proteiini, rasva ja hiilihydraatit",
+      "protein": "Proteiini: {{deficit}} g painokiloa kohti painoa pudottaessa, {{maintenance}} g/kg ylläpidossa ja {{surplus}} g/kg painoa nostaessa.",
+      "bmi": "Jos painoindeksisi on vähintään 30, käytetään pituutesi painoa painoindeksillä 25.",
+      "fat": "Rasva: 25 % energiasta, mutta vähintään {{min}} g/kg.",
+      "carbs": "Hiilihydraatit: loput energiasta.",
+      "energy": "Proteiinissa ja hiilihydraateissa on 4 kcal grammaa kohti, rasvassa 9. Määrät pyöristetään kokonaisiin grammoihin."
+    },
+    "example": {
+      "title": "Esimerkki",
+      "person": "30-vuotias mies, 180 cm ja 80 kg, kohtalaisen aktiivinen, rasvanpudotus −5 %:",
+      "macros": "Proteiinia {{protein}} g, rasvaa {{fat}} g, hiilihydraatteja {{carbs}} g"
+    },
+    "limits": "Ei lääketieteellinen neuvo."
   }
 }

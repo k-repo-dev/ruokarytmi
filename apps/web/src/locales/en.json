@@ -15,7 +15,9 @@
     "progress": "Progress",
     "saved": "Saved",
     "settings": "Settings",
-    "shoppingList": "Shopping list"
+    "shoppingList": "Shopping list",
+    "about": "About",
+    "calculation": "How we calculate"
   },
   "language": {
     "label": "Language",
@@ -500,5 +502,50 @@
       "title": "Food",
       "locked": "Locked meals that don’t fit your diet or allergens are replaced. Eaten meals stay."
     }
+  },
+  "about": {
+    "link": "About Ruokarytmi",
+    "intro": "Ruokarytmi plans a week of meals that hits your energy and protein targets, with a shopping list. Everything you enter stays in this browser.",
+    "medicalTitle": "Not medical advice",
+    "medical": "The targets are estimates for healthy adults. Talk to a doctor or dietitian if you have a medical condition, have had an eating disorder, or are pregnant or breastfeeding.",
+    "dataTitle": "Nutrition data",
+    "dataUse": "Ruokarytmi chooses foods from Fineli, gives them shorter names and calculates the energy from their nutrients.",
+    "calculation": "The formulas behind your targets, with an example.",
+    "codeTitle": "Source code",
+    "code": "Ruokarytmi is a hobby project, and its code is public.",
+    "repo": "Ruokarytmi on GitHub"
+  },
+  "calculation": {
+    "intro": "Your targets come from these formulas. They are estimates: real energy use differs from person to person, so follow your weight on Progress.",
+    "resting": {
+      "title": "Resting energy use",
+      "text": "The Mifflin-St Jeor equation, in kcal a day:",
+      "formula": "{{ten}} × weight (kg) + {{height}} × height (cm) − {{age}} × age (years) + constant",
+      "constant": "The constant depends on the sex chosen for the formula. “Average” is halfway between the other two."
+    },
+    "daily": {
+      "title": "Daily energy use",
+      "formula": "Resting energy use × activity factor"
+    },
+    "target": {
+      "title": "Daily target",
+      "formula": "Daily energy use × (100% + goal)",
+      "text": "The goal is −10%, −5%, 0%, +5% or +10%. The target is rounded to the nearest 10 kcal.",
+      "floor": "A goal under maintenance is offered only if the target stays at or above:"
+    },
+    "macros": {
+      "title": "Protein, fat and carbs",
+      "protein": "Protein: {{deficit}} g per kg of body weight when losing, {{maintenance}} g/kg at maintenance and {{surplus}} g/kg when gaining.",
+      "bmi": "If your BMI is 30 or more, the weight at BMI 25 for your height is used instead.",
+      "fat": "Fat: 25% of the energy, but at least {{min}} g/kg.",
+      "carbs": "Carbs: the rest of the energy.",
+      "energy": "Protein and carbs count as 4 kcal per gram, fat as 9. Amounts are rounded to whole grams."
+    },
+    "example": {
+      "title": "An example",
+      "person": "A 30-year-old man, 180 cm and 80 kg, moderately active, losing fat at −5%:",
+      "macros": "Protein {{protein}} g, fat {{fat}} g, carbs {{carbs}} g"
+    },
+    "limits": "Not medical advice."
   }
 }
