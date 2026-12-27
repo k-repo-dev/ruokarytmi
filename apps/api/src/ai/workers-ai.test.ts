@@ -1,9 +1,9 @@
-import { type GenerateRecipeRequest, RecipeSchema } from "@ruokarytmi/core";
-import { catalog, nutritionLookup } from "@ruokarytmi/fooddb";
+import { type GenerateRecipeRequest, isRanged, type Recipe, RecipeSchema } from "@ruokarytmi/core";
+import { catalog, kcalRangeProblems, nutritionLookup } from "@ruokarytmi/fooddb";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import gemma from "../../test/fixtures/gemma-4.json" with { type: "json" };
 import rejected from "../../test/fixtures/rejected.json" with { type: "json" };
-import { validateDraft } from "./draft";
+import { parseAnswer, validateDraft } from "./draft";
 import { generateRecipe } from "./generate";
 import { validateTranslation } from "./translation";
 import { MODEL, workersAiGenerator } from "./workers-ai";
@@ -25,29 +25,45 @@ afterEach(() => {
 });
 
 describe("recorded answers from the chosen model", () => {
-  const cases = (passes: boolean) =>
-    gemma
-      .filter((f) => (f.reason === null) === passes)
-      .map((f) => [f.request.slot, f.request.lang, f] as const);
+  const cases = gemma.map((f) => [f.request.slot, f.request.lang, f] as const);
 
-  test.each(cases(false))("%s in %s is outside the kcal bounds", (_slot, _lang, fixture) => {
+  /** The recipe as it would be without scaling: ±50% of the model's own amounts. */
+  function unscaled(fixture: (typeof gemma)[number]): Recipe {
     const result = validateDraft(fixture.draft, requestOf(fixture), nutritionLookup, catalog);
-    expect(result).toEqual({ ok: false, reason: fixture.reason });
+    if (!result.ok) throw new Error(result.reason);
+    const { ingredients } = parseAnswer(fixture.draft) as {
+      ingredients: { key: string; baseG: number }[];
+    };
+    const amounts = new Map(ingredients.map((i) => [i.key, i.baseG]));
+    return {
+      ...result.recipe,
+      ingredients: result.recipe.ingredients.map((ing) => {
+        const baseG = amounts.get(ing.key) ?? 0;
+        return isRanged(ing) ? { ...ing, minG: baseG * 0.5, baseG, maxG: baseG * 1.5 } : ing;
+      }),
+    };
+  }
+
+  test.each(cases)("%s in %s: needs scaling to fit the kcal bounds, or not", (_s, _l, fixture) => {
+    const fits = kcalRangeProblems(unscaled(fixture), nutritionLookup).length === 0;
+    expect(fits).toBe(!fixture.needsScaling);
   });
 
-  test.each(cases(true))(
-    "%s in %s becomes a recipe on the first try",
-    async (slot, lang, fixture) => {
-      const { ai, run } = fakeAi(fixture.draft, fixture.translation);
-      const generator = workersAiGenerator(ai, catalog);
-      const recipe = await generateRecipe(requestOf(fixture), generator, nutritionLookup, catalog);
-      expect(RecipeSchema.safeParse(recipe).success).toBe(true);
-      expect(recipe?.slots).toEqual([slot]);
-      expect(recipe?.steps[lang as "fi" | "sv"]).not.toEqual(recipe?.steps.en);
-      expect(run).toHaveBeenCalledTimes(2);
-      expect(run.mock.calls.map(([model]) => model)).toEqual([MODEL, MODEL]);
-    },
-  );
+  test("the lunches and snacks are the four that pass only because of the scaling", () => {
+    const needing = gemma.filter((f) => f.needsScaling).map((f) => f.request.slot);
+    expect(needing.sort()).toEqual(["lunch", "lunch", "snack", "snack"]);
+  });
+
+  test.each(cases)("%s in %s becomes a recipe on the first try", async (slot, lang, fixture) => {
+    const { ai, run } = fakeAi(fixture.draft, fixture.translation);
+    const generator = workersAiGenerator(ai, catalog);
+    const recipe = await generateRecipe(requestOf(fixture), generator, nutritionLookup, catalog);
+    expect(RecipeSchema.safeParse(recipe).success).toBe(true);
+    expect(recipe?.slots).toEqual([slot]);
+    expect(recipe?.steps[lang as "fi" | "sv"]).not.toEqual(recipe?.steps.en);
+    expect(run).toHaveBeenCalledTimes(2);
+    expect(run.mock.calls.map(([model]) => model)).toEqual([MODEL, MODEL]);
+  });
 });
 
 describe("recorded answers from the other models that must be rejected", () => {

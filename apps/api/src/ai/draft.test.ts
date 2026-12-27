@@ -1,4 +1,4 @@
-import { type GenerateRecipeRequest, RecipeSchema } from "@ruokarytmi/core";
+import { type GenerateRecipeRequest, isRanged, RecipeSchema } from "@ruokarytmi/core";
 import { catalog, nutritionLookup } from "@ruokarytmi/fooddb";
 import { describe, expect, test } from "vitest";
 import { parseAnswer, validateDraft } from "./draft";
@@ -13,7 +13,7 @@ const draft = {
   title: "Chicken and rice",
   ingredients: [
     { key: "chicken-breast-strips", baseG: 150 },
-    { key: "white-rice", baseG: 93 },
+    { key: "white-rice", baseG: 73 },
     { key: "salt", baseG: 0 },
   ],
   steps: ["Cook the rice.", "Fry the chicken and season with salt."],
@@ -46,7 +46,7 @@ describe("parseAnswer", () => {
 });
 
 describe("validateDraft", () => {
-  test("a valid draft becomes a recipe with roles and ±50% ranges in 5 g steps", () => {
+  test("a valid draft becomes a recipe of about 600 kcal, with roles and ±50% ranges in 5 g steps", () => {
     const result = validate(JSON.stringify(draft));
     if (!result.ok) throw new Error(result.reason);
     const { id, ...recipe } = result.recipe;
@@ -57,8 +57,8 @@ describe("validateDraft", () => {
       steps: { fi: draft.steps, sv: draft.steps, en: draft.steps },
       reviewed: { fi: false, sv: false, en: false },
       ingredients: [
-        { key: "chicken-breast-strips", role: "protein", minG: 75, baseG: 150, maxG: 225 },
-        { key: "white-rice", role: "carb", minG: 45, baseG: 95, maxG: 140 },
+        { key: "chicken-breast-strips", role: "protein", minG: 105, baseG: 210, maxG: 315 },
+        { key: "white-rice", role: "carb", minG: 50, baseG: 105, maxG: 155 },
         { key: "salt", role: "toTaste" },
       ],
       source: "generated",
@@ -125,12 +125,41 @@ describe("validateDraft", () => {
     expect(validate(rice, { exclusions: { allergens: [], diet: "vegan" } })).toEqual(refused);
   });
 
-  test("rejects a recipe outside the library's kcal bounds for its slot", () => {
-    const refused = { ok: false, reason: "kcal_range" };
-    const rice = (g: number) => withIngredients(["white-rice", g]);
-    expect(validate(rice(200), { slot: "snack" })).toEqual(refused); // 361–1083 kcal
-    expect(validate(rice(100))).toEqual(refused); // 181–542 kcal
-    expect(validate(rice(80), { slot: "snack" }).ok).toBe(true); // 144–433 kcal
-    expect(validate(rice(200)).ok).toBe(true);
+  test("scaling keeps the model's ratios: one factor for every amount", () => {
+    const amounts: [string, number][] = [
+      ["chicken-breast-strips", 60],
+      ["white-rice", 30],
+      ["broccoli", 45],
+      ["rapeseed-oil", 6],
+    ];
+    const scaled = lines(...amounts).map((ing) => (isRanged(ing) ? ing.baseG : NaN));
+    const kcal = amounts.reduce((sum, [key, g]) => sum + g * nutritionLookup(key).kcalPerG, 0);
+    expect(600 / kcal).toBeGreaterThan(2);
+    amounts.forEach(([, g], i) => {
+      expect(Math.abs((scaled[i] ?? NaN) - (g * 600) / kcal)).toBeLessThanOrEqual(2.5);
+    });
+    const tripled = amounts.map(([key, g]) => [key, g * 3] as [string, number]);
+    expect(lines(...tripled)).toEqual(lines(...amounts));
+  });
+
+  test.each([
+    ["breakfast", 600],
+    ["lunch", 600],
+    ["dinner", 600],
+    ["snack", 250],
+  ] as const)("a %s is scaled to about %d kcal, up or down", (slot, target) => {
+    for (const g of [20, 900]) {
+      const result = validate(withIngredients(["white-rice", g]), { slot });
+      if (!result.ok) throw new Error(result.reason);
+      const [rice] = result.recipe.ingredients;
+      if (!rice || !isRanged(rice)) throw new Error("no rice");
+      const kcal = rice.baseG * nutritionLookup("white-rice").kcalPerG;
+      expect(Math.abs(kcal - target)).toBeLessThan(10);
+    }
+  });
+
+  test("still rejects a recipe outside the kcal bounds: a snack whose one egg can't shrink", () => {
+    const eggAndRice = withIngredients(["eggs", 53], ["white-rice", 52]);
+    expect(validate(eggAndRice, { slot: "snack" })).toEqual({ ok: false, reason: "kcal_range" });
   });
 });

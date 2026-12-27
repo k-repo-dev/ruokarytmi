@@ -1,6 +1,7 @@
 import {
   eligibleRecipes,
   type GenerateRecipeRequest,
+  type MealSlot,
   type NutritionLookup,
   type Recipe,
   type RecipeIngredient,
@@ -36,6 +37,14 @@ export function parseAnswer(raw: unknown): unknown {
   }
 }
 
+/** The kcal of a generated base portion; ±50% of it fits the library's bounds (#15). */
+const TARGET_KCAL: Record<MealSlot, number> = {
+  breakfast: 600,
+  lunch: 600,
+  dinner: 600,
+  snack: 250,
+};
+
 const STEP_G = 5;
 const round5 = (g: number) => Math.round(g / STEP_G) * STEP_G;
 
@@ -68,10 +77,11 @@ function recipeLine(ing: Ingredient, baseG: number, lookup: NutritionLookup): Re
 export type DraftResult = { ok: true; recipe: Recipe } | { ok: false; reason: string };
 
 /**
- * Checks an AI draft and makes it a recipe (R5): the answer's shape, only allowed keys, an amount
- * for all but the to-taste ones, no
- * exclusion broken by the ingredients' tags, ranges of ±50% rounded to 5 g and roles from the
- * catalog, and no excluded food named in the title or steps (R9), and the library's kcal bounds (#15). The text is English in all three languages until it is translated.
+ * Checks an AI draft and makes it a recipe (R5). The answer needs the right shape, only allowed
+ * keys, and an amount for all but the to-taste ones. Then one factor scales every amount to the
+ * slot's target kcal, code sets ranges of ±50% rounded to 5 g, and the catalog gives the roles.
+ * The result may break no exclusion by its ingredients' tags or in its text (R9), and must fit
+ * the library's kcal bounds (#15). The text is English in all three languages until translated.
  */
 export function validateDraft(
   raw: unknown,
@@ -85,13 +95,21 @@ export function validateDraft(
 
   const allowed = new Set(req.allowedIngredientKeys);
   const byKey = new Map(catalog.map((i) => [i.key, i]));
-  const lines: RecipeIngredient[] = [];
+  const amounts: { ing: Ingredient; baseG: number }[] = [];
   for (const { key, baseG } of ingredients) {
     const ing = byKey.get(key);
     if (!ing || !allowed.has(key)) return { ok: false, reason: "unknown_ingredient" };
     if (baseG === 0 && ing.role !== "toTaste") return { ok: false, reason: "missing_amount" };
-    lines.push(recipeLine(ing, baseG, lookup));
+    amounts.push({ ing, baseG });
   }
+
+  // The model picks the proportions; code sets the portion size (D14).
+  const kcal = amounts
+    .filter(({ ing }) => ing.role !== "toTaste")
+    .reduce((sum, { ing, baseG }) => sum + baseG * lookup(ing.key).kcalPerG, 0);
+  if (kcal === 0) return { ok: false, reason: "kcal_range" };
+  const factor = TARGET_KCAL[req.slot] / kcal;
+  const lines = amounts.map(({ ing, baseG }) => recipeLine(ing, baseG * factor, lookup));
 
   const recipe: Recipe = {
     id: `generated-${crypto.randomUUID()}`,

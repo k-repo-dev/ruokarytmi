@@ -252,6 +252,9 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     call. If KV or `VISITOR_SECRET` fails, the answer is 429 without `X-Generations-Left`.
   - API (#24): a day is a UTC day, as for the free quotas. The guard refuses a call that would take
     the estimate above 9,000 neurons; the visitor then keeps the generation.
+  - AI recipes (#25): before the ranges, one factor scales every amount but the to-taste ones, so the
+    base portion is 600 kcal (breakfast, lunch, dinner) or 250 kcal (snack). The model gives only
+    proportions; the prompt never mentions kcal (D14).
   - AI recipes (#25): code sets every range: base to 5 g (at least 5), ±50% rounded to 5 g; the role
     is the catalog's `role`. Eggs (`pieces`) become whole pieces: base 2 → `[1, 2, 3]`.
   - AI recipes (#25): the text scan matches whole words from `allergen-words.json` (`*` = any
