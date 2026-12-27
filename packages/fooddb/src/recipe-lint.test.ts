@@ -1,13 +1,23 @@
-import type { MealSlot, NutritionLookup, Recipe, RecipeIngredient } from "@ruokarytmi/core";
+import type {
+  Allergen,
+  MealSlot,
+  NutritionLookup,
+  Recipe,
+  RecipeIngredient,
+} from "@ruokarytmi/core";
 import { describe, expect, test } from "vitest";
 import { extremeKcal, lintRecipes, roundableRange } from "./recipe-lint";
 
-/** kcal per gram and tags: "oats" vegan, "quark" vegetarian, "ham" neither, "egg" pieces of 50 g. */
-const table: Record<string, { kcal: number; vegan: boolean; vegetarian: boolean }> = {
+/** kcal per gram and tags: "oats" vegan, "quark" vegetarian, "ham" neither, "egg" pieces of 50 g, "tofu" vegan with soy. */
+const table: Record<
+  string,
+  { kcal: number; vegan: boolean; vegetarian: boolean; allergens?: Allergen[] }
+> = {
   oats: { kcal: 4, vegan: true, vegetarian: true },
   quark: { kcal: 1, vegan: false, vegetarian: true },
   ham: { kcal: 1, vegan: false, vegetarian: false },
   egg: { kcal: 1.5, vegan: false, vegetarian: true },
+  tofu: { kcal: 4, vegan: true, vegetarian: true, allergens: ["soy"] },
 };
 const lookup: NutritionLookup = (key) => {
   const t = table[key];
@@ -17,7 +27,7 @@ const lookup: NutritionLookup = (key) => {
     proteinPerG: 0,
     fatPerG: 0,
     carbPerG: 0,
-    tags: { allergens: [], vegan: t.vegan, vegetarian: t.vegetarian },
+    tags: { allergens: t.allergens ?? [], vegan: t.vegan, vegetarian: t.vegetarian },
     ediblePct: key === "egg" ? 80 : 100,
     ...(key === "egg" && { pieceGrams: 50 }),
   };
@@ -148,6 +158,22 @@ describe("lintRecipes", () => {
     expect(lintRecipes(lib, known, lookup).map((i) => `${i.id}: ${i.message}`)).toEqual([
       "snack: 0 vegan recipes; needs 7",
     ]);
+  });
+
+  test("allergen coverage: each diet keeps 3 recipes per slot without any one allergen", () => {
+    const withSoy = (soyFree: number) => [
+      ...passing().filter((r) => !r.slots.includes("snack")),
+      ...Array.from({ length: soyFree }, () => recipe(["snack"], "oats", 30, 75)),
+      ...Array.from({ length: 7 - soyFree }, () => recipe(["snack"], "tofu", 30, 75)),
+    ];
+    expect(lintRecipes(withSoy(3), known, lookup)).toEqual([]);
+    expect(lintRecipes(withSoy(2), known, lookup)).toEqual(
+      ["vegan", "vegetarian", "omnivore"].map((diet) => ({
+        id: "snack",
+        rule: "allergen-coverage",
+        message: `2 ${diet} recipes without soy; needs 3`,
+      })),
+    );
   });
 
   test("an empty library fails coverage for every slot and diet", () => {

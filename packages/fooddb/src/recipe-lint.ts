@@ -1,4 +1,5 @@
 import {
+  ALLERGENS,
   isRanged,
   MEAL_SLOTS,
   type MealSlot,
@@ -8,7 +9,8 @@ import {
   unknownKeys,
 } from "@ruokarytmi/core";
 
-export type RecipeLintRule = "unknown-key" | "range-step" | "kcal-range" | "coverage";
+export type RecipeLintRule =
+  "unknown-key" | "range-step" | "kcal-range" | "coverage" | "allergen-coverage";
 
 export interface RecipeLintIssue {
   /** The recipe id, or the slot for a coverage issue. */
@@ -22,6 +24,9 @@ export const COVERAGE = {
   main: { perDiet: 5, meatOrFish: 3 },
   snack: { perDiet: 7, meatOrFish: 0 },
 } as const;
+
+/** Recipes each diet must keep per slot with any one allergen left out (#57). */
+export const MIN_WITHOUT_ALLERGEN = 3;
 
 /** Sensible ranges: the kcal of a portion with every amount at its minimum and at its maximum. */
 export const KCAL_BOUNDS = {
@@ -52,7 +57,7 @@ export function extremeKcal(recipe: Recipe, lookup: NutritionLookup, at: "min" |
 
 /**
  * The library lint (#15): catalog keys, roundable ranges, sensible kcal ranges per slot, and
- * coverage per slot and diet (R2). Returns every issue; an empty list means the library passes.
+ * coverage per slot and diet (R2), also with any one allergen left out (#57). Returns every issue; an empty list means the library passes.
  */
 export function lintRecipes(
   recipes: Recipe[],
@@ -90,6 +95,8 @@ export function lintRecipes(
       }
     }
   }
+  // Leaving out an allergen that no recipe has changes nothing, so only the used ones matter.
+  const used = new Set(valid.flatMap((r) => recipeTags(r, lookup).allergens));
   for (const slot of MEAL_SLOTS) {
     const inSlot = valid.filter((r) => r.slots.includes(slot)).map((r) => recipeTags(r, lookup));
     const need = COVERAGE[kind(slot)];
@@ -106,6 +113,19 @@ export function lintRecipes(
           rule: "coverage",
           message: `${String(counts[diet])} ${diet} recipes; needs ${String(need.perDiet)}`,
         });
+      }
+    }
+    for (const diet of ["vegan", "vegetarian", "omnivore"] as const) {
+      const fits = diet === "omnivore" ? inSlot : inSlot.filter((t) => t[diet]);
+      for (const allergen of ALLERGENS.filter((a) => used.has(a))) {
+        const left = fits.filter((t) => !t.allergens.includes(allergen)).length;
+        if (left < MIN_WITHOUT_ALLERGEN) {
+          issues.push({
+            id: slot,
+            rule: "allergen-coverage",
+            message: `${String(left)} ${diet} recipes without ${allergen}; needs ${String(MIN_WITHOUT_ALLERGEN)}`,
+          });
+        }
       }
     }
     if (counts.meatOrFish < need.meatOrFish) {
