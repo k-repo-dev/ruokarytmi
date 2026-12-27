@@ -24,7 +24,7 @@ export function Section(props: {
       className="flex flex-col gap-6 border-t border-line pt-6"
       data-testid={id}
     >
-      <h2 id={id} className="font-display text-2xl font-extrabold">
+      <h2 id={id} tabIndex={-1} className="font-display text-2xl font-extrabold outline-none">
         {title}
       </h2>
       {children}

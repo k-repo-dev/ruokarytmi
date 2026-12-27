@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useRevalidator } from "react-router";
 import { type PlanRecord, storage } from "../storage";
 import { catalog, nutritionLookup } from "@ruokarytmi/fooddb";
+import { EmptySlotsNotice } from "../food/EmptySlotsNotice";
+import { emptySlotsOn } from "../food/emptySlots";
 import { pickLanguage } from "../language";
 import { dateOf, findDay, isoWeek, neighbours } from "../today/day";
 import { planSevenDays, type TodayData } from "../today/data";
@@ -93,6 +95,11 @@ export function Today() {
       </div>
       {ref && data.targets ? (
         <>
+          <EmptySlotsNotice
+            slots={emptySlotsOn(ref.record.plan, ref.day)}
+            all={ref.day.meals.length === 0}
+            link
+          />
           <TargetsCard day={ref.day} targets={data.targets} />
           <section aria-label={t("today.meals")} className="grid gap-4.5 md:grid-cols-2">
             {ref.day.meals.map((meal, i) => {

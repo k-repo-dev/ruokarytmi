@@ -547,5 +547,12 @@
       "macros": "Proteiinia {{protein}} g, rasvaa {{fat}} g, hiilihydraatteja {{carbs}} g"
     },
     "limits": "Ei lääketieteellinen neuvo."
+  },
+  "emptySlots": {
+    "title": "Valintoihisi ei löydy sopivaa reseptiä: {{slots}}.",
+    "spread_one": "Muita aterioita suurennetaan, mutta ne eivät välttämättä korvaa kaikkea.",
+    "spread_other": "Muita aterioita suurennetaan, mutta ne eivät välttämättä korvaa kaikkea.",
+    "all": "Suunnitelmassa ei ole yhtään ateriaa.",
+    "change": "Muuta ruoka-asetuksia"
   }
 }

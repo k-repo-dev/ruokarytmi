@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLoaderData } from "react-router";
+import { Link, useLoaderData, useLocation } from "react-router";
 import { setLanguage } from "../i18n";
 import { LANGUAGES, pickLanguage } from "../language";
 import { Choice } from "../onboarding/fields";
@@ -13,6 +14,11 @@ export { settingsLoader } from "../settings/data";
 export function Settings() {
   const { t, i18n } = useTranslation();
   const data = useLoaderData<SettingsData>();
+  const { hash } = useLocation();
+  useEffect(() => {
+    // A link to one section, such as #settings-food: focusing its heading also scrolls to it.
+    if (hash) document.getElementById(hash.slice(1))?.focus();
+  }, [hash]);
   return (
     <div className="flex flex-col gap-8">
       <h1 className="font-display text-3xl font-extrabold md:text-4xl">{t("page.settings")}</h1>

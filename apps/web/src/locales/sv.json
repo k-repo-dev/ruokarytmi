@@ -547,5 +547,12 @@
       "macros": "Protein {{protein}} g, fett {{fat}} g, kolhydrater {{carbs}} g"
     },
     "limits": "Inte medicinska råd."
+  },
+  "emptySlots": {
+    "title": "Inget recept passar dina val för: {{slots}}.",
+    "spread_one": "Dina andra måltider görs större, men de räcker kanske inte hela vägen.",
+    "spread_other": "Dina andra måltider görs större, men de räcker kanske inte hela vägen.",
+    "all": "Planen har inga måltider.",
+    "change": "Ändra dina matinställningar"
   }
 }

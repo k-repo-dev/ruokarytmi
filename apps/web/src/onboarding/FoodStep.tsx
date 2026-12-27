@@ -1,5 +1,8 @@
 import { ALLERGENS, type Diet } from "@ruokarytmi/core";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { EmptySlotsNotice } from "../food/EmptySlotsNotice";
+import { slotsWithoutRecipe } from "../food/emptySlots";
 import { Check, Checks, Choice } from "./fields";
 import { checkFood, type FoodChoice, MEALS, type SnackCount, slotsOf } from "./food";
 
@@ -16,12 +19,18 @@ export function FoodStep({
   update: (change: Partial<FoodChoice>) => void;
 }) {
   const { t } = useTranslation();
+  const { allergens, diet } = food;
+  const slots = slotsOf(food);
+  const empty = useMemo(
+    () => slotsWithoutRecipe([...MEALS, "snack"], { allergens, diet }),
+    [allergens, diet],
+  ).filter((slot) => slots.includes(slot));
   const slotError = attempted && checkFood(food) ? t("onboarding.food.slotCount") : undefined;
   return (
     <>
       <Checks
         label={t("onboarding.food.meals")}
-        description={t("onboarding.food.slotsNow", { count: slotsOf(food).length })}
+        description={t("onboarding.food.slotsNow", { count: slots.length })}
         value={MEALS.filter((m) => food.meals[m])}
         onChange={(chosen) => {
           update({
@@ -66,6 +75,10 @@ export function FoodStep({
         options={ALLERGENS.map((a) => ({ value: a, label: t(`allergens.${a}`) }))}
         columns={3}
       />
+      {/* The live region stays in the page, so that a notice appearing in it is announced. */}
+      <div aria-live="polite" className="empty:-mt-6">
+        <EmptySlotsNotice slots={empty} all={slots.every((slot) => empty.includes(slot))} />
+      </div>
       <Check
         label={t("onboarding.food.batch")}
         detail={t("onboarding.food.batchDetail")}
