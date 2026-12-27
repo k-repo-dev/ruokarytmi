@@ -56,6 +56,8 @@ export function replanRecord(
     targets: DailyTargets;
     settings: SettingsRecord;
     recipes: Recipe[];
+    /** More recipes that kept meals may use. */
+    keptRecipes?: Recipe[];
     lookup: NutritionLookup;
     seed: number;
     fromDate: string;
@@ -73,6 +75,7 @@ export function replanRecord(
     week: record.plan,
     fromDate,
     fixed: record.fixed,
+    keptRecipes: input.keptRecipes ?? [],
   });
   return { weekStart: record.weekStart, plan, fixed };
 }

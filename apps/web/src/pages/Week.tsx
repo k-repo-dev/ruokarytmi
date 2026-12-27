@@ -75,7 +75,7 @@ export function Week() {
             className={primary}
             isDisabled={busy}
             onPress={() => {
-              run(() => planSevenDays(data.date, data.recipes));
+              run(() => planSevenDays(data.date, data.pickable));
             }}
           >
             {t("today.empty.plan")}
@@ -118,7 +118,8 @@ export function Week() {
         replanRecord(record, {
           targets,
           settings,
-          recipes: data.recipes,
+          recipes: data.pickable,
+          keptRecipes: data.recipes,
           lookup: nutritionLookup,
           seed: Math.floor(Math.random() * 2 ** 32),
           fromDate: from,

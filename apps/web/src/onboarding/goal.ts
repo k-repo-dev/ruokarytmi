@@ -77,24 +77,42 @@ export function chosenGoal(choice: GoalChoice): GoalPercent | null {
 }
 
 /** The step's i18n error key, or null when the user may continue. */
-export function checkGoal(choice: GoalChoice, profile: Profile): string | null {
+export function checkGoal(choice: GoalChoice, profile: Profile, from?: GoalPercent): string | null {
   const goal = chosenGoal(choice);
-  if (goal === null || choice.recent === null) return "onboarding.goal.unanswered";
+  if (goal === null || startGoal(choice, from) === null) return "onboarding.goal.unanswered";
   return allowedGoals(profile).includes(goal) ? null : "onboarding.goal.unavailable";
 }
 
-/** Weekly goals from how the user has been eating to the chosen goal (E4). */
-export function goalSchedule(choice: GoalChoice): GoalPercent[] | null {
+/** The choices that give a goal, for changing it in Settings; the start is known there. */
+export function choiceOf(goal: GoalPercent, style: TransitionStyle): GoalChoice {
+  return {
+    direction: goal < 0 ? "lose" : goal > 0 ? "gain" : "maintain",
+    pace: Math.abs(goal) === 10 ? "faster" : "comfortable",
+    recent: null,
+    style,
+  };
+}
+
+/** Where the transition starts: `from` when known, else how the user has been eating. */
+function startGoal(choice: GoalChoice, from?: GoalPercent): GoalPercent | null {
+  if (from !== undefined) return from;
+  return choice.recent === null ? null : previousPhaseToGoal(choice.recent);
+}
+
+/** Weekly goals from `from`, or from how the user has been eating, to the chosen goal (E4). */
+export function goalSchedule(choice: GoalChoice, from?: GoalPercent): GoalPercent[] | null {
   const goal = chosenGoal(choice);
-  if (goal === null || choice.recent === null) return null;
-  return transitionSchedule(previousPhaseToGoal(choice.recent), goal, choice.style);
+  const start = startGoal(choice, from);
+  if (goal === null || start === null) return null;
+  return transitionSchedule(start, goal, choice.style);
 }
 
 /** The transition style matters only when the start is more than one 5-point step away. */
-export function transitionMatters(choice: GoalChoice): boolean {
+export function transitionMatters(choice: GoalChoice, from?: GoalPercent): boolean {
   const goal = chosenGoal(choice);
-  if (goal === null || choice.recent === null) return false;
-  return Math.abs(goal - previousPhaseToGoal(choice.recent)) > 5;
+  const start = startGoal(choice, from);
+  if (goal === null || start === null) return false;
+  return Math.abs(goal - start) > 5;
 }
 
 export interface Estimate {

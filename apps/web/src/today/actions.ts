@@ -27,13 +27,15 @@ export function setFixed(
   return { ...record, fixed: { ...record.fixed, [date]: next } };
 }
 
+/** What swaps need: `recipes` to pick from, and `keptRecipes` that the planned meals may use. */
 export function planContext(
   targets: DailyTargets,
   settings: SettingsRecord,
   recipes: Recipe[],
   lookup: NutritionLookup,
+  keptRecipes: Recipe[] = [],
 ): PlanContext {
-  return { targets, recipes, exclusions: settings.exclusions, lookup };
+  return { targets, recipes, exclusions: settings.exclusions, lookup, keptRecipes };
 }
 
 /**

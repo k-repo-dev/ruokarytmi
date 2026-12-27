@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { formatNumber, formatSigned } from "../format";
 import { dateOf } from "../today/day";
-import { card } from "./styles";
+import { card } from "../styles";
 import type { ProgressSummary } from "./summary";
 
 function Card(props: { label: string; value: string; detail?: string; wide?: boolean }) {

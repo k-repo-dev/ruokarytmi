@@ -1,4 +1,5 @@
 import type { Allergen, Diet, MealSlot } from "@ruokarytmi/core";
+import type { SettingsRecord } from "../storage";
 
 export const MEALS = ["breakfast", "lunch", "dinner"] as const;
 export type Meal = (typeof MEALS)[number];
@@ -19,6 +20,18 @@ export const EMPTY_FOOD: FoodChoice = {
   allergens: [],
   batchCooking: false,
 };
+
+/** The food choices that give saved settings. */
+export function foodOf(settings: SettingsRecord): FoodChoice {
+  const has = (slot: MealSlot) => settings.slots.includes(slot);
+  return {
+    meals: { breakfast: has("breakfast"), lunch: has("lunch"), dinner: has("dinner") },
+    snacks: Math.min(2, settings.slots.filter((s) => s === "snack").length) as SnackCount,
+    diet: settings.exclusions.diet,
+    allergens: settings.exclusions.allergens,
+    batchCooking: settings.batchCooking,
+  };
+}
 
 export const MIN_SLOTS = 3;
 export const MAX_SLOTS = 5;

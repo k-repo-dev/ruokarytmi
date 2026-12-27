@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { formatNumber } from "../format";
 import { dateOf } from "../today/day";
 import { chartData, type ChartData, dateLabels, dayCount, RANGES, weightTicks } from "./chart";
-import { card } from "./styles";
+import { card } from "../styles";
 
 const WIDTH = 720;
 const HEIGHT = 270;

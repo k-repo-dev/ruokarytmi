@@ -7,6 +7,8 @@ export const PAGES = [
   { key: "progress", path: "/progress", tab: true },
   { key: "saved", path: "/saved", tab: false },
   { key: "settings", path: "/settings", tab: false },
+  { key: "about", path: "/about", tab: false },
+  { key: "calculation", path: "/about/calculation", tab: false },
 ] as const;
 
 export type PageKey = (typeof PAGES)[number]["key"];

@@ -15,7 +15,9 @@
     "progress": "Framsteg",
     "saved": "Sparade",
     "settings": "Inställningar",
-    "shoppingList": "Inköpslista"
+    "shoppingList": "Inköpslista",
+    "about": "Om appen",
+    "calculation": "Så räknar vi"
   },
   "language": {
     "label": "Språk",
@@ -459,5 +461,91 @@
       "tooFewWeighIns": "Senast uppdaterat {{date}}: det fanns färre än 3 vägningar på 7 dagar, så dina mål räknas fortfarande på {{kg}} kg.",
       "floor": "Veckans mål är {{goal}} i stället för {{planned}}, eftersom {{planned}} skulle ge mindre än {{kcal}} kcal per dag."
     }
+  },
+  "saved": {
+    "empty": {
+      "title": "Inga sparade recept än",
+      "text": "Recept som du sparar på sidan I dag visas här."
+    },
+    "intro": "Sparade recept är till för dig att bläddra i. De påverkar inte hur planer görs än.",
+    "back": "Alla sparade recept",
+    "missing": "Det här receptet är inte sparat.",
+    "base": "Grundmängder: {{kcal}} kcal, {{protein}} g protein. En plan anpassar dem till dina mål.",
+    "steps": "Steg",
+    "labels": "Märkningar",
+    "contains": "Innehåller: {{allergens}}",
+    "containsNone": "Ingen av EU:s 14 allergener i ingredienserna",
+    "vegan": "Vegansk",
+    "vegetarian": "Vegetarisk",
+    "remove": "Ta bort",
+    "removeTitle": "Ta bort det här receptet?",
+    "removeText": "{{name}} tas bort från dina sparade recept. Det går inte att ångra.",
+    "inPlan": "En plan använder det här receptet, så det kan inte tas bort: måltiden skulle försvinna från planen."
+  },
+  "settings": {
+    "save": "Spara",
+    "saved": "Sparat.",
+    "replans": "När du sparar en ändring planeras {{range}} om.",
+    "noPlan": "Din nästa plan använder ändringen.",
+    "profile": {
+      "title": "Profil"
+    },
+    "goal": {
+      "title": "Mål",
+      "styleHelp": "Det nya målet är mer än ett steg från veckans mål.",
+      "schedule": "Vecka för vecka",
+      "week": "Vecka {{week}}",
+      "weekOn": "Från vecka {{week}}",
+      "scheduleHelp": "Den första veckan börjar nu. Nästa börjar när du planerar din nästa vecka."
+    },
+    "food": {
+      "title": "Mat",
+      "locked": "Låsta måltider som inte passar din kost eller dina allergener byts ut. Ätna måltider blir kvar."
+    }
+  },
+  "about": {
+    "link": "Om Ruokarytmi",
+    "intro": "Ruokarytmi planerar en vecka med måltider som når dina energi- och proteinmål, med en inköpslista. Allt du anger stannar i den här webbläsaren.",
+    "medicalTitle": "Inte medicinska råd",
+    "medical": "Målen är uppskattningar för friska vuxna. Prata med en läkare eller dietist om du har en sjukdom, har haft en ätstörning eller är gravid eller ammar.",
+    "dataTitle": "Näringsdata",
+    "dataUse": "Ruokarytmi väljer livsmedel från Fineli, ger dem kortare namn och räknar ut energin från deras näringsämnen.",
+    "calculation": "Formlerna bakom dina mål, med ett exempel.",
+    "codeTitle": "Källkod",
+    "code": "Ruokarytmi är ett hobbyprojekt och koden är öppen.",
+    "repo": "Ruokarytmi på GitHub"
+  },
+  "calculation": {
+    "intro": "Dina mål kommer från de här formlerna. De är uppskattningar: den verkliga förbrukningen varierar, så följ din vikt på sidan Framsteg.",
+    "resting": {
+      "title": "Energiförbrukning i vila",
+      "text": "Mifflin-St Jeor-formeln, i kcal per dag:",
+      "formula": "{{ten}} × vikt (kg) + {{height}} × längd (cm) − {{age}} × ålder (år) + konstant",
+      "constant": "Konstanten beror på vilket kön du valt för formeln. ”Genomsnitt” ligger mitt emellan de två andra."
+    },
+    "daily": {
+      "title": "Daglig energiförbrukning",
+      "formula": "Energiförbrukning i vila × aktivitetsfaktor"
+    },
+    "target": {
+      "title": "Dagsmål",
+      "formula": "Daglig energiförbrukning × (100 % + mål)",
+      "text": "Målet är −10 %, −5 %, 0 %, +5 % eller +10 %. Resultatet avrundas till närmaste 10 kcal.",
+      "floor": "Ett mål under underhållsnivå erbjuds bara om dagsmålet är minst:"
+    },
+    "macros": {
+      "title": "Protein, fett och kolhydrater",
+      "protein": "Protein: {{deficit}} g per kilo kroppsvikt när du går ner, {{maintenance}} g/kg vid underhåll och {{surplus}} g/kg när du går upp.",
+      "bmi": "Om ditt BMI är 30 eller mer räknas proteinet på den vikt som ger BMI 25 för din längd.",
+      "fat": "Fett: 25 % av energin, men minst {{min}} g/kg.",
+      "carbs": "Kolhydrater: resten av energin.",
+      "energy": "Protein och kolhydrater räknas som 4 kcal per gram, fett som 9. Mängderna avrundas till hela gram."
+    },
+    "example": {
+      "title": "Ett exempel",
+      "person": "En 30-årig man, 180 cm och 80 kg, måttligt aktiv, går ner i fett med −5 %:",
+      "macros": "Protein {{protein}} g, fett {{fat}} g, kolhydrater {{carbs}} g"
+    },
+    "limits": "Inte medicinska råd."
   }
 }

@@ -17,6 +17,8 @@ export interface PlanContext {
   recipes: Recipe[];
   exclusions: Exclusions;
   lookup: NutritionLookup;
+  /** More recipes that planned meals may use; swaps are picked from `recipes` only. */
+  keptRecipes?: Recipe[];
 }
 
 /** Meals that keep their exact amounts, by index in the day (a day can have two snacks). */
@@ -57,9 +59,9 @@ export function resolveDay(
   return { day: { date: day.date, meals, totals: solved.totals, status }, solved };
 }
 
-/** The recipe of each meal, from the context's library. Throws on an unknown recipe id. */
+/** The recipe of each meal, from the context's `recipes` and `keptRecipes`. Throws on an unknown recipe id. */
 export function recipesOf(day: DayPlan, ctx: PlanContext): Recipe[] {
-  const byId = new Map(ctx.recipes.map((r) => [r.id, r]));
+  const byId = new Map([...(ctx.keptRecipes ?? []), ...ctx.recipes].map((r) => [r.id, r]));
   return day.meals.map((m) => {
     const recipe = byId.get(m.recipeId);
     if (!recipe) throw new Error(`unknown recipe ${m.recipeId}`);

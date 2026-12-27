@@ -3,7 +3,7 @@ import { type ReactNode, useState } from "react";
 import { Button, Form } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { NumberText } from "../onboarding/fields";
-import { primary } from "./styles";
+import { primary } from "../styles";
 import { parseWeight } from "./weight";
 
 /** One weight field with its submit button; `onSubmit` gets only valid weights. */

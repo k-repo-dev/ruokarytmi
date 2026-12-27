@@ -4,7 +4,7 @@ import { useLoaderData, useRevalidator } from "react-router";
 import { formatGoal, formatNumber } from "../format";
 import type { ProgressData } from "../progress/data";
 import { Feedback } from "../progress/Feedback";
-import { card } from "../progress/styles";
+import { card } from "../styles";
 import { SummaryCards } from "../progress/SummaryCards";
 import { progressSummary } from "../progress/summary";
 import { WeighInList } from "../progress/WeighInList";

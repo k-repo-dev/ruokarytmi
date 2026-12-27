@@ -1,9 +1,18 @@
-import { createBrowserRouter, Navigate, redirect, RouterProvider } from "react-router";
+import {
+  createBrowserRouter,
+  Navigate,
+  redirect,
+  type RouteObject,
+  RouterProvider,
+} from "react-router";
 import { Layout } from "./layout/Layout";
 import { Onboarding } from "./onboarding/Onboarding";
-import { Placeholder } from "./pages/Placeholder";
+import { About } from "./pages/About";
+import { Calculation } from "./pages/Calculation";
 import { Progress, progressLoader } from "./pages/Progress";
-import { Settings } from "./pages/Settings";
+import { Saved, savedLoader } from "./pages/Saved";
+import { SavedRecipe } from "./pages/SavedRecipe";
+import { Settings, settingsLoader } from "./pages/Settings";
 import { Shopping, shoppingLoader } from "./pages/Shopping";
 import { Today, todayLoader } from "./pages/Today";
 import { Week } from "./pages/Week";
@@ -15,14 +24,16 @@ async function onboarded(): Promise<boolean> {
   return (await storage.get("profile", SINGLE_KEY)) !== undefined;
 }
 
-function page(key: PageKey) {
-  if (key === "today") return { element: <Today />, loader: todayLoader };
-  if (key === "week") return { element: <Week />, loader: todayLoader };
-  if (key === "shopping") return { element: <Shopping />, loader: shoppingLoader };
-  if (key === "progress") return { element: <Progress />, loader: progressLoader };
-  if (key === "settings") return { element: <Settings /> };
-  return { element: <Placeholder page={key} /> };
-}
+const PAGE_ROUTES: Record<Exclude<PageKey, "onboarding">, RouteObject> = {
+  today: { element: <Today />, loader: todayLoader },
+  week: { element: <Week />, loader: todayLoader },
+  shopping: { element: <Shopping />, loader: shoppingLoader },
+  progress: { element: <Progress />, loader: progressLoader },
+  saved: { element: <Saved />, loader: savedLoader },
+  settings: { element: <Settings />, loader: settingsLoader },
+  about: { element: <About /> },
+  calculation: { element: <Calculation /> },
+};
 
 const router = createBrowserRouter([
   {
@@ -37,7 +48,10 @@ const router = createBrowserRouter([
     HydrateFallback: () => null,
     children: [
       { index: true, element: <Navigate to="/today" replace /> },
-      ...PAGES.filter((p) => p.key !== "onboarding").map((p) => ({ path: p.path, ...page(p.key) })),
+      ...PAGES.flatMap((p) =>
+        p.key === "onboarding" ? [] : [{ path: p.path, ...PAGE_ROUTES[p.key] }],
+      ),
+      { path: "/saved/:id", element: <SavedRecipe />, loader: savedLoader },
       { path: "*", element: <Navigate to="/today" replace /> },
     ],
   },

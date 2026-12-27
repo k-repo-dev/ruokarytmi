@@ -5,8 +5,11 @@ import { Note, YesNo } from "./fields";
 export function EligibilityStep({
   draft,
   update,
+  askAdult = true,
 }: {
   draft: Draft;
+  /** Settings leaves it out: only adults get there, and the age has its own limits. */
+  askAdult?: boolean;
   update: (change: Partial<Draft["eligibility"]>) => void;
 }) {
   const { t } = useTranslation();
@@ -14,14 +17,16 @@ export function EligibilityStep({
   const yesNo = { yes: t("common.yes"), no: t("common.no") };
   return (
     <>
-      <YesNo
-        label={t("onboarding.eligibility.adult")}
-        value={e.isAdult}
-        onChange={(isAdult) => {
-          update({ isAdult });
-        }}
-        {...yesNo}
-      />
+      {askAdult && (
+        <YesNo
+          label={t("onboarding.eligibility.adult")}
+          value={e.isAdult}
+          onChange={(isAdult) => {
+            update({ isAdult });
+          }}
+          {...yesNo}
+        />
+      )}
       <YesNo
         label={t("onboarding.eligibility.pregnant")}
         value={e.pregnantOrBreastfeeding}
