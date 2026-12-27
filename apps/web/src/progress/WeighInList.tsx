@@ -20,6 +20,7 @@ export function WeighInList(props: {
   profile: Profile;
   onEdit: (record: WeighInRecord) => void;
   onDelete: (date: string) => Promise<void>;
+  today: string;
 }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
@@ -28,7 +29,13 @@ export function WeighInList(props: {
   const [deleting, setDeleting] = useState<WeighInRecord | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const day = (date: string) =>
-    new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "UTC" }).format(dateOf(date));
+    new Intl.DateTimeFormat(lang, {
+      day: "numeric",
+      month: "short",
+      // The year only when it isn't this one, so a row fits on a phone.
+      ...(date.slice(0, 4) === props.today.slice(0, 4) ? {} : { year: "numeric" }),
+      timeZone: "UTC",
+    }).format(dateOf(date));
   const newest = [...props.weighIns].reverse();
   const shown = all ? newest : newest.slice(0, SHORT);
 

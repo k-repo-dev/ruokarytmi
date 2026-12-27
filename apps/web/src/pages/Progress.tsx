@@ -3,7 +3,10 @@ import { useTranslation } from "react-i18next";
 import { useLoaderData, useRevalidator } from "react-router";
 import { formatGoal, formatNumber } from "../format";
 import type { ProgressData } from "../progress/data";
+import { Feedback } from "../progress/Feedback";
 import { card } from "../progress/styles";
+import { SummaryCards } from "../progress/SummaryCards";
+import { progressSummary } from "../progress/summary";
 import { WeighInList } from "../progress/WeighInList";
 import { WeightChart } from "../progress/WeightChart";
 import { WeightForm } from "../progress/WeightForm";
@@ -23,6 +26,7 @@ export function Progress() {
   const { weighIns, today } = data;
   const profile = data.profile?.profile;
   const first = weighIns[0];
+  const summary = progressSummary(data);
   const goal = data.phase?.goal ?? 0;
   const direction = goal < 0 ? "lose" : goal > 0 ? "gain" : "maintain";
 
@@ -82,9 +86,12 @@ export function Progress() {
 
       {profile && weighIns.length > 0 ? (
         <>
+          <SummaryCards summary={summary} />
           <WeightChart weighIns={weighIns} today={today} />
+          <Feedback data={data} summary={summary} />
           <WeighInList
             weighIns={weighIns}
+            today={today}
             profile={profile}
             onEdit={(record) => void run(storage.put("weighIns", record))}
             onDelete={(date) => run(storage.remove("weighIns", date))}

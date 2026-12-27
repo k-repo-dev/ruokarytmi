@@ -145,3 +145,87 @@ test("a range without weigh-ins says so", async ({ page }) => {
   await page.getByRole("radio", { name: P.chart.ranges.all }).click();
   await expect(chart(page).locator("circle")).toHaveCount(1);
 });
+
+test("logging updates the summary", async ({ page }) => {
+  await open(page, [[1, 80.4]]);
+  const cards = page.locator("dl");
+  await expect(cards).toContainText("80.4 kg");
+  await expect(cards).toContainText("expected about -0.13 kg");
+  await page.getByLabel(P.log.label).fill("79,6");
+  await page.getByRole("button", { name: P.log.submit }).click();
+  await expect(cards).toContainText("80.0 kg");
+  await expect(cards).toContainText("2 weigh-ins in the last 7 days");
+  await expect(page.getByTestId("feedback")).toContainText(P.feedback.noTrend);
+});
+
+test("losing more than 1% a week for two weeks shows the warning; axe passes", async ({ page }) => {
+  await open(
+    page,
+    Array.from({ length: 21 }, (_, i): [number, number] => [i, 80 + i * 0.15]),
+  );
+  await expect(page.getByTestId("feedback")).toHaveText(P.feedback.tooFast);
+  await expectNoAxeViolations(page);
+});
+
+/** An empty 7-day plan that ended yesterday, and a schedule in its first week. */
+async function weekEnded(page: Page): Promise<void> {
+  const dates = await Promise.all([7, 6, 5, 4, 3, 2, 1].map((n) => daysAgo(page, n)));
+  const days = dates.map((date) => ({
+    date,
+    meals: [],
+    totals: { kcal: 0, proteinG: 0, fatG: 0, carbG: 0 },
+    status: { kind: "onTarget" },
+  }));
+  const weekStart = dates[0] ?? "";
+  await putRecords(page, [
+    ["plans", weekStart, { weekStart, plan: { days, emptySlots: [] }, fixed: {} }],
+    ["phase", "current", { goal: -10, schedule: [-5, -10], weekIndex: 0 }],
+  ]);
+}
+
+/** Plans the new week from Today, then opens Progress. */
+async function planNextWeek(page: Page): Promise<void> {
+  await page.goto("/today");
+  await page.getByRole("button", { name: en.today.empty.plan }).click();
+  await expect(page.getByRole("region", { name: en.today.meals })).toBeVisible();
+  await page.goto("/progress");
+}
+
+test("planning the next week with 3 weigh-ins updates the weight and the week's goal", async ({
+  page,
+}) => {
+  await open(page, [
+    [5, 79],
+    [3, 78],
+    [1, 77],
+  ]);
+  await weekEnded(page);
+  await page.reload();
+  await expect(page.locator("dl")).toContainText(P.summary.withPlan);
+  await planNextWeek(page);
+  await expect(page.getByTestId("last-update")).toContainText("7-day average, 78.0 kg");
+  const today = await daysAgo(page, 0);
+  expect(await getRecords(page, "phase")).toEqual([
+    {
+      goal: -10,
+      schedule: [-5, -10],
+      weekIndex: 1,
+      lastUpdate: { date: today, recomputed: true },
+    },
+  ]);
+  expect(await getRecords(page, "profile")).toMatchObject([{ profile: { weightKg: 78 } }]);
+  await expectNoAxeViolations(page);
+});
+
+test("with 2 weigh-ins the weight stays and Progress says why", async ({ page }) => {
+  await open(page, [
+    [3, 78],
+    [1, 77],
+  ]);
+  await weekEnded(page);
+  await planNextWeek(page);
+  await expect(page.getByTestId("last-update")).toContainText(
+    "fewer than 3 weigh-ins in 7 days, so your targets still use 80.0 kg",
+  );
+  expect(await getRecords(page, "phase")).toMatchObject([{ weekIndex: 1 }]);
+});

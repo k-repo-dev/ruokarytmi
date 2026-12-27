@@ -23,10 +23,11 @@ export function formatDiffPct(value: number, language: string): string {
   }).format(value / 100);
 }
 
-/** A signed whole number: +4, −10, 0. */
-export function formatSigned(value: number, language: string): string {
+/** A signed number, whole by default: +4, −10, 0. */
+export function formatSigned(value: number, language: string, decimals = 0): string {
   return new Intl.NumberFormat(language, {
     signDisplay: "exceptZero",
-    maximumFractionDigits: 0,
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
   }).format(value);
 }

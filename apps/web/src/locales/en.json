@@ -433,6 +433,31 @@
       "summaryWeighIns": "Weight: {{from}} kg on {{fromDate}}, {{to}} kg on {{toDate}}.",
       "summaryAverage": "7-day average: {{from}} kg on {{fromDate}}, {{to}} kg on {{toDate}}.",
       "summaryWeekly": "Weekly average: {{from}} kg in the week of {{fromDate}}, {{to}} kg in the week of {{toDate}}."
+    },
+    "summary": {
+      "label": "Summary",
+      "none": "–",
+      "weighIns_one": "{{count}} weigh-in in the last 7 days",
+      "weighIns_other": "{{count}} weigh-ins in the last 7 days",
+      "trend": "Trend per week",
+      "expected": "expected about {{kg}} kg",
+      "next": "Next target update",
+      "withPlan": "With next plan",
+      "uses": "uses your 7-day average"
+    },
+    "feedback": {
+      "noTrend": "The trend shows once you have weighed in for about two weeks.",
+      "close": "Your weight is changing about as estimated.",
+      "losingFaster": "You’re losing faster than the estimate, which is common in the first weeks.",
+      "lower": "Your weight is trending lower than the estimate.",
+      "higher": "Your weight is trending higher than the estimate. Water and salt can hide a change for a week or two.",
+      "stays": "The trend alone never changes your targets.",
+      "tooFast": "You’ve lost more than 1% of your body weight a week for two weeks in a row. That is faster than recommended. Eat a little more, and talk to a doctor or dietitian if it continues."
+    },
+    "update": {
+      "recomputed": "Last update {{date}}: your targets now use your 7-day average, {{kg}} kg.",
+      "tooFewWeighIns": "Last update {{date}}: there were fewer than 3 weigh-ins in 7 days, so your targets still use {{kg}} kg.",
+      "floor": "This week’s goal is {{goal}} instead of {{planned}}, because {{planned}} would go under {{kcal}} kcal a day."
     }
   }
 }
