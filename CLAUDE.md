@@ -242,7 +242,7 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     it off doesn't bring the old goal back. An unedited weight keeps its full precision.
   - Empty slots (#53): the notice on Week lists the plan's `emptySlots`; Today's leaves out a slot the
     shown day still has a meal for. The food forms compute them live with `eligibleRecipes` on the
-    library. When no slot has a recipe, it says the plan has no meals instead of spreading energy.
+    library. When no slot has a recipe, it says the plan has no meals, not that others grow.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 

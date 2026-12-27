@@ -233,7 +233,7 @@ test("food: vegan without soy warns that no breakfast fits, before the plan is m
   await expect(notice).toHaveCount(0);
   await page.getByRole("checkbox", { name: en.allergens.soy }).click({ force: true });
   await expect(notice).toHaveText(
-    "No recipe fits your choices for: breakfast. Its energy is spread over your other meals.",
+    "No recipe fits your choices for: breakfast. Your other meals are made larger, but may not make up for all of it.",
   );
   await expectNoAxeViolations(page);
 });

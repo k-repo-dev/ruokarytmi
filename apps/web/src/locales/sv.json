@@ -550,8 +550,8 @@
   },
   "emptySlots": {
     "title": "Inget recept passar dina val för: {{slots}}.",
-    "spread_one": "Måltidens energi fördelas på dina andra måltider.",
-    "spread_other": "Måltidernas energi fördelas på dina andra måltider.",
+    "spread_one": "Dina andra måltider görs större, men de räcker kanske inte hela vägen.",
+    "spread_other": "Dina andra måltider görs större, men de räcker kanske inte hela vägen.",
     "all": "Planen har inga måltider.",
     "change": "Ändra dina matinställningar"
   }

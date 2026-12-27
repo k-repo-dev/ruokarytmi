@@ -4,7 +4,7 @@ import { expectNoAxeViolations } from "./axe";
 import { getRecords, ONBOARDED, putRecords, seedOnboarded } from "./seed";
 
 const NOTICE =
-  "No recipe fits your choices for: breakfast. Its energy is spread over your other meals.";
+  "No recipe fits your choices for: breakfast. Your other meals are made larger, but may not make up for all of it.";
 const notice = (page: Page) => page.getByTestId("empty-slots");
 
 /** Case A onboarded with a week planned from today. */

@@ -550,8 +550,8 @@
   },
   "emptySlots": {
     "title": "No recipe fits your choices for: {{slots}}.",
-    "spread_one": "Its energy is spread over your other meals.",
-    "spread_other": "Their energy is spread over your other meals.",
+    "spread_one": "Your other meals are made larger, but may not make up for all of it.",
+    "spread_other": "Your other meals are made larger, but may not make up for all of it.",
     "all": "The plan has no meals.",
     "change": "Change your food settings"
   }
