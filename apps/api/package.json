@@ -18,7 +18,7 @@
     "wrangler": "^4.177.0"
   },
   "dependencies": {
-    "hono": "^5.0.6",
-    "zod": "^4.6.7"
+    "@ruokarytmi/core": "workspace:*",
+    "hono": "^5.0.6"
   }
 }
