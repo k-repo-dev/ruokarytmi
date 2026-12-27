@@ -1,0 +1,5 @@
+{
+  "name": "ruokarytmi",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+}
