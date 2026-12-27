@@ -1,4 +1,4 @@
-import { ALLERGENS, type Exclusions, type MealSlot } from "@ruokarytmi/core";
+import { ALLERGENS, type Exclusions, type MealSlot, replanWeek } from "@ruokarytmi/core";
 import { nutritionLookup } from "@ruokarytmi/fooddb";
 import { describe, expect, test } from "vitest";
 import { SAMPLES } from "../storage/storage.fixtures";
@@ -56,10 +56,24 @@ describe("slotsWithoutRecipe equals the plan's emptySlots", () => {
   });
 
   test("for each diet without each allergen, and without all of them", () => {
+    // Re-planning a week with no days gives the planner's emptySlots without solving any meals.
+    const replanned = (exclusions: Exclusions) =>
+      replanWeek({
+        targets: { kcal: 2620, proteinG: 176, fatG: 73, carbG: 315 },
+        slots,
+        recipes: libraryRecipes(),
+        exclusions,
+        batchCooking: false,
+        seed: 1,
+        lookup: nutritionLookup,
+        week: { days: [], emptySlots: [] },
+        fromDate: "2026-12-28",
+        fixed: {},
+      }).plan.emptySlots;
     for (const diet of ["omnivore", "vegetarian", "vegan"] as const) {
       for (const allergens of [...ALLERGENS.map((a) => [a]), [...ALLERGENS]]) {
         const exclusions = { diet, allergens };
-        expect(slotsWithoutRecipe(slots, exclusions)).toEqual(planned(exclusions));
+        expect(slotsWithoutRecipe(slots, exclusions)).toEqual(replanned(exclusions));
       }
     }
   });
