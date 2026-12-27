@@ -424,7 +424,7 @@
         "month": "Månad",
         "threeMonths": "3 mån",
         "year": "År",
-        "all": "Alla"
+        "all": "Allt"
       },
       "weighIn": "Vägning",
       "weekly": "Veckosnitt",
@@ -449,9 +449,9 @@
       "noTrend": "Förändringen visas när du har vägt dig i ungefär två veckor.",
       "close": "Din vikt ändras ungefär som beräknat.",
       "losingFaster": "Du går ner snabbare än beräknat, vilket är vanligt de första veckorna.",
-      "lower": "Din vikt utvecklas lägre än beräknat.",
-      "higher": "Din vikt utvecklas högre än beräknat. Vätska och salt kan dölja en förändring i en vecka eller två.",
-      "stays": "Enbart viktförändringen ändrar aldrig dina mål.",
+      "lower": "Din vikttrend ligger lägre än beräknat.",
+      "higher": "Din vikttrend ligger högre än beräknat. Vätska och salt kan dölja en förändring i en vecka eller två.",
+      "stays": "Trenden ensam ändrar aldrig dina mål.",
       "tooFast": "Du har gått ner mer än 1 % av din kroppsvikt i veckan två veckor i rad. Det är snabbare än rekommenderat. Ät lite mer och prata med en läkare eller dietist om det fortsätter."
     },
     "update": {

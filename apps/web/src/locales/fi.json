@@ -449,9 +449,9 @@
       "noTrend": "Muutos näkyy, kun olet punninnut itsesi noin kahden viikon ajan.",
       "close": "Painosi muuttuu suunnilleen arvion mukaan.",
       "losingFaster": "Painosi laskee arviota nopeammin, mikä on tavallista ensimmäisinä viikkoina.",
-      "lower": "Painosi kehittyy arviota alemmas.",
-      "higher": "Painosi kehittyy arviota ylemmäs. Neste ja suola voivat peittää muutoksen viikoksi tai kahdeksi.",
-      "stays": "Pelkkä painon muutos ei koskaan muuta tavoitteitasi.",
+      "lower": "Painosi trendi on arviota alempi.",
+      "higher": "Painosi trendi on arviota ylempi. Neste ja suola voivat peittää muutoksen viikoksi tai kahdeksi.",
+      "stays": "Trendi ei yksin muuta tavoitteitasi.",
       "tooFast": "Painosi on laskenut yli 1 % viikossa kahtena viikkona peräkkäin. Se on suositeltua nopeammin. Syö hieman enemmän ja keskustele lääkärin tai ravitsemusterapeutin kanssa, jos tahti jatkuu."
     },
     "update": {
