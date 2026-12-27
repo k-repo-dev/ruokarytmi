@@ -415,6 +415,24 @@
     "empty": {
       "title": "Inga vägningar än",
       "text": "Spara din vikt för att se hur den ändras. Väg dig på morgonen, efter toalettbesöket och före maten, minst 3 dagar i veckan."
+    },
+    "average": "7-dagarssnitt",
+    "chart": {
+      "range": "Tidsperiod",
+      "ranges": {
+        "week": "Vecka",
+        "month": "Månad",
+        "threeMonths": "3 mån",
+        "year": "År",
+        "all": "Alla"
+      },
+      "weighIn": "Vägning",
+      "weekly": "Veckosnitt",
+      "note": "Perioder längre än en månad visar veckosnitt.",
+      "empty": "Inga vägningar under den här perioden.",
+      "summaryWeighIns": "Vikt: {{from}} kg den {{fromDate}}, {{to}} kg den {{toDate}}.",
+      "summaryAverage": "7-dagarssnitt: {{from}} kg den {{fromDate}}, {{to}} kg den {{toDate}}.",
+      "summaryWeekly": "Veckosnitt: {{from}} kg veckan från {{fromDate}}, {{to}} kg veckan från {{toDate}}."
     }
   }
 }

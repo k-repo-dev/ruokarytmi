@@ -5,6 +5,7 @@ import { formatGoal, formatNumber } from "../format";
 import type { ProgressData } from "../progress/data";
 import { card } from "../progress/styles";
 import { WeighInList } from "../progress/WeighInList";
+import { WeightChart } from "../progress/WeightChart";
 import { WeightForm } from "../progress/WeightForm";
 import { storage } from "../storage";
 import { dateOf } from "../today/day";
@@ -80,12 +81,15 @@ export function Progress() {
       )}
 
       {profile && weighIns.length > 0 ? (
-        <WeighInList
-          weighIns={weighIns}
-          profile={profile}
-          onEdit={(record) => void run(storage.put("weighIns", record))}
-          onDelete={(date) => run(storage.remove("weighIns", date))}
-        />
+        <>
+          <WeightChart weighIns={weighIns} today={today} />
+          <WeighInList
+            weighIns={weighIns}
+            profile={profile}
+            onEdit={(record) => void run(storage.put("weighIns", record))}
+            onDelete={(date) => run(storage.remove("weighIns", date))}
+          />
+        </>
       ) : (
         <section className={`${card} flex flex-col gap-2`}>
           <h2 className="font-display text-xl font-extrabold">{t("progress.empty.title")}</h2>

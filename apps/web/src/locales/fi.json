@@ -415,6 +415,24 @@
     "empty": {
       "title": "Ei vielä punnituksia",
       "text": "Tallenna painosi, niin näet, miten se muuttuu. Punnitse itsesi aamulla vessakäynnin jälkeen ennen syömistä, vähintään 3 päivänä viikossa."
+    },
+    "average": "7 päivän keskiarvo",
+    "chart": {
+      "range": "Aikaväli",
+      "ranges": {
+        "week": "Viikko",
+        "month": "Kuukausi",
+        "threeMonths": "3 kk",
+        "year": "Vuosi",
+        "all": "Kaikki"
+      },
+      "weighIn": "Punnitus",
+      "weekly": "Viikkokeskiarvo",
+      "note": "Yli kuukauden aikavälit näyttävät viikkokeskiarvot.",
+      "empty": "Ei punnituksia tällä aikavälillä.",
+      "summaryWeighIns": "Paino: {{from}} kg {{fromDate}}, {{to}} kg {{toDate}}.",
+      "summaryAverage": "7 päivän keskiarvo: {{from}} kg {{fromDate}}, {{to}} kg {{toDate}}.",
+      "summaryWeekly": "Viikkokeskiarvo: {{from}} kg viikolla, joka alkoi {{fromDate}}, {{to}} kg viikolla, joka alkoi {{toDate}}."
     }
   }
 }

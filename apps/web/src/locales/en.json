@@ -415,6 +415,24 @@
     "empty": {
       "title": "No weigh-ins yet",
       "text": "Log your weight to see how it changes. Weigh yourself in the morning, after the toilet and before eating, at least 3 days a week."
+    },
+    "average": "7-day average",
+    "chart": {
+      "range": "Time range",
+      "ranges": {
+        "week": "Week",
+        "month": "Month",
+        "threeMonths": "3 months",
+        "year": "Year",
+        "all": "All"
+      },
+      "weighIn": "Weigh-in",
+      "weekly": "Weekly average",
+      "note": "Ranges longer than a month show weekly averages.",
+      "empty": "No weigh-ins in this range.",
+      "summaryWeighIns": "Weight: {{from}} kg on {{fromDate}}, {{to}} kg on {{toDate}}.",
+      "summaryAverage": "7-day average: {{from}} kg on {{fromDate}}, {{to}} kg on {{toDate}}.",
+      "summaryWeekly": "Weekly average: {{from}} kg in the week of {{fromDate}}, {{to}} kg in the week of {{toDate}}."
     }
   }
 }

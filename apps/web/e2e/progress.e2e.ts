@@ -96,3 +96,52 @@ test("the list shows the newest 7 until all are asked for", async ({ page }) => 
   await page.getByRole("button", { name: "Show all 9" }).click();
   await expect(rows(page)).toHaveCount(9);
 });
+
+const chart = (page: Page) => page.getByRole("region", { name: P.weight }).getByRole("img");
+
+test("logging updates the chart", async ({ page }) => {
+  await open(page, [[2, 80]]);
+  await expect(chart(page).locator("circle")).toHaveCount(1);
+  await page.getByLabel(P.log.label).fill("79,6");
+  await page.getByRole("button", { name: P.log.submit }).click();
+  await expect(chart(page).locator("circle")).toHaveCount(2);
+  await expect(chart(page)).toHaveAccessibleName(/^Weight: 80\.0 kg on .+, 79\.6 kg on .+\.$/);
+});
+
+test("each time range switches the chart; axe passes", async ({ page }) => {
+  await open(
+    page,
+    Array.from({ length: 200 }, (_, i): [number, number] => [i * 2, 80 + i / 20]),
+  );
+  const pick = async (range: keyof typeof P.chart.ranges) => {
+    const button = page.getByRole("radio", { name: P.chart.ranges[range], exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-checked", "true");
+  };
+  const dots = chart(page).locator("circle");
+  await expect(dots).toHaveCount(15);
+  await expect(chart(page)).toHaveAttribute("data-kind", "daily");
+  await pick("week");
+  await expect(dots).toHaveCount(4);
+  await expectNoAxeViolations(page);
+  // 91 and 365 days give 13–14 and 52–53 weeks with weigh-ins, depending on today's weekday.
+  await pick("threeMonths");
+  await expect(chart(page)).toHaveAttribute("data-kind", "weekly");
+  expect([13, 14]).toContain(await dots.count());
+  await pick("year");
+  expect([52, 53]).toContain(await dots.count());
+  await pick("all");
+  expect([57, 58]).toContain(await dots.count());
+  await pick("month");
+  await expect(dots).toHaveCount(15);
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Enter");
+  await expect(dots).toHaveCount(4);
+});
+
+test("a range without weigh-ins says so", async ({ page }) => {
+  await open(page, [[40, 80]]);
+  await expect(page.getByText(P.chart.empty)).toBeVisible();
+  await page.getByRole("radio", { name: P.chart.ranges.all }).click();
+  await expect(chart(page).locator("circle")).toHaveCount(1);
+});
