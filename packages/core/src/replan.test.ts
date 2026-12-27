@@ -214,6 +214,58 @@ describe("replanWeek", () => {
     );
   });
 
+  describe("new exclusions (D8)", () => {
+    const milk = [
+      ...library.filter((r) => r.slots[0] === "lunch" && r.id !== "l-milk"),
+      recipe("d-milk", "dinner", ["milk"]),
+    ];
+    const recipes = [...library, recipe("d-milk", "dinner", ["milk"])];
+    const exclusions = { allergens: ["milk" as const], diet: "omnivore" as const };
+    /** Every dinner has milk. */
+    const old = (batchCooking: boolean) => planWeek({ ...request, recipes: milk, batchCooking });
+    const dinners = (plan: WeekPlan) => plan.days.map((d) => d.meals.at(-1)?.recipeId);
+
+    test("a locked meal that breaks them is replaced and unlocked; other locked meals stay", () => {
+      const before = old(false);
+      const { plan, fixed } = replan({
+        week: before,
+        recipes,
+        exclusions,
+        fixed: { [at(0)]: { locked: [0, 1], eaten: [] }, [at(1)]: { locked: [1], eaten: [] } },
+      });
+      expect(dinners(plan)).not.toContain("d-milk");
+      expect(plan.days[0]?.meals[0]).toEqual(before.days[0]?.meals[0]);
+      expect(fixed[at(0)]).toEqual({ locked: [0], eaten: [] });
+      expect(fixed[at(1)]).toEqual({ locked: [], eaten: [] });
+    });
+
+    test("an eaten meal that breaks them stays, but is not repeated the next day", () => {
+      const before = old(true);
+      const { plan, fixed } = replan({
+        week: before,
+        recipes,
+        exclusions,
+        batchCooking: true,
+        fixed: { [at(0)]: { locked: [1], eaten: [1] } },
+      });
+      expect(plan.days[0]?.meals[1]?.recipeId).toBe("d-milk");
+      expect(fixed[at(0)]).toEqual({ locked: [1], eaten: [1] });
+      expect(dinners(plan).slice(1)).not.toContain("d-milk");
+      expect(links(plan).filter(([d]) => d === at(0) || d === at(1))).toEqual([]);
+    });
+
+    test("a dinner before fromDate that breaks them is not repeated either", () => {
+      const { plan } = replan({
+        week: old(true),
+        recipes,
+        exclusions,
+        batchCooking: true,
+        fromDate: at(1),
+      });
+      expect(dinners(plan).slice(1)).not.toContain("d-milk");
+    });
+  });
+
   test("throws on a bad fromDate, a fixed index that is no meal, or a kept meal's unknown recipe", () => {
     const old = week(false);
     expect(() => replan({ week: old, fromDate: "2026-02-30" })).toThrow(/fromDate/);

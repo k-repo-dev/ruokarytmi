@@ -46,6 +46,9 @@ const unlinked = ({ slot, recipeId, pieces, grams }: PlannedMeal): PlannedMeal =
  * Batch cooking pairs days by position, as `planWeek` does (1→2, 3→4, 5→6): a re-planned second
  * day repeats its partner's dinner, also when that day is kept or its dinner is eaten or locked,
  * unless its own dinner is kept. Every other link that touches a re-planned day is removed.
+ *
+ * The exclusions win over all of it (D8): a locked meal that no longer fits them is unlocked and
+ * replaced, and a dinner that doesn't fit is not repeated. Only eaten meals stay regardless.
  * Throws on an invalid `fromDate`, a `fixed` index that is not a meal of its day, or a kept meal
  * whose recipe is in neither `recipes` nor `keptRecipes`.
  */
@@ -62,6 +65,9 @@ export function replanWeek(req: ReplanRequest): Replanned {
     if (!recipe) throw new Error(`unknown recipe ${id}`);
     return recipe;
   };
+  /** Whether a planned meal's recipe still fits the exclusions (D8). */
+  const fits = (meal: PlannedMeal) =>
+    eligibleRecipes([recipeOf(meal.recipeId)], meal.slot, req.exclusions, req.lookup).length > 0;
   const eligible: Partial<Record<MealSlot, Recipe[]>> = {};
   const eligibleFor = (slot: MealSlot) =>
     (eligible[slot] ??= eligibleRecipes(req.recipes, slot, req.exclusions, req.lookup));
@@ -82,12 +88,16 @@ export function replanWeek(req: ReplanRequest): Replanned {
       return;
     }
     const fixed = req.fixed[old.date] ?? { locked: [], eaten: [] };
-    const kept = new Set([...fixed.locked, ...fixed.eaten]);
-    for (const i of kept) {
+    for (const i of [...fixed.locked, ...fixed.eaten]) {
       if (!Number.isInteger(i) || i < 0 || i >= old.meals.length) {
         throw new Error(`fixed meal ${String(i)} is not a meal index of ${old.date}`);
       }
     }
+    const locked = fixed.locked.filter((i) => {
+      const meal = old.meals[i];
+      return fixed.eaten.includes(i) || (meal !== undefined && fits(meal));
+    });
+    const kept = new Set([...locked, ...fixed.eaten]);
     const slots = kept.size > 0 ? old.meals.map((m) => m.slot) : req.slots;
     const pins: NonNullable<DayInput["pins"]> = {};
     for (const i of kept) {
@@ -102,7 +112,7 @@ export function replanWeek(req: ReplanRequest): Replanned {
         : undefined;
     const dinnerAt = slots.findIndex((slot, s) => slot === "dinner" && pins[s] === undefined);
     const keptDinner = slots.some((slot, s) => slot === "dinner" && pins[s] !== undefined);
-    if (source && dinnerAt >= 0 && !keptDinner) {
+    if (source && fits(source) && dinnerAt >= 0 && !keptDinner) {
       pins[dinnerAt] = { recipe: recipeOf(source.recipeId), meal: unlinked(source) };
       pairs.push([d - 1, d]);
     }
@@ -127,7 +137,9 @@ export function replanWeek(req: ReplanRequest): Replanned {
         if (pins[s] !== undefined || eligibleFor(slot).length > 0) at++;
       });
       const move = (list: number[]) => list.map((i) => position[i] ?? i);
-      fixedOut[old.date] = { locked: move(fixed.locked), eaten: move(fixed.eaten) };
+      fixedOut[old.date] = { locked: move(locked), eaten: move(fixed.eaten) };
+    } else if (fixed.locked.length > 0) {
+      fixedOut[old.date] = { locked: [], eaten: [] };
     }
   });
 

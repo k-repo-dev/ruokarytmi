@@ -5,7 +5,7 @@ import { Placeholder } from "./pages/Placeholder";
 import { Progress, progressLoader } from "./pages/Progress";
 import { Saved, savedLoader } from "./pages/Saved";
 import { SavedRecipe } from "./pages/SavedRecipe";
-import { Settings } from "./pages/Settings";
+import { Settings, settingsLoader } from "./pages/Settings";
 import { Shopping, shoppingLoader } from "./pages/Shopping";
 import { Today, todayLoader } from "./pages/Today";
 import { Week } from "./pages/Week";
@@ -23,7 +23,7 @@ function page(key: PageKey) {
   if (key === "shopping") return { element: <Shopping />, loader: shoppingLoader };
   if (key === "progress") return { element: <Progress />, loader: progressLoader };
   if (key === "saved") return { element: <Saved />, loader: savedLoader };
-  if (key === "settings") return { element: <Settings /> };
+  if (key === "settings") return { element: <Settings />, loader: settingsLoader };
   return { element: <Placeholder page={key} /> };
 }
 

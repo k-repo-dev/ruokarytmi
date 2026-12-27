@@ -479,5 +479,26 @@
     "removeTitle": "Ta bort det här receptet?",
     "removeText": "{{name}} tas bort från dina sparade recept. Det går inte att ångra.",
     "inPlan": "En plan använder det här receptet, så det kan inte tas bort: måltiden skulle försvinna från planen."
+  },
+  "settings": {
+    "save": "Spara",
+    "saved": "Sparat.",
+    "replans": "När du sparar en ändring planeras {{range}} om.",
+    "noPlan": "Din nästa plan använder ändringen.",
+    "profile": {
+      "title": "Profil"
+    },
+    "goal": {
+      "title": "Mål",
+      "styleHelp": "Det nya målet är mer än ett steg från veckans mål.",
+      "schedule": "Vecka för vecka",
+      "week": "Vecka {{week}}",
+      "weekOn": "Från vecka {{week}}",
+      "scheduleHelp": "Den första veckan börjar nu. Nästa börjar när du planerar din nästa vecka."
+    },
+    "food": {
+      "title": "Mat",
+      "locked": "Låsta måltider som inte passar din kost eller dina allergener byts ut. Ätna måltider blir kvar."
+    }
   }
 }

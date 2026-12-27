@@ -1,12 +1,29 @@
+import { useTranslation } from "react-i18next";
+import { useLoaderData } from "react-router";
+import { setLanguage } from "../i18n";
+import { LANGUAGES, pickLanguage } from "../language";
+import { Choice } from "../onboarding/fields";
+import type { SettingsData } from "../settings/data";
+import { UserSettings } from "../settings/UserSettings";
 import { DataSection } from "./DataSection";
-import { Placeholder } from "./Placeholder";
 
-/** Settings: for now only the data section (#17); #23 builds the rest. */
+export { settingsLoader } from "../settings/data";
+
+/** Everything onboarding asked, the language, and the user's data (E4, G6). */
 export function Settings() {
+  const { t, i18n } = useTranslation();
+  const data = useLoaderData<SettingsData>();
   return (
-    <>
-      <Placeholder page="settings" />
+    <div className="flex flex-col gap-8">
+      <h1 className="font-display text-3xl font-extrabold md:text-4xl">{t("page.settings")}</h1>
+      <Choice
+        label={t("language.label")}
+        value={pickLanguage(i18n.language, [])}
+        onChange={setLanguage}
+        options={LANGUAGES.map((l) => ({ value: l, label: t(`language.${l}`) }))}
+      />
+      {data.records && <UserSettings data={data} records={data.records} />}
       <DataSection />
-    </>
+    </div>
   );
 }

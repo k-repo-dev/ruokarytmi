@@ -479,5 +479,26 @@
     "removeTitle": "Poistetaanko tämä resepti?",
     "removeText": "{{name}} poistetaan tallennetuista resepteistä. Poistoa ei voi perua.",
     "inPlan": "Suunnitelma käyttää tätä reseptiä, joten sitä ei voi poistaa: ateria katoaisi suunnitelmasta."
+  },
+  "settings": {
+    "save": "Tallenna",
+    "saved": "Tallennettu.",
+    "replans": "Muutoksen tallentaminen suunnittelee uudelleen päivät {{range}}.",
+    "noPlan": "Seuraava suunnitelmasi käyttää muutosta.",
+    "profile": {
+      "title": "Profiili"
+    },
+    "goal": {
+      "title": "Tavoite",
+      "styleHelp": "Uusi tavoite on yli yhden askeleen päässä tämän viikon tavoitteesta.",
+      "schedule": "Viikko viikolta",
+      "week": "Viikko {{week}}",
+      "weekOn": "Viikosta {{week}} alkaen",
+      "scheduleHelp": "Ensimmäinen viikko alkaa heti. Seuraava alkaa, kun suunnittelet seuraavan viikon."
+    },
+    "food": {
+      "title": "Ruoka",
+      "locked": "Lukitut ateriat, jotka eivät sovi ruokavalioosi tai allergeeneihisi, vaihdetaan. Syödyt ateriat säilyvät."
+    }
   }
 }

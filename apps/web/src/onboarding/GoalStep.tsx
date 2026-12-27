@@ -1,4 +1,4 @@
-import type { Profile, TransitionStyle } from "@ruokarytmi/core";
+import type { GoalPercent, Profile, TransitionStyle } from "@ruokarytmi/core";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "../format";
 import { Choice } from "./fields";
@@ -24,10 +24,13 @@ export function GoalStep({
   profile,
   choice,
   update,
+  from,
 }: {
   profile: Profile;
   choice: GoalChoice;
   update: (change: Partial<GoalChoice>) => void;
+  /** This week's goal, when changing it in Settings; onboarding asks how the user has eaten. */
+  from?: GoalPercent;
 }) {
   const { t, i18n } = useTranslation();
   const available = goalAvailability(profile);
@@ -40,12 +43,13 @@ export function GoalStep({
   };
   const showPace = choice.direction === "lose" || choice.direction === "gain";
   const paceBlocked = (p: Pace) => (choice.direction === "lose" ? available.pace[p] : null);
-  const schedule = goalSchedule(choice);
+  const schedule = goalSchedule(choice, from);
+  const directions = from === undefined ? DIRECTIONS : DIRECTIONS.filter((d) => d !== "unsure");
 
   return (
     <div className="grid items-start gap-7 md:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="flex min-w-0 flex-col gap-6">
-        <p className="text-muted">{t("onboarding.goal.intro")}</p>
+        {from === undefined && <p className="text-muted">{t("onboarding.goal.intro")}</p>}
         <Choice
           label={t("onboarding.goal.goal")}
           value={choice.direction}
@@ -53,7 +57,7 @@ export function GoalStep({
             const keepPace = direction !== "lose" || available.pace[choice.pace] === null;
             update({ direction, pace: keepPace ? choice.pace : "comfortable" });
           }}
-          options={DIRECTIONS.map((d) => ({
+          options={directions.map((d) => ({
             value: d,
             label: t(`onboarding.goal.directions.${d}.label`),
             detail: why(available.direction[d]) ?? t(`onboarding.goal.directions.${d}.detail`),
@@ -77,18 +81,22 @@ export function GoalStep({
             }))}
           />
         )}
-        <Choice
-          label={t("onboarding.goal.recent")}
-          value={choice.recent}
-          onChange={(recent) => {
-            update({ recent });
-          }}
-          options={RECENT.map((r) => ({ value: r, label: t(`onboarding.goal.recents.${r}`) }))}
-        />
-        {transitionMatters(choice) && (
+        {from === undefined && (
+          <Choice
+            label={t("onboarding.goal.recent")}
+            value={choice.recent}
+            onChange={(recent) => {
+              update({ recent });
+            }}
+            options={RECENT.map((r) => ({ value: r, label: t(`onboarding.goal.recents.${r}`) }))}
+          />
+        )}
+        {transitionMatters(choice, from) && (
           <Choice
             label={t("onboarding.goal.style")}
-            description={t("onboarding.goal.styleHelp")}
+            description={t(
+              from === undefined ? "onboarding.goal.styleHelp" : "settings.goal.styleHelp",
+            )}
             value={choice.style}
             onChange={(style) => {
               update({ style });

@@ -479,5 +479,26 @@
     "removeTitle": "Remove this recipe?",
     "removeText": "{{name}} is removed from your saved recipes. This can’t be undone.",
     "inPlan": "A plan uses this recipe, so it can’t be removed: the meal would disappear from the plan."
+  },
+  "settings": {
+    "save": "Save",
+    "saved": "Saved.",
+    "replans": "Saving a change re-plans {{range}}.",
+    "noPlan": "Your next plan uses the change.",
+    "profile": {
+      "title": "Profile"
+    },
+    "goal": {
+      "title": "Goal",
+      "styleHelp": "The new goal is more than one step from this week’s.",
+      "schedule": "Week by week",
+      "week": "Week {{week}}",
+      "weekOn": "Week {{week}} onwards",
+      "scheduleHelp": "The first week starts now. The next one starts when you plan your next week."
+    },
+    "food": {
+      "title": "Food",
+      "locked": "Locked meals that don’t fit your diet or allergens are replaced. Eaten meals stay."
+    }
   }
 }
