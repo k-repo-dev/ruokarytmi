@@ -459,5 +459,25 @@
       "tooFewWeighIns": "Päivitetty viimeksi {{date}}: punnituksia oli alle 3 seitsemässä päivässä, joten tavoitteesi lasketaan yhä painosta {{kg}} kg.",
       "floor": "Tämän viikon tavoite on {{goal}} eikä {{planned}}, koska {{planned}} alittaisi {{kcal}} kcal päivässä."
     }
+  },
+  "saved": {
+    "empty": {
+      "title": "Ei vielä tallennettuja reseptejä",
+      "text": "Tänään-sivulla tallentamasi reseptit näkyvät täällä."
+    },
+    "intro": "Tallennetut reseptit ovat sinulle selattavaksi. Ne eivät vielä vaikuta suunnitelmien tekoon.",
+    "back": "Kaikki tallennetut reseptit",
+    "missing": "Tätä reseptiä ei ole tallennettu.",
+    "base": "Perusmäärät: {{kcal}} kcal, {{protein}} g proteiinia. Suunnitelma sovittaa ne tavoitteisiisi.",
+    "steps": "Työvaiheet",
+    "labels": "Merkinnät",
+    "contains": "Sisältää: {{allergens}}",
+    "containsNone": "Ainesosissa ei ole mitään EU:n 14 allergeenista",
+    "vegan": "Vegaaninen",
+    "vegetarian": "Kasvisruoka",
+    "remove": "Poista",
+    "removeTitle": "Poistetaanko tämä resepti?",
+    "removeText": "{{name}} poistetaan tallennetuista resepteistä. Poistoa ei voi perua.",
+    "inPlan": "Suunnitelma käyttää tätä reseptiä, joten sitä ei voi poistaa: ateria katoaisi suunnitelmasta."
   }
 }

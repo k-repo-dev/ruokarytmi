@@ -6,7 +6,7 @@ import { formatNumber } from "../format";
 import type { WeighInRecord } from "../storage";
 import { dateOf } from "../today/day";
 import { ConfirmDialog } from "../week/ConfirmDialog";
-import { card, secondary } from "./styles";
+import { card, secondary } from "../styles";
 import { WeightForm } from "./WeightForm";
 import { weightText } from "./weight";
 

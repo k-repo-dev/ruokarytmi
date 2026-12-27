@@ -459,5 +459,25 @@
       "tooFewWeighIns": "Senast uppdaterat {{date}}: det fanns färre än 3 vägningar på 7 dagar, så dina mål räknas fortfarande på {{kg}} kg.",
       "floor": "Veckans mål är {{goal}} i stället för {{planned}}, eftersom {{planned}} skulle ge mindre än {{kcal}} kcal per dag."
     }
+  },
+  "saved": {
+    "empty": {
+      "title": "Inga sparade recept än",
+      "text": "Recept som du sparar på sidan I dag visas här."
+    },
+    "intro": "Sparade recept är till för dig att bläddra i. De påverkar inte hur planer görs än.",
+    "back": "Alla sparade recept",
+    "missing": "Det här receptet är inte sparat.",
+    "base": "Grundmängder: {{kcal}} kcal, {{protein}} g protein. En plan anpassar dem till dina mål.",
+    "steps": "Steg",
+    "labels": "Märkningar",
+    "contains": "Innehåller: {{allergens}}",
+    "containsNone": "Inget av EU:s 14 allergener i ingredienserna",
+    "vegan": "Vegansk",
+    "vegetarian": "Vegetarisk",
+    "remove": "Ta bort",
+    "removeTitle": "Ta bort det här receptet?",
+    "removeText": "{{name}} tas bort från dina sparade recept. Det går inte att ångra.",
+    "inPlan": "En plan använder det här receptet, så det kan inte tas bort: måltiden skulle försvinna från planen."
   }
 }

@@ -31,9 +31,9 @@ export function Today() {
   const ctx = useMemo(
     () =>
       data.targets && data.settings
-        ? planContext(data.targets, data.settings, data.recipes, nutritionLookup)
+        ? planContext(data.targets, data.settings, data.pickable, nutritionLookup, data.recipes)
         : null,
-    [data.targets, data.settings, data.recipes],
+    [data.targets, data.settings, data.pickable, data.recipes],
   );
   const lang = pickLanguage(i18n.language, []);
 
@@ -63,7 +63,7 @@ export function Today() {
   });
 
   const planFromDate = async () => {
-    await planSevenDays(data.date, data.recipes);
+    await planSevenDays(data.date, data.pickable);
     await revalidator.revalidate();
   };
 

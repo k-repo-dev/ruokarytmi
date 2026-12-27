@@ -19,6 +19,8 @@ export interface ReplanRequest extends Omit<PlanRequest, "startDate"> {
   fromDate: string;
   /** Eaten and locked meals by date, as indices in that day: kept with identical amounts. */
   fixed: Record<string, FixedMeals>;
+  /** More recipes that kept meals may use; new meals are picked from `recipes` only. */
+  keptRecipes?: Recipe[];
 }
 
 export interface Replanned {
@@ -45,7 +47,7 @@ const unlinked = ({ slot, recipeId, pieces, grams }: PlannedMeal): PlannedMeal =
  * day repeats its partner's dinner, also when that day is kept or its dinner is eaten or locked,
  * unless its own dinner is kept. Every other link that touches a re-planned day is removed.
  * Throws on an invalid `fromDate`, a `fixed` index that is not a meal of its day, or a kept meal
- * whose recipe is not in `recipes`.
+ * whose recipe is in neither `recipes` nor `keptRecipes`.
  */
 export function replanWeek(req: ReplanRequest): Replanned {
   try {
@@ -54,7 +56,7 @@ export function replanWeek(req: ReplanRequest): Replanned {
     throw new Error(`fromDate must be a valid YYYY-MM-DD date, got ${req.fromDate}`);
   }
   const rng = mulberry32(req.seed);
-  const byId = new Map(req.recipes.map((r) => [r.id, r]));
+  const byId = new Map([...(req.keptRecipes ?? []), ...req.recipes].map((r) => [r.id, r]));
   const recipeOf = (id: string): Recipe => {
     const recipe = byId.get(id);
     if (!recipe) throw new Error(`unknown recipe ${id}`);

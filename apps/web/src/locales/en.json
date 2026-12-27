@@ -459,5 +459,25 @@
       "tooFewWeighIns": "Last update {{date}}: there were fewer than 3 weigh-ins in 7 days, so your targets still use {{kg}} kg.",
       "floor": "This week’s goal is {{goal}} instead of {{planned}}, because {{planned}} would go under {{kcal}} kcal a day."
     }
+  },
+  "saved": {
+    "empty": {
+      "title": "No saved recipes yet",
+      "text": "Recipes you save on Today are listed here."
+    },
+    "intro": "Saved recipes are for you to look up. They don’t change how plans are made yet.",
+    "back": "All saved recipes",
+    "missing": "This recipe isn’t saved.",
+    "base": "Base amounts: {{kcal}} kcal, {{protein}} g protein. A plan scales them to your targets.",
+    "steps": "Steps",
+    "labels": "Labels",
+    "contains": "Contains: {{allergens}}",
+    "containsNone": "None of the 14 EU allergens in the ingredients",
+    "vegan": "Vegan",
+    "vegetarian": "Vegetarian",
+    "remove": "Remove",
+    "removeTitle": "Remove this recipe?",
+    "removeText": "{{name}} is removed from your saved recipes. This can’t be undone.",
+    "inPlan": "A plan uses this recipe, so it can’t be removed: the meal would disappear from the plan."
   }
 }

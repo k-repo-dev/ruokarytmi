@@ -19,6 +19,11 @@ export function allRecipes(saved: Recipe[]): Recipe[] {
   return [...libraryRecipes().filter((r) => !ids.has(r.id)), ...saved];
 }
 
+/** The recipes new meals are picked from: the library's; saved recipes are not picked yet (#23). */
+export function pickableRecipes(saved: Recipe[]): Recipe[] {
+  return allRecipes(saved).filter((r) => !saved.includes(r));
+}
+
 export interface TodayData {
   /** The day shown, YYYY-MM-DD: `?date=` or today. */
   date: string;
@@ -26,7 +31,10 @@ export interface TodayData {
   targets: DailyTargets | null;
   settings: SettingsRecord | undefined;
   plans: PlanRecord[];
+  /** Every recipe a planned meal can use, to show it. */
   recipes: Recipe[];
+  /** The recipes new plans and swaps pick from. */
+  pickable: Recipe[];
   saved: Recipe[];
 }
 
@@ -80,6 +88,7 @@ export async function todayLoader({ request }: LoaderFunctionArgs): Promise<Toda
     settings,
     plans,
     recipes: allRecipes(saved),
+    pickable: pickableRecipes(saved),
     saved,
   };
 }

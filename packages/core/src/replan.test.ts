@@ -197,6 +197,23 @@ describe("replanWeek", () => {
     expect(plan.emptySlots).toEqual(["lunch"]);
   });
 
+  test("keptRecipes: a kept meal may use one, a new meal never does", () => {
+    const saved = recipe("saved", "lunch");
+    const old = week(false);
+    const first = old.days[0];
+    if (!first) throw new Error("no day");
+    const meals = first.meals.map((m, i) => (i === 0 ? { ...m, recipeId: "saved" } : m));
+    const { plan } = replan({
+      week: { ...old, days: [{ ...first, meals }, ...old.days.slice(1)] },
+      keptRecipes: [saved],
+      fixed: { [at(0)]: { locked: [0], eaten: [] } },
+    });
+    expect(plan.days[0]?.meals[0]).toEqual(meals[0]);
+    expect(plan.days.slice(1).flatMap((d) => d.meals.map((m) => m.recipeId))).not.toContain(
+      "saved",
+    );
+  });
+
   test("throws on a bad fromDate, a fixed index that is no meal, or a kept meal's unknown recipe", () => {
     const old = week(false);
     expect(() => replan({ week: old, fromDate: "2026-02-30" })).toThrow(/fromDate/);
