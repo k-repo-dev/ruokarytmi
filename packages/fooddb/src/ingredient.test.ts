@@ -7,6 +7,7 @@ const rice: Ingredient = {
   names: { fi: "Riisi", sv: "Ris", en: "Rice" },
   section: "breadDry",
   staple: false,
+  role: "carb",
   allergens: [],
   vegan: true,
   vegetarian: true,
@@ -19,6 +20,12 @@ const messages = (catalog: unknown[]) => {
 };
 
 describe("IngredientCatalogSchema", () => {
+  test("the role pieces needs a piece", () => {
+    expect(messages([{ ...rice, role: "pieces" }])).toEqual(["white-rice has no piece"]);
+    const piece = { grams: 60, names: { fi: "kpl", sv: "st", en: "piece" } };
+    expect(messages([{ ...rice, role: "pieces", piece }])).toEqual([]);
+  });
+
   test("accepts a valid ingredient, with a piece", () => {
     const egg = {
       ...rice,

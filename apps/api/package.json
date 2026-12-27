@@ -19,6 +19,8 @@
   },
   "dependencies": {
     "@ruokarytmi/core": "workspace:*",
-    "hono": "^5.0.6"
+    "@ruokarytmi/fooddb": "workspace:*",
+    "hono": "^5.0.6",
+    "zod": "^4.6.7"
   }
 }

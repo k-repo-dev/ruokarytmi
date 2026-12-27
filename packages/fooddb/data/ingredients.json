@@ -9,6 +9,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [
       "gluten"
     ],
@@ -25,6 +26,7 @@
     },
     "section": "dairyEggs",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "milk"
     ],
@@ -41,6 +43,7 @@
     },
     "section": "frozen",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -55,6 +58,7 @@
     },
     "section": "other",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": false,
     "vegetarian": true
@@ -69,6 +73,7 @@
     },
     "section": "meatFish",
     "staple": false,
+    "role": "protein",
     "allergens": [],
     "vegan": false,
     "vegetarian": false,
@@ -84,6 +89,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -99,6 +105,7 @@
     },
     "section": "frozen",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -113,6 +120,7 @@
     },
     "section": "other",
     "staple": true,
+    "role": "fat",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -127,6 +135,7 @@
     },
     "section": "dairyEggs",
     "staple": false,
+    "role": "pieces",
     "allergens": [
       "eggs"
     ],
@@ -152,6 +161,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -175,6 +185,7 @@
     },
     "section": "meatFish",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "fish"
     ],
@@ -191,6 +202,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -214,6 +226,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -236,6 +249,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -258,6 +272,7 @@
     },
     "section": "dairyEggs",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "milk"
     ],
@@ -274,6 +289,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [
       "gluten"
     ],
@@ -299,6 +315,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "protein",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -314,6 +331,7 @@
     },
     "section": "other",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "soy"
     ],
@@ -330,6 +348,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -352,6 +371,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -374,6 +394,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -397,6 +418,7 @@
     },
     "section": "dairyEggs",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "milk"
     ],
@@ -413,6 +435,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [
       "gluten"
     ],
@@ -430,6 +453,7 @@
     },
     "section": "meatFish",
     "staple": false,
+    "role": "protein",
     "allergens": [],
     "vegan": false,
     "vegetarian": false
@@ -444,6 +468,7 @@
     },
     "section": "other",
     "staple": true,
+    "role": "toTaste",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -458,6 +483,7 @@
     },
     "section": "other",
     "staple": true,
+    "role": "toTaste",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -472,6 +498,7 @@
     },
     "section": "dairyEggs",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "soy"
     ],
@@ -488,6 +515,7 @@
     },
     "section": "other",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "soy"
     ],
@@ -504,6 +532,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "soy"
     ],
@@ -520,6 +549,7 @@
     },
     "section": "other",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "soy"
     ],
@@ -536,6 +566,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "protein",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -551,6 +582,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -566,6 +598,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [
       "gluten"
     ],
@@ -583,6 +616,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [
       "gluten"
     ],
@@ -599,6 +633,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [
       "gluten"
     ],
@@ -616,6 +651,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "fat",
     "allergens": [
       "peanuts"
     ],
@@ -632,6 +668,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "fat",
     "allergens": [
       "nuts"
     ],
@@ -648,6 +685,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "fat",
     "allergens": [
       "nuts"
     ],
@@ -664,6 +702,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "fat",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -679,6 +718,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -694,6 +734,7 @@
     },
     "section": "other",
     "staple": false,
+    "role": "fat",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -708,6 +749,7 @@
     },
     "section": "other",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -722,6 +764,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "toTaste",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -736,6 +779,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -750,6 +794,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -764,6 +809,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -778,6 +824,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -792,6 +839,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -815,6 +863,7 @@
     },
     "section": "produce",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": true,
     "vegetarian": true,
@@ -838,6 +887,7 @@
     },
     "section": "dairyEggs",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "milk"
     ],
@@ -854,6 +904,7 @@
     },
     "section": "dairyEggs",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "milk"
     ],
@@ -870,6 +921,7 @@
     },
     "section": "meatFish",
     "staple": false,
+    "role": "protein",
     "allergens": [],
     "vegan": false,
     "vegetarian": false
@@ -884,6 +936,7 @@
     },
     "section": "meatFish",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "fish"
     ],
@@ -900,6 +953,7 @@
     },
     "section": "meatFish",
     "staple": false,
+    "role": "protein",
     "allergens": [],
     "vegan": false,
     "vegetarian": false
@@ -914,6 +968,7 @@
     },
     "section": "frozen",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "fish"
     ],
@@ -930,6 +985,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "carb",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -944,6 +1000,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "fat",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -958,6 +1015,7 @@
     },
     "section": "breadDry",
     "staple": false,
+    "role": "protein",
     "allergens": [],
     "vegan": true,
     "vegetarian": true
@@ -972,6 +1030,7 @@
     },
     "section": "other",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "gluten"
     ],
@@ -988,6 +1047,7 @@
     },
     "section": "other",
     "staple": false,
+    "role": "protein",
     "allergens": [
       "gluten"
     ],
@@ -1004,6 +1064,7 @@
     },
     "section": "frozen",
     "staple": false,
+    "role": "fixed",
     "allergens": [],
     "vegan": true,
     "vegetarian": true

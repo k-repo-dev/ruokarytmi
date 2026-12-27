@@ -1,4 +1,11 @@
-import { ALLERGENS, type Allergen, STORE_SECTIONS, type StoreSection } from "@ruokarytmi/core";
+import {
+  ALLERGENS,
+  type Allergen,
+  type Role,
+  ROLES,
+  STORE_SECTIONS,
+  type StoreSection,
+} from "@ruokarytmi/core";
 import { z } from "zod";
 
 export { ALLERGENS, type Allergen, STORE_SECTIONS, type StoreSection } from "@ruokarytmi/core";
@@ -13,6 +20,8 @@ export interface Names {
  * An ingredient recipes may use (F4, F7, F8, L3, L4), pointing to one Fineli food.
  *
  * - `staple`: usually at home; goes to the pantry box, not the shopping list (L3).
+ * - `role`: its usual role in a recipe, for generated ones (R5): a ranged amount, whole `pieces`
+ *   (needs `piece`), or `toTaste`.
  * - `cookedFactor`: cooked weight per gram dry, for rice, pasta, lentils and similar.
  * - `allowPeeled`: why a peeled or shelled Fineli entry is right here (F7b).
  * - `allowDish`: why a Fineli DISH entry is right here, e.g. bread bought ready-made.
@@ -27,6 +36,7 @@ export interface Ingredient {
   names: Names;
   section: StoreSection;
   staple: boolean;
+  role: Role | "pieces" | "toTaste";
   allergens: Allergen[];
   vegan: boolean;
   vegetarian: boolean;
@@ -47,6 +57,7 @@ const IngredientSchema = z.object({
   names: NamesSchema,
   section: z.enum(STORE_SECTIONS),
   staple: z.boolean(),
+  role: z.enum([...ROLES, "pieces", "toTaste"]),
   allergens: z
     .array(z.enum(ALLERGENS))
     .refine((a) => new Set(a).size === a.length, "allergens must not repeat"),
@@ -70,5 +81,8 @@ export const IngredientCatalogSchema: z.ZodType<Ingredient[]> = z
         ctx.addIssue({ code: "custom", path: [i, "key"], message: `duplicate key ${item.key}` });
       }
       seen.add(item.key);
+      if (item.role === "pieces" && !item.piece) {
+        ctx.addIssue({ code: "custom", path: [i, "role"], message: `${item.key} has no piece` });
+      }
     });
   });
