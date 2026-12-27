@@ -252,6 +252,25 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     call. If KV or `VISITOR_SECRET` fails, the answer is 429 without `X-Generations-Left`.
   - API (#24): a day is a UTC day, as for the free quotas. The guard refuses a call that would take
     the estimate above 9,000 neurons; the visitor then keeps the generation.
+  - AI recipes (#25): before the ranges, one factor scales every amount but the to-taste ones, so the
+    base portion is 600 kcal (breakfast, lunch, dinner) or 250 kcal (snack). The model gives only
+    proportions; the prompt never mentions kcal (D14).
+  - AI recipes (#25): a draft needs a `protein` or `carb` ingredient (honey counts, eggs don't), else
+    `no_main_ingredient`; over 500 g of one ingredient after scaling, before rounding, is
+    `portion_too_large`.
+  - AI recipes (#25): code sets every range: base to 5 g (at least 5), ±50% rounded to 5 g; the role
+    is the catalog's `role`. Eggs (`pieces`) become whole pieces: base 2 → `[1, 2, 3]`.
+  - AI recipes (#25): the text scan matches whole words from `allergen-words.json` (`*` = any
+    letters) after removing the `except` phrases, and covers the diet too: meat and fish for
+    vegetarians, also milk, eggs and honey for vegans. When in doubt a word rejects the recipe.
+  - AI recipes (#25): a generated recipe must fit the library's kcal bounds for its slot
+    (`kcalRangeProblems`, #15). A free-from claim ("gluten-free") counts as naming the food, so it is
+    never an `except` phrase.
+  - AI recipes (#25): only the request's language is translated; the other keeps the English text.
+    So a generated recipe's `steps[lang]` equal to `steps.en` is English, not machine translated,
+    and must be labelled so (#26).
+  - AI recipes (#25): 0 g is only for `toTaste` ingredients; any other rejects the draft. A generation
+    is a 200 with `{ recipe }`, or with `{ fallback: true }` after one retry; both count.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 

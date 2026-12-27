@@ -19,6 +19,7 @@ const base: Ingredient = {
   names: { fi: "Riisi", sv: "Ris", en: "Rice" },
   section: "breadDry",
   staple: false,
+  role: "carb",
   allergens: [],
   vegan: true,
   vegetarian: true,

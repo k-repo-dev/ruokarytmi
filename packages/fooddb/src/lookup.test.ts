@@ -38,6 +38,7 @@ describe("createNutritionLookup", () => {
       names: { fi: "Kaneli", sv: "Kanel", en: "Cinnamon" },
       section: "other",
       staple: true,
+      role: "toTaste",
       allergens: [],
       vegan: false,
       vegetarian: false,

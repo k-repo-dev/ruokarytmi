@@ -1,7 +1,10 @@
 import { GenerateRecipeRequestSchema } from "@ruokarytmi/core";
+import { catalog, nutritionLookup } from "@ruokarytmi/fooddb";
 import { Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import pkg from "../package.json" with { type: "json" };
+import { generateRecipe } from "./ai/generate";
+import { workersAiGenerator } from "./ai/workers-ai";
 import { takeGeneration } from "./limits";
 
 const MAX_BODY_BYTES = 4096;
@@ -25,7 +28,9 @@ app.post(
     const { allowed, left } = await takeGeneration(c.env, ip, new Date());
     if (left !== null) c.header("X-Generations-Left", String(left));
     if (!allowed) return c.json({ fallback: true }, 429);
-    return c.json({ error: "not_implemented" }, 501);
+    const generator = workersAiGenerator(c.env.AI, catalog);
+    const recipe = await generateRecipe(request.data, generator, nutritionLookup, catalog);
+    return c.json(recipe ? { recipe } : { fallback: true });
   },
 );
 

@@ -2,8 +2,8 @@
 export const VISITOR_LIMIT = 5;
 /** Workers AI is free up to 10,000 neurons a day; the guard stops short of it. */
 export const NEURON_LIMIT = 9000;
-/** Estimated neurons per generation; a placeholder until #25 measures it. */
-export const NEURONS_PER_CALL = 200;
+/** Neurons per generation: at most 15 measured for a draft and its translation, doubled for a retry. */
+export const NEURONS_PER_CALL = 30;
 
 const TTL_SECONDS = 36 * 60 * 60;
 

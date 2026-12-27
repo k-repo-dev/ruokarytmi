@@ -11,13 +11,34 @@ const request: GenerateRecipeRequest = {
   allowedIngredientKeys: ["white-rice", "firm-tofu"],
   lang: "fi",
 };
+const answer = (value: object) =>
+  Promise.resolve({ choices: [{ message: { content: JSON.stringify(value) } }] });
+const draft = {
+  title: "Tofu and rice",
+  ingredients: [
+    { key: "firm-tofu", baseG: 150 },
+    { key: "white-rice", baseG: 70 },
+  ],
+  steps: ["Cook the rice.", "Fry the tofu."],
+};
+const finnish = { title: "Tofua ja riisiä", steps: ["Keitä riisi.", "Paista tofu."] };
+/** Workers AI that drafts and translates the same recipe every time. */
+const ai = vi.fn((_model: string, input: { messages: { content: string }[] }) =>
+  answer(input.messages[0]?.content.includes("translate") ? finnish : draft),
+);
+
 /** Sends a body as a visitor of its own, unless `ip` is given. */
 let visitors = 0;
 const generate = (body: string, ip = `visitor-${String(++visitors)}`) =>
   app.request(
     "/api/recipes/generate",
     { method: "POST", body, headers: { "CF-Connecting-IP": ip } },
-    env,
+    {
+      ...env,
+      LIMITS: env.LIMITS,
+      VISITOR_SECRET: env.VISITOR_SECRET,
+      AI: { run: ai } as unknown as Ai,
+    },
   );
 
 test("GET /api/health answers ok with the package version", async () => {
@@ -31,10 +52,26 @@ test("an unknown path is a 404", async () => {
 });
 
 describe("POST /api/recipes/generate", () => {
-  test("a valid request is a 501 until the AI is added (#25)", async () => {
+  test("a valid request gives a recipe in the request's language", async () => {
     const res = await generate(JSON.stringify(request));
-    expect(res.status).toBe(501);
-    expect(await res.json()).toEqual({ error: "not_implemented" });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({
+      recipe: {
+        source: "generated",
+        slots: ["dinner"],
+        names: { fi: "Tofua ja riisiä", en: "Tofu and rice" },
+      },
+    });
+  });
+
+  test("when the AI fails twice, the answer is the fallback, and it counts", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    ai.mockRejectedValueOnce(new Error("down")).mockRejectedValueOnce(new Error("down"));
+    const res = await generate(JSON.stringify(request));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("X-Generations-Left")).toBe("4");
+    expect(await res.json()).toEqual({ fallback: true });
+    vi.restoreAllMocks();
   });
 
   test.each([
@@ -50,7 +87,7 @@ describe("POST /api/recipes/generate", () => {
 
   test("the body may be 4,096 bytes; one more is a 413", async () => {
     const valid = JSON.stringify(request);
-    expect((await generate(valid.padEnd(4096))).status).toBe(501);
+    expect((await generate(valid.padEnd(4096))).status).toBe(200);
     const res = await generate(valid.padEnd(4097));
     expect(res.status).toBe(413);
     expect(await res.json()).toEqual({ error: "body_too_large" });
@@ -61,7 +98,7 @@ describe("POST /api/recipes/generate", () => {
       `k${String(i)}`.padEnd(23, "x"),
     );
     expect((await generate(JSON.stringify({ ...request, allowedIngredientKeys }))).status).toBe(
-      501,
+      200,
     );
   });
 
@@ -70,7 +107,7 @@ describe("POST /api/recipes/generate", () => {
     const left: (string | null)[] = [];
     for (let i = 0; i < 5; i++) {
       const res = await generate(body, "192.0.2.1");
-      expect(res.status).toBe(501);
+      expect(res.status).toBe(200);
       left.push(res.headers.get("X-Generations-Left"));
     }
     expect(left).toEqual(["4", "3", "2", "1", "0"]);
@@ -78,6 +115,13 @@ describe("POST /api/recipes/generate", () => {
     expect(sixth.status).toBe(429);
     expect(sixth.headers.get("X-Generations-Left")).toBe("0");
     expect(await sixth.json()).toEqual({ fallback: true });
+  });
+
+  test("no AI call is made for a rejected or refused request", async () => {
+    ai.mockClear();
+    await generate("{}", "192.0.2.3");
+    await generate(JSON.stringify(request), "192.0.2.1");
+    expect(ai).not.toHaveBeenCalled();
   });
 
   test("rejected requests don't use up the visitor's generations", async () => {

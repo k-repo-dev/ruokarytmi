@@ -55,6 +55,17 @@ export function extremeKcal(recipe: Recipe, lookup: NutritionLookup, at: "min" |
   return kcal;
 }
 
+/** What breaks `KCAL_BOUNDS` for each kind of slot the recipe has; empty when it fits (#15). */
+export function kcalRangeProblems(recipe: Recipe, lookup: NutritionLookup): string[] {
+  const min = extremeKcal(recipe, lookup, "min");
+  const max = extremeKcal(recipe, lookup, "max");
+  return [...new Set(recipe.slots.map(kind))].flatMap((k) => {
+    const { allMinAtMost, allMaxAtLeast } = KCAL_BOUNDS[k];
+    if (min <= allMinAtMost && max >= allMaxAtLeast) return [];
+    return `${k}: ${min.toFixed(0)}–${max.toFixed(0)} kcal; needs ≤ ${String(allMinAtMost)} to ≥ ${String(allMaxAtLeast)}`;
+  });
+}
+
 /**
  * The library lint (#15): catalog keys, roundable ranges, sensible kcal ranges per slot, and
  * coverage per slot and diet (R2), also with any one allergen left out (#57). Returns every issue; an empty list means the library passes.
@@ -83,17 +94,7 @@ export function lintRecipes(
         );
       }
     }
-    const min = extremeKcal(r, lookup, "min");
-    const max = extremeKcal(r, lookup, "max");
-    for (const k of new Set(r.slots.map(kind))) {
-      const bounds = KCAL_BOUNDS[k];
-      if (min > bounds.allMinAtMost || max < bounds.allMaxAtLeast) {
-        fail(
-          "kcal-range",
-          `${k}: ${min.toFixed(0)}–${max.toFixed(0)} kcal; needs ≤ ${String(bounds.allMinAtMost)} to ≥ ${String(bounds.allMaxAtLeast)}`,
-        );
-      }
-    }
+    for (const message of kcalRangeProblems(r, lookup)) fail("kcal-range", message);
   }
   // Leaving out an allergen that no recipe has changes nothing, so only the used ones matter.
   const used = new Set(valid.flatMap((r) => recipeTags(r, lookup).allergens));

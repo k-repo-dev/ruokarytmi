@@ -1,0 +1,62 @@
+[
+  {
+    "name": "0 g of chicken and rice",
+    "model": "gpt-oss-20b",
+    "reason": "missing_amount",
+    "request": {
+      "slot": "dinner",
+      "exclusions": {
+        "allergens": ["gluten"],
+        "diet": "omnivore"
+      },
+      "lang": "sv"
+    },
+    "draft": "{\"title\":\"Savory Chicken and Rice with Mixed Veggies\",\"ingredients\":[{\"key\":\"chicken-breast-strips\",\"baseG\":0},{\"key\":\"white-rice\",\"baseG\":0},{\"key\":\"frozen-mixed-vegetables\",\"baseG\":0},{\"key\":\"rapeseed-oil\",\"baseG\":0},{\"key\":\"salt\",\"baseG\":0},{\"key\":\"black-pepper\",\"baseG\":0}],\"steps\":[\"Heat rapeseed-oil in a pan and sear the chicken-breast-strips until browned.\",\"Add the frozen-mixed-vegetables and cook until heated through.\",\"Stir in the cooked white-rice and season with salt and black-pepper to taste.\"]}",
+    "translation": "{\"title\":\"Smakrik Kyckling och Ris med Blandade Grönsaker\",\"steps\":[\"Hetta upp rapsolja i en panna och bryn kycklingbröstfilé, strimlad, tills den är gyllenbrun.\",\"Tillsätt den frysta grönsaksblandningen och koka tills den är genomvärmd.\",\"Rör i den tillagade risen och smaka av med salt och svartpeppar.\"]}"
+  },
+  {
+    "name": "an ingredient that isn't in the list (water)",
+    "model": "glm-4.7-flash",
+    "reason": "unknown_ingredient",
+    "request": {
+      "slot": "lunch",
+      "exclusions": {
+        "allergens": ["milk"],
+        "diet": "vegetarian"
+      },
+      "lang": "fi"
+    },
+    "draft": "```json\n{\n  \"title\": \"Sweet Oatmeal Breakfast Bowl\",\n  \"ingredients\": [\n    {\n      \"key\": \"oat-flakes\",\n      \"baseG\": 80\n    },\n    {\n      \"key\": \"blueberries\",\n      \"baseG\": 100\n    },\n    {\n      \"key\": \"honey\",\n      \"baseG\": 20\n    },\n    {\n      \"key\": \"banana\",\n      \"baseG\": 120\n    },\n    {\n      \"key\": \"salt\",\n      \"baseG\": 0\n    },\n    {\n      \"key\": \"water\",\n      \"baseG\": 250\n    }\n  ],\n  \"steps\": [\n    \"Bring 250g of water to a boil in a small saucepan.\",\n    \"Add the oat flakes and cook for 2 to 3 minutes until softened.\",\n    \"Slice the banana and add the blueberries to the oatmeal.\",\n    \"Stir in the honey and a pinch of salt to finish.\",\n    \"Serve the warm breakfast bowl immediately.\"\n  ]\n}\n```",
+    "translation": null
+  },
+  {
+    "name": "a translation without its closing bracket",
+    "model": "llama-3.3-70b-instruct-fp8-fast",
+    "reason": "invalid_translation",
+    "request": {
+      "slot": "snack",
+      "exclusions": {
+        "allergens": ["nuts", "peanuts"],
+        "diet": "vegan"
+      },
+      "lang": "sv"
+    },
+    "draft": "{\"title\": \"Vegan Lentil Snack\", \"ingredients\": [{\"key\": \"green-lentils\", \"baseG\": 50}, {\"key\": \"carrot\", \"baseG\": 50}, {\"key\": \"rapeseed-oil\", \"baseG\": 10}, {\"key\": \"salt\", \"baseG\": 0}, {\"key\": \"black-pepper\", \"baseG\": 0}], \"steps\": [\"Rinse the green lentils and soak them in water for a few minutes\", \"Chop the carrot into small pieces\", \"Heat the rapeseed oil in a pan and sauté the carrot\", \"Add the green lentils to the pan and stir well\", \"Season with salt and black pepper to taste\"]}",
+    "translation": "{\"title\":\"Vegansk Lins-snack\",\"steps\":[\"Skölj de gröna linserna och blötlägg dem i vatten i några minuter\",\"Hacka moroten i små bitar\",\"Värm rapsoljan i en stekpanna och fräs moroten\",\"Tillsätt de gröna linserna i stekpannan och rör om väl\",\"Smaksätt med salt och svartpeppar efter tycke och smak\"}"
+  },
+  {
+    "name": "a translation that says meat for lentils",
+    "model": "gpt-oss-20b",
+    "reason": "excluded_text",
+    "request": {
+      "slot": "lunch",
+      "exclusions": {
+        "allergens": ["milk"],
+        "diet": "vegetarian"
+      },
+      "lang": "fi"
+    },
+    "draft": "{\"title\":\"Vegetarian Lentil and Veggie Stew\",\"ingredients\":[{\"key\":\"green-lentils\",\"baseG\":100},{\"key\":\"frozen-mixed-vegetables\",\"baseG\":150},{\"key\":\"crushed-tomatoes\",\"baseG\":200},{\"key\":\"rapeseed-oil\",\"baseG\":10},{\"key\":\"salt\",\"baseG\":0},{\"key\":\"black-pepper\",\"baseG\":0}],\"steps\":[\"Heat rapeseed oil in a pot.\",\"Add frozen mixed vegetables and crushed tomatoes, cooking for 5 minutes.\",\"Stir in green lentils and enough water to cover; season with salt and black pepper.\",\"Simmer for 25 minutes until lentils are tender.\",\"Serve hot.\"]}",
+    "translation": "{\"title\":\"Kasvis- ja linsseistä tehty keitto\",\"steps\":[\"Kuumenna rypsiöljy kattilassa.\",\"Lisää pakastettu kasvissekoitus ja tomaattimurska, ja keitä 5 minuuttia.\",\"Sekoita vihreät linssit ja riittävästi vettä, jotta liha on pehmennyt; mausta suolalla ja mustapippurilla.\",\"Anna kiehua 25 minuuttia, kunnes linssit ovat pehmeitä.\",\"Tarjoile kuumana.\"]}"
+  }
+]
