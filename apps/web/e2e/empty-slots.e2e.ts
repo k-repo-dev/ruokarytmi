@@ -1,7 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import en from "../src/locales/en.json" with { type: "json" };
 import { expectNoAxeViolations } from "./axe";
-import { ONBOARDED, putRecords, seedOnboarded } from "./seed";
+import { getRecords, ONBOARDED, putRecords, seedOnboarded } from "./seed";
 
 const NOTICE =
   "No recipe fits your choices for: breakfast. Its energy is spread over your other meals.";
@@ -40,5 +40,26 @@ test("case A has no notice", async ({ page }) => {
   await expect(notice(page)).toHaveCount(0);
   await page.goto("/week");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^Week \d+$/);
+  await expect(notice(page)).toHaveCount(0);
+});
+
+test("Settings → Food warns live, before saving, and follows the edits", async ({ page }) => {
+  await seedOnboarded(page);
+  await page.goto("/settings");
+  const food = page.getByRole("region", { name: en.settings.food.title, exact: true });
+  await food.getByRole("radio", { name: en.onboarding.food.diets.vegan.label }).focus();
+  await page.keyboard.press("Space");
+  await expect(notice(page)).toHaveCount(0);
+  const soy = food.getByRole("checkbox", { name: en.allergens.soy });
+  await soy.focus();
+  await page.keyboard.press("Space");
+  await expect(food.getByTestId("empty-slots")).toContainText(NOTICE);
+  await expect(notice(page).getByRole("link")).toHaveCount(0);
+  await expectNoAxeViolations(page);
+  expect(await getRecords(page, "settings")).toMatchObject([{ exclusions: { allergens: [] } }]);
+  // Without breakfast in the day there is nothing to warn about.
+  const breakfast = food.getByRole("checkbox", { name: en.slots.breakfast });
+  await breakfast.focus();
+  await page.keyboard.press("Space");
   await expect(notice(page)).toHaveCount(0);
 });

@@ -224,6 +224,20 @@ async function toFoodStep(page: Page, L: Strings = en) {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(L.onboarding.food.title);
 }
 
+test("food: vegan without soy warns that no breakfast fits, before the plan is made", async ({
+  page,
+}) => {
+  await toFoodStep(page);
+  const notice = page.getByTestId("empty-slots");
+  await choose(page, o.food.diet, o.food.diets.vegan.label);
+  await expect(notice).toHaveCount(0);
+  await page.getByRole("checkbox", { name: en.allergens.soy }).click({ force: true });
+  await expect(notice).toHaveText(
+    "No recipe fits your choices for: breakfast. Its energy is spread over your other meals.",
+  );
+  await expectNoAxeViolations(page);
+});
+
 test("case A: Create my plan saves everything and Today shows the 2,620 kcal target", async ({
   page,
 }) => {
