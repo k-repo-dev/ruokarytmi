@@ -3,6 +3,7 @@ import {
   bmrKcal,
   type DailyTargets,
   type Diet,
+  type Exclusions,
   type FormulaSex,
   type GoalPercent,
   macroTargets,
@@ -107,29 +108,50 @@ export interface GateRow {
   onTarget: number[];
 }
 
-/** Plans a week per case, diet and seed (4 slots, no exclusions besides the diet, no batch cooking). */
+/** On-target days per seed for a case (4 slots, no batch cooking). */
+function gateRow(
+  c: GateCase,
+  exclusions: Exclusions,
+  recipes: Recipe[],
+  lookup: NutritionLookup,
+): GateRow {
+  const targets = caseTargets(c);
+  return {
+    caseName: c.name,
+    diet: exclusions.diet,
+    targets,
+    onTarget: GATE_SEEDS.map(
+      (seed) =>
+        planWeek({
+          targets,
+          slots: GATE_SLOTS,
+          recipes,
+          exclusions,
+          batchCooking: false,
+          seed,
+          startDate: "2027-01-04",
+          lookup,
+        }).days.filter((d) => d.status.kind === "onTarget").length,
+    ),
+  };
+}
+
+/** Plans a week per case, diet and seed, with no exclusions besides the diet. */
 export function runQualityGate(recipes: Recipe[], lookup: NutritionLookup): GateRow[] {
-  return GATE_CASES.flatMap((c) => {
-    const targets = caseTargets(c);
-    return GATE_DIETS.map((diet) => ({
-      caseName: c.name,
-      diet,
-      targets,
-      onTarget: GATE_SEEDS.map(
-        (seed) =>
-          planWeek({
-            targets,
-            slots: GATE_SLOTS,
-            recipes,
-            exclusions: { allergens: [], diet },
-            batchCooking: false,
-            seed,
-            startDate: "2027-01-04",
-            lookup,
-          }).days.filter((d) => d.status.kind === "onTarget").length,
-      ),
-    }));
-  });
+  return GATE_CASES.flatMap((c) =>
+    GATE_DIETS.map((diet) => gateRow(c, { allergens: [], diet }, recipes, lookup)),
+  );
+}
+
+/** Plans case A's weeks with `exclusions`, such as a diet without one allergen (#57). */
+export function runExclusionGate(
+  exclusions: Exclusions,
+  recipes: Recipe[],
+  lookup: NutritionLookup,
+): GateRow {
+  const [caseA] = GATE_CASES;
+  if (!caseA) throw new Error("no cases");
+  return gateRow(caseA, exclusions, recipes, lookup);
 }
 
 /** The share of all planned days that are on target. */
