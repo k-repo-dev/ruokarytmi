@@ -247,5 +247,7 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
 
 - Change only what the issue needs. Report other problems instead of fixing them.
 - Never edit CI, hooks, lint/format/tsconfig or wrangler config without asking.
+- Never keep a `minimumReleaseAgeExclude` entry that pnpm adds to `pnpm-workspace.yaml`: pick an
+  older release instead, and stop and ask if none works.
 - Never commit secrets; `.env*` and `.dev.vars` are git-ignored and must not be read.
 - Never touch `main` directly.
