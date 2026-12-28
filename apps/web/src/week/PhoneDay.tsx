@@ -48,7 +48,7 @@ export function PhoneDay(props: {
                   {t(`slots.${meal.slot}`)}
                   {part && ` · ${t("week.batch", { part })}`}
                 </span>
-                {recipe?.names[lang] ?? meal.recipeId}
+                {recipe?.names[lang] ?? t("today.meal.removed")}
               </span>
               {recipe && (
                 <span className="ml-auto font-bold whitespace-nowrap text-muted">

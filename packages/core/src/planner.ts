@@ -88,6 +88,11 @@ export interface DayInput {
   fixed?: { recipe: Recipe; meal: PlannedMeal };
   /** Meals kept with identical amounts, by position in `slots`: eaten or locked ones (D10). */
   pins?: Partial<Record<number, { recipe: Recipe; meal: PlannedMeal }>>;
+  /**
+   * An eligible recipe to try first, in the first open meal of its slot, e.g. a generated one
+   * (S6). It is dropped when the day can't be on target with it.
+   */
+  preferred?: Recipe;
 }
 
 /** Without batch cooking, no recipe is used more than this many times a week (P9). */
@@ -177,15 +182,20 @@ export function solveMeals(
 /**
  * Plans one day (P5, P7): up to 20 attempts, each picking one eligible recipe per slot at random
  * (under the variety cap), then solving and rounding; a `fixed` meal takes its slot as is. The first on-target attempt is kept; otherwise the closest one
- * (smallest overshoot past tolerance; the earliest on a tie) with a `gap` status.
+ * (smallest overshoot past tolerance; the earliest on a tie) with a `gap` status. A `preferred`
+ * recipe first gets 20 attempts of its own, which count only when on target.
  */
 export function planDay(input: DayInput): Omit<DayPlan, "date"> {
-  const { targets, slots, eligible, lookup, rng, fixed } = input;
-  const attempt = (): SolvedMeals => {
+  const { targets, slots, eligible, lookup, rng, fixed, preferred } = input;
+  const attempt = (preferredAt = -1): SolvedMeals => {
     const uses = new Map(input.uses);
     const picks = slots.flatMap((slot, s) => {
       const pin = input.pins?.[s] ?? (fixed?.meal.slot === slot ? fixed : undefined);
-      const recipe = pin ? pinRecipe(pin.recipe, pin.meal) : pick(eligible[slot] ?? [], uses, rng);
+      const recipe = pin
+        ? pinRecipe(pin.recipe, pin.meal)
+        : s === preferredAt
+          ? preferred
+          : pick(eligible[slot] ?? [], uses, rng);
       if (!recipe) return [];
       uses.set(recipe.id, (uses.get(recipe.id) ?? 0) + 1);
       return [{ slot, recipe, keep: pin?.meal }];
@@ -196,6 +206,20 @@ export function planDay(input: DayInput): Omit<DayPlan, "date"> {
     return { ...result, meals };
   };
   const onTarget = (a: SolvedMeals) => a.check.kcalOk && a.check.proteinOk;
+
+  const preferredAt = slots.findIndex(
+    (slot, s) =>
+      preferred?.slots.includes(slot) === true &&
+      (eligible[slot]?.length ?? 0) > 0 &&
+      input.pins?.[s] === undefined &&
+      fixed?.meal.slot !== slot,
+  );
+  for (let i = 0; i < MAX_DAY_ATTEMPTS && preferredAt >= 0; i++) {
+    const tried = attempt(preferredAt);
+    if (onTarget(tried)) {
+      return { meals: tried.meals, totals: tried.totals, status: { kind: "onTarget" } };
+    }
+  }
 
   let best = attempt();
   let bestScore = gapScore(best.check);
@@ -223,6 +247,20 @@ export interface PlanRequest {
   /** The first day, as YYYY-MM-DD. */
   startDate: string;
   lookup: NutritionLookup;
+  /** A recipe to try first on a date, by YYYY-MM-DD; ignored when the exclusions rule it out (D8). */
+  preferred?: Record<string, Recipe>;
+}
+
+/** The date's preferred recipe as `planDay` input, if the exclusions allow it. */
+export function preferredOn(
+  date: string,
+  { preferred, exclusions, lookup }: Pick<PlanRequest, "preferred" | "exclusions" | "lookup">,
+): Pick<DayInput, "preferred"> {
+  const recipe = preferred?.[date];
+  const [slot] = recipe?.slots ?? [];
+  if (!recipe || !slot || eligibleRecipes([recipe], slot, exclusions, lookup).length === 0)
+    return {};
+  return { preferred: recipe };
 }
 
 export interface WeekPlan {
@@ -261,7 +299,9 @@ export function planWeek(req: PlanRequest): WeekPlan {
   for (const slot of req.slots) {
     eligible[slot] = eligibleRecipes(req.recipes, slot, req.exclusions, req.lookup);
   }
-  const byId = new Map(req.recipes.map((r) => [r.id, r]));
+  const byId = new Map(
+    [...Object.values(req.preferred ?? {}), ...req.recipes].map((r) => [r.id, r]),
+  );
   const uses = new Map<string, number>();
   const days: DayPlan[] = [];
   for (let d = 0; d < 7; d++) {
@@ -271,6 +311,7 @@ export function planWeek(req: PlanRequest): WeekPlan {
         ? previous?.meals.find((m) => m.slot === "dinner")
         : undefined;
     const recipe = dinner && byId.get(dinner.recipeId);
+    const date = addDays(req.startDate, d);
     const day = planDay({
       targets: req.targets,
       slots: req.slots,
@@ -279,9 +320,9 @@ export function planWeek(req: PlanRequest): WeekPlan {
       rng,
       uses,
       ...(dinner && recipe && { fixed: { recipe, meal: dinner } }),
+      ...preferredOn(date, req),
     });
     for (const m of day.meals) uses.set(m.recipeId, (uses.get(m.recipeId) ?? 0) + 1);
-    const date = addDays(req.startDate, d);
     if (dinner && recipe && previous) {
       const link = (meals: PlannedMeal[], partner: string) =>
         meals.map((m) => (m === dinner ? { ...m, batchWith: partner } : m));

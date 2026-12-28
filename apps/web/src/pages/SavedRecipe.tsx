@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useNavigate, useParams } from "react-router";
 import { formatNumber } from "../format";
 import { pickLanguage } from "../language";
-import { baseMeal, type SavedData, usedInPlan } from "../saved/saved";
+import { baseMeal, type SavedData, usedFromToday } from "../saved/saved";
 import { storage } from "../storage";
 import { card, secondary } from "../styles";
 import { IngredientList } from "../today/IngredientList";
@@ -20,7 +20,7 @@ export function SavedRecipe() {
   const { t, i18n } = useTranslation();
   const lang = pickLanguage(i18n.language, []);
   const { id } = useParams();
-  const { recipes, plans } = useLoaderData<SavedData>();
+  const { recipes, plans, today } = useLoaderData<SavedData>();
   const navigate = useNavigate();
   const [asking, setAsking] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -102,7 +102,7 @@ export function SavedRecipe() {
           ))}
         </ol>
       </section>
-      {usedInPlan(plans, recipe.id) ? (
+      {usedFromToday(plans, recipe.id, today) ? (
         <p className="text-muted">{t("saved.inPlan")}</p>
       ) : (
         <Button

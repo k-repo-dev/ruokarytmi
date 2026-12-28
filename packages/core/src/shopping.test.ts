@@ -256,9 +256,16 @@ describe("buildShoppingList", () => {
     ).toEqual({ sections: [], pantry: [] });
   });
 
-  test("throws on an unknown recipe or ingredient", () => {
+  test("a meal whose recipe was removed still counts with its amounts, without its to-taste items", () => {
     const range = { from: "2027-01-04", to: "2027-01-06" };
-    expect(() => buildShoppingList(plan, range, [], lookup)).toThrow(/unknown recipe/);
+    const known = buildShoppingList(plan, range, recipes, lookup);
+    const removed = buildShoppingList(plan, range, [], lookup);
+    expect(removed.sections).toEqual(known.sections);
+    expect(known.pantry).toEqual(expect.arrayContaining(removed.pantry));
+  });
+
+  test("throws on an unknown ingredient", () => {
+    const range = { from: "2027-01-04", to: "2027-01-06" };
     const bad: WeekPlan = {
       emptySlots: [],
       days: [day("2027-01-04", [m("plain", { caviar: 10 })])],

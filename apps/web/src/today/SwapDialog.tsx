@@ -3,9 +3,10 @@ import {
   type FixedMeals,
   type PlanContext,
   type Recipe,
+  type SwapCandidate,
   swapCandidates,
 } from "@ruokarytmi/core";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Button, Dialog, DialogTrigger, Heading, Modal, ModalOverlay } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "../format";
@@ -21,6 +22,7 @@ function Candidates(props: {
   fixed: FixedMeals;
   ctx: PlanContext;
   onChoose: (recipe: Recipe) => void;
+  suggest: () => Promise<Recipe | null>;
 }) {
   const { day, mealIndex, fixed, ctx, onChoose } = props;
   const { t, i18n } = useTranslation();
@@ -30,36 +32,77 @@ function Candidates(props: {
     () => swapCandidates(day, mealIndex, fixed, ctx),
     [day, mealIndex, fixed, ctx],
   );
-  if (candidates.length === 0) return <p className="mt-3">{t("today.swap.none")}</p>;
+  const [suggested, setSuggested] = useState<SwapCandidate | null>(null);
+  const [asking, setAsking] = useState<"idle" | "busy" | "none">("idle");
+  const suggest = () => {
+    setAsking("busy");
+    props
+      .suggest()
+      .then((recipe) => {
+        const [found] = recipe
+          ? swapCandidates(day, mealIndex, fixed, {
+              ...ctx,
+              recipes: [recipe],
+              keptRecipes: ctx.recipes,
+            })
+          : [];
+        if (found) setSuggested(found);
+        setAsking(found ? "idle" : "none");
+      })
+      .catch(() => {
+        setAsking("none");
+      });
+  };
+  const shown = [
+    ...candidates.filter((c) => c.recipe.id !== suggested?.recipe.id),
+    ...(suggested ? [suggested] : []),
+  ];
   return (
-    <ul className="mt-3 flex flex-col gap-2">
-      {candidates.map(({ recipe, day: solved }) => {
-        const meal = solved.meals[mealIndex];
-        const totals = meal ? mealTotals(meal, recipe, ctx.lookup) : null;
-        return (
-          <li key={recipe.id}>
-            <Button
-              onPress={() => {
-                onChoose(recipe);
-              }}
-              className="flex w-full flex-col items-start rounded-2xl border border-line bg-white px-4 py-3 text-left outline-accent outline-offset-2 hover:border-accent focus-visible:outline-2"
-            >
-              <span className="font-bold">{recipe.names[lang]}</span>
-              {totals && (
-                <span className="text-sm text-muted">
-                  {t("today.swap.numbers", { kcal: n(totals.kcal), protein: n(totals.proteinG) })}
-                  {solved.status.kind === "gap" ? ` · ${t("today.swap.offTarget")}` : ""}
-                </span>
-              )}
-            </Button>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      {shown.length === 0 && <p className="mt-3">{t("today.swap.none")}</p>}
+      <ul className="mt-3 flex flex-col gap-2">
+        {shown.map(({ recipe, day: solved }) => {
+          const meal = solved.meals[mealIndex];
+          const totals = meal ? mealTotals(meal, recipe, ctx.lookup) : null;
+          return (
+            <li key={recipe.id}>
+              <Button
+                onPress={() => {
+                  onChoose(recipe);
+                }}
+                className="flex w-full flex-col items-start rounded-2xl border border-line bg-white px-4 py-3 text-left outline-accent outline-offset-2 hover:border-accent focus-visible:outline-2"
+              >
+                <span className="font-bold">{recipe.names[lang]}</span>
+                {recipe.source === "generated" && (
+                  <span className="text-sm text-muted">{t("today.meal.generated")}</span>
+                )}
+                {totals && (
+                  <span className="text-sm text-muted">
+                    {t("today.swap.numbers", { kcal: n(totals.kcal), protein: n(totals.proteinG) })}
+                    {solved.status.kind === "gap" ? ` · ${t("today.swap.offTarget")}` : ""}
+                  </span>
+                )}
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <Button onPress={suggest} isPending={asking === "busy"} className={actionButton}>
+          {asking === "busy" ? t("today.swap.asking") : t("today.swap.suggest")}
+        </Button>
+        <p role="status" className="text-sm text-muted">
+          {asking === "none" ? t("today.swap.noNew") : ""}
+        </p>
+      </div>
+    </>
   );
 }
 
-/** Swap (P8): up to 5 recipes that fit the slot, each with its kcal and protein (#13). */
+/**
+ * Swap (P8): up to 5 recipes that fit the slot, each with its kcal and protein (#13), and a button
+ * that asks for a generated one (#26).
+ */
 export function SwapDialog(props: {
   day: DayPlan;
   mealIndex: number;
@@ -67,6 +110,7 @@ export function SwapDialog(props: {
   ctx: PlanContext;
   mealName: string;
   onChoose: (recipe: Recipe) => void;
+  suggest: () => Promise<Recipe | null>;
 }) {
   const { t } = useTranslation();
   return (

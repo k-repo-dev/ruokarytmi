@@ -1,14 +1,16 @@
 import { pieceCombinations, isRanged, type PlannedMeal, type Recipe } from "@ruokarytmi/core";
+import { localDate } from "../plan";
 import { type PlanRecord, storage } from "../storage";
 
 export interface SavedData {
   recipes: Recipe[];
   plans: PlanRecord[];
+  today: string;
 }
 
 export async function savedLoader(): Promise<SavedData> {
   const [recipes, plans] = await Promise.all([storage.list("savedRecipes"), storage.list("plans")]);
-  return { recipes, plans };
+  return { recipes, plans, today: localDate(new Date()) };
 }
 
 /** The recipe at its base grams, with each piece item at its lower-middle option (#12). */
@@ -21,7 +23,9 @@ export function baseMeal(recipe: Recipe): PlannedMeal {
   };
 }
 
-/** Whether a stored plan has a meal of this recipe; removing it would leave the meal empty. */
-export function usedInPlan(plans: PlanRecord[], recipeId: string): boolean {
-  return plans.some((p) => p.plan.days.some((d) => d.meals.some((m) => m.recipeId === recipeId)));
+/** Whether a stored plan has a meal of this recipe today or later; then it can't be removed. */
+export function usedFromToday(plans: PlanRecord[], recipeId: string, today: string): boolean {
+  return plans.some((p) =>
+    p.plan.days.some((d) => d.date >= today && d.meals.some((m) => m.recipeId === recipeId)),
+  );
 }

@@ -59,6 +59,8 @@ export function planFirstWeek(input: {
   startDate: string;
   seed: number;
   recipes: Recipe[];
+  /** Generated recipes to try first, by date. */
+  preferred?: Record<string, Recipe>;
   lookup: NutritionLookup;
 }): PlanRecord {
   const targets = weekTargets(input.profile, input.phase);
@@ -72,6 +74,7 @@ export function planFirstWeek(input: {
     seed: input.seed,
     startDate: input.startDate,
     lookup: input.lookup,
+    preferred: input.preferred ?? {},
   });
   return { weekStart: input.startDate, plan, fixed: {} };
 }

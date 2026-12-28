@@ -110,8 +110,8 @@ export interface ShoppingList {
 /**
  * The shopping list for the plan's days in `range`, both ends included (L1–L4): amounts as
  * bought by store section, and the pantry. `recipes` supply the to-taste ingredients, which the
- * plan doesn't store. A to-taste key that is also bought with an amount is listed only as an
- * item. Throws on an invalid date, an unknown recipe id or an unknown ingredient key.
+ * plan doesn't store; a meal whose recipe was removed counts with its amounts only. A to-taste key that is also bought with an amount is listed only as an
+ * item. Throws on an invalid date or an unknown ingredient key.
  */
 export function buildShoppingList(
   plan: WeekPlan,
@@ -125,9 +125,7 @@ export function buildShoppingList(
   for (const day of plan.days) {
     if (day.date < range.from || day.date > range.to) continue;
     for (const meal of day.meals) {
-      const recipe = byId.get(meal.recipeId);
-      if (!recipe) throw new Error(`unknown recipe ${meal.recipeId}`);
-      for (const ing of recipe.ingredients) {
+      for (const ing of byId.get(meal.recipeId)?.ingredients ?? []) {
         if (ing.role === "toTaste" && !eaten.has(ing.key)) pantry.add(ing.key);
       }
     }

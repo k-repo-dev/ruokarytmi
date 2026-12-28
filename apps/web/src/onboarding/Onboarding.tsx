@@ -2,6 +2,8 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+import { PlanningDialog } from "../ai/PlanningDialog";
+import { pickLanguage } from "../language";
 import { Blocked } from "./Blocked";
 import { BodyStep } from "./BodyStep";
 import {
@@ -96,7 +98,7 @@ const STEPS: Step[] = [
 
 /** The five onboarding steps (D4, E1–E7), from nothing to the first week plan. */
 export function Onboarding() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [index, setIndex] = useState(0);
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [blocked, setBlocked] = useState(false);
@@ -147,7 +149,7 @@ export function Onboarding() {
       return;
     }
     setSaving(true);
-    saveOnboarding(draft)
+    saveOnboarding(draft, pickLanguage(i18n.language, []))
       .then(() => navigate("/today", { replace: true }))
       .catch(() => {
         setSaving(false);
@@ -157,6 +159,7 @@ export function Onboarding() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col gap-6 px-4 py-6">
+      <PlanningDialog isOpen={saving} />
       <header className="flex flex-wrap items-center justify-between gap-3">
         <span className="font-display text-xl font-extrabold text-accent">{t("app.name")}</span>
         <span className="flex items-center gap-2.5 text-sm text-muted">

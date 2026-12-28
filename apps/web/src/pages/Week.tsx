@@ -1,3 +1,4 @@
+import type { Recipe } from "@ruokarytmi/core";
 import { nutritionLookup } from "@ruokarytmi/fooddb";
 import { useMemo, useState } from "react";
 import {
@@ -9,8 +10,11 @@ import {
 } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useRevalidator } from "react-router";
+import { planWithGenerated } from "../ai/plan";
+import { PlanningDialog } from "../ai/PlanningDialog";
 import { EmptySlotsNotice } from "../food/EmptySlotsNotice";
 import { formatNumber } from "../format";
+import { pickLanguage } from "../language";
 import { planSevenDays, type TodayData } from "../today/data";
 import { type SettingsRecord, storage } from "../storage";
 import { dateOf, findDay, isoWeek } from "../today/day";
@@ -32,6 +36,7 @@ export function Week() {
   const revalidator = useRevalidator();
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [planning, setPlanning] = useState(false);
   const ref = findDay(data.plans, data.date);
   const record = ref?.record;
   const recipes = useMemo(() => new Map(data.recipes.map((r) => [r.id, r])), [data.recipes]);
@@ -52,9 +57,10 @@ export function Week() {
       day: format(date, { day: "numeric" }),
     });
 
-  const run = (action: () => Promise<void>) => {
+  const run = (action: () => Promise<void>, plans = false) => {
     setFailed(false);
     setBusy(true);
+    setPlanning(plans);
     action()
       .then(() => revalidator.revalidate())
       .catch(() => {
@@ -62,12 +68,14 @@ export function Week() {
       })
       .finally(() => {
         setBusy(false);
+        setPlanning(false);
       });
   };
 
   if (!record) {
     return (
       <div className="flex flex-col gap-5">
+        <PlanningDialog isOpen={planning} />
         <h1 className="font-display text-3xl font-extrabold md:text-4xl">{t("page.week")}</h1>
         <section className="flex flex-col items-start gap-3 rounded-[20px] bg-white p-5">
           <h2 className="font-display text-xl font-extrabold">{t("week.empty.title")}</h2>
@@ -76,7 +84,7 @@ export function Week() {
             className={primary}
             isDisabled={busy}
             onPress={() => {
-              run(() => planSevenDays(data.date, data.pickable));
+              run(() => planSevenDays(data.date, data.pickable, pickLanguage(lang, [])), true);
             }}
           >
             {t("today.empty.plan")}
@@ -110,27 +118,38 @@ export function Week() {
           timeZone: "UTC",
         }).formatRange(dateOf(a), dateOf(b));
 
-  const replan = (settings = data.settings) => {
+  /** Re-plans from today; only New plan asks for generated recipes, a changed setting doesn't. */
+  const replan = (settings: SettingsRecord | undefined, generate: boolean) => {
     const { targets } = data;
     if (!from || !targets || !settings) return;
-    run(() =>
-      storage.put(
-        "plans",
-        replanRecord(record, {
-          targets,
-          settings,
-          recipes: data.pickable,
-          keptRecipes: data.recipes,
-          lookup: nutritionLookup,
-          seed: Math.floor(Math.random() * 2 ** 32),
-          fromDate: from,
-        }),
-      ),
-    );
+    const seed = Math.floor(Math.random() * 2 ** 32);
+    const make = (preferred: Record<string, Recipe>) =>
+      replanRecord(record, {
+        targets,
+        settings,
+        recipes: data.pickable,
+        keptRecipes: data.recipes,
+        preferred,
+        lookup: nutritionLookup,
+        seed,
+        fromDate: from,
+      });
+    run(async () => {
+      const plan = generate
+        ? await planWithGenerated(make, from, {
+            exclusions: settings.exclusions,
+            recipes: data.recipes,
+            lang: pickLanguage(lang, []),
+            seed,
+          })
+        : make({});
+      await storage.put("plans", plan);
+    }, generate);
   };
 
   return (
     <div className="flex flex-col gap-5">
+      <PlanningDialog isOpen={planning} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm text-muted">
@@ -273,7 +292,7 @@ export function Week() {
           confirm={t("week.newPlan.confirm")}
           cancel={t("common.cancel")}
           onConfirm={() => {
-            replan();
+            replan(data.settings, true);
           }}
         >
           <p>{t("week.newPlan.changes", { range: formatRange(from, last) })}</p>
@@ -296,7 +315,7 @@ export function Week() {
           confirm={t("week.batchCooking.confirm")}
           cancel={t("week.batchCooking.keep")}
           onConfirm={() => {
-            if (askBatch) replan(askBatch);
+            if (askBatch) replan(askBatch, false);
           }}
         >
           <p>{askBatch?.batchCooking ? t("week.batchCooking.on") : t("week.batchCooking.off")}</p>

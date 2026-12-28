@@ -7,6 +7,7 @@ import {
   mulberry32,
   type PlannedMeal,
   planDay,
+  preferredOn,
   type PlanRequest,
   type WeekPlan,
 } from "./planner";
@@ -48,7 +49,7 @@ const unlinked = ({ slot, recipeId, pieces, grams }: PlannedMeal): PlannedMeal =
  * unless its own dinner is kept. Every other link that touches a re-planned day is removed.
  *
  * The exclusions win over all of it (D8): a locked meal that no longer fits them is unlocked and
- * replaced, and a dinner that doesn't fit is not repeated. Only eaten meals stay regardless.
+ * replaced, and a dinner that doesn't fit, or whose recipe was removed, is not repeated. Only eaten meals stay regardless.
  * Throws on an invalid `fromDate`, a `fixed` index that is not a meal of its day, or a kept meal
  * whose recipe is in neither `recipes` nor `keptRecipes`.
  */
@@ -59,7 +60,12 @@ export function replanWeek(req: ReplanRequest): Replanned {
     throw new Error(`fromDate must be a valid YYYY-MM-DD date, got ${req.fromDate}`);
   }
   const rng = mulberry32(req.seed);
-  const byId = new Map([...(req.keptRecipes ?? []), ...req.recipes].map((r) => [r.id, r]));
+  const byId = new Map(
+    [...Object.values(req.preferred ?? {}), ...(req.keptRecipes ?? []), ...req.recipes].map((r) => [
+      r.id,
+      r,
+    ]),
+  );
   const recipeOf = (id: string): Recipe => {
     const recipe = byId.get(id);
     if (!recipe) throw new Error(`unknown recipe ${id}`);
@@ -112,7 +118,7 @@ export function replanWeek(req: ReplanRequest): Replanned {
         : undefined;
     const dinnerAt = slots.findIndex((slot, s) => slot === "dinner" && pins[s] === undefined);
     const keptDinner = slots.some((slot, s) => slot === "dinner" && pins[s] !== undefined);
-    if (source && fits(source) && dinnerAt >= 0 && !keptDinner) {
+    if (source && byId.has(source.recipeId) && fits(source) && dinnerAt >= 0 && !keptDinner) {
       pins[dinnerAt] = { recipe: recipeOf(source.recipeId), meal: unlinked(source) };
       pairs.push([d - 1, d]);
     }
@@ -125,6 +131,7 @@ export function replanWeek(req: ReplanRequest): Replanned {
       rng,
       uses,
       pins,
+      ...preferredOn(old.date, req),
     });
     for (const m of day.meals) uses.set(m.recipeId, (uses.get(m.recipeId) ?? 0) + 1);
     days.push({ date: old.date, ...day });

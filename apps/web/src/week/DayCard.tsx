@@ -56,7 +56,7 @@ export function DayCard(props: {
                   {t(`slots.${meal.slot}`)}
                   {part && ` · ${t("week.batch", { part })}`}
                 </span>
-                {recipes.get(meal.recipeId)?.names[lang] ?? meal.recipeId}
+                {recipes.get(meal.recipeId)?.names[lang] ?? t("today.meal.removed")}
               </li>
             );
           })}

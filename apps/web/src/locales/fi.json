@@ -36,7 +36,6 @@
   },
   "data": {
     "title": "Omat tiedot",
-    "intro": "Kaikki tallentamasi tiedot pysyvät tässä selaimessa.",
     "export": "Vie tiedot",
     "delete": "Poista kaikki tiedot",
     "confirmTitle": "Poistetaanko kaikki tiedot?",
@@ -51,7 +50,6 @@
     "welcome": {
       "title": "Tervetuloa Ruokarytmiin",
       "intro": "Kerro hieman itsestäsi, niin Ruokarytmi suunnittelee viikon ateriat, jotka osuvat päivän energia- ja proteiinitavoitteeseen, ja tekee ostoslistan.",
-      "private": "Mikään tänne kirjoittamasi ei lähde tästä selaimesta.",
       "notMedical": "Ruokarytmi antaa arvioita, ei lääketieteellisiä neuvoja."
     },
     "eligibility": {
@@ -296,7 +294,8 @@
       "toTaste": "maun mukaan",
       "cooked": "kuivapaino ≈ {{grams}} g kypsänä",
       "edible": "syötävä osa",
-      "howTo": "Näin valmistat"
+      "howTo": "Näin valmistat",
+      "removed": "Resepti poistettu"
     },
     "footer": {
       "weights": "Ei lääketieteellinen neuvo. Painot ovat raakoina tai kuivina.",
@@ -314,7 +313,10 @@
       "title": "Vaihda: {{meal}}",
       "numbers": "{{kcal}} kcal · {{protein}} g proteiinia",
       "offTarget": "päivä ei tavoitteessa",
-      "none": "Mikään muu resepti ei sovi tähän ateriaan."
+      "none": "Mikään muu resepti ei sovi tähän ateriaan.",
+      "suggest": "Ehdota uutta reseptiä",
+      "asking": "Luodaan reseptiä…",
+      "noNew": "Uutta reseptiä ei saatu juuri nyt."
     }
   },
   "week": {
@@ -465,9 +467,9 @@
   "saved": {
     "empty": {
       "title": "Ei vielä tallennettuja reseptejä",
-      "text": "Tänään-sivulla tallentamasi reseptit näkyvät täällä."
+      "text": "Suunnitelmiisi ja vaihtoihisi luodut reseptit tallennetaan tänne."
     },
-    "intro": "Voit selata tallentamiasi reseptejä täällä. Ne eivät vielä vaikuta suunnitelmien tekoon.",
+    "intro": "Sinulle luodut reseptit tallennetaan tänne. Voit vaihtaa niitä päivän aterioiksi, mutta uudet suunnitelmat eivät käytä niitä uudelleen.",
     "back": "Kaikki tallennetut reseptit",
     "missing": "Tätä reseptiä ei ole tallennettu.",
     "base": "Perusmäärät: {{kcal}} kcal, {{protein}} g proteiinia. Suunnitelma sovittaa ne tavoitteisiisi.",
@@ -480,7 +482,7 @@
     "remove": "Poista",
     "removeTitle": "Poistetaanko tämä resepti?",
     "removeText": "{{name}} poistetaan tallennetuista resepteistä. Poistoa ei voi perua.",
-    "inPlan": "Suunnitelma käyttää tätä reseptiä, joten sitä ei voi poistaa: ateria katoaisi suunnitelmasta."
+    "inPlan": "Suunnitelma käyttää tätä reseptiä tänään tai myöhemmin, joten sitä ei voi vielä poistaa."
   },
   "settings": {
     "save": "Tallenna",
@@ -505,7 +507,7 @@
   },
   "about": {
     "link": "Tietoja Ruokarytmistä",
-    "intro": "Ruokarytmi suunnittelee viikon ateriat energia- ja proteiinitavoitteidesi mukaan ja tekee ostoslistan. Kaikki antamasi tiedot pysyvät tässä selaimessa.",
+    "intro": "Ruokarytmi suunnittelee viikon ateriat energia- ja proteiinitavoitteidesi mukaan ja tekee ostoslistan.",
     "medicalTitle": "Ei lääketieteellinen neuvo",
     "medical": "Tavoitteet ovat arvioita terveille aikuisille. Keskustele lääkärin tai ravitsemusterapeutin kanssa, jos sinulla on jokin sairaus, sinulla on ollut syömishäiriö tai olet raskaana tai imetät.",
     "dataTitle": "Ravintoainetiedot",
@@ -554,5 +556,15 @@
     "spread_other": "Muita aterioita suurennetaan, mutta ne eivät välttämättä korvaa kaikkea.",
     "all": "Suunnitelmassa ei ole yhtään ateriaa.",
     "change": "Muuta ruoka-asetuksia"
+  },
+  "planning": {
+    "title": "Luodaan suunnitelmaa…",
+    "text": "Pyydämme samalla muutaman uuden reseptin. Tämä kestää enintään 20 sekuntia."
+  },
+  "privacy": {
+    "title": "Yksityisyytesi",
+    "stays": "Ikäsi, painosi, tavoitteesi, punnituksesi ja suunnitelmasi pysyvät tässä selaimessa.",
+    "sent": "Uusien reseptien luomista varten sovellus lähettää ruokavaliosi, pois jättämäsi allergeenit, aterian, kielesi ja luettelon aineksista Ruokarytmin palvelimelle, joka käyttää Cloudflaren tekoälyä.",
+    "ip": "IP-osoitettasi käytetään vain päivittäin vaihtuvana yksisuuntaisena koodina päivärajan laskemiseen. Itse osoitetta ei koskaan tallenneta."
   }
 }
