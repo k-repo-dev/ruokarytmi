@@ -2,6 +2,8 @@ import { expect, type Page, type Route, test } from "@playwright/test";
 import type { GenerateRecipeRequest, PlannedMeal, Recipe } from "@ruokarytmi/core";
 import ingredients from "../../../packages/fooddb/data/ingredients.json" with { type: "json" };
 import en from "../src/locales/en.json" with { type: "json" };
+import fi from "../src/locales/fi.json" with { type: "json" };
+import sv from "../src/locales/sv.json" with { type: "json" };
 import { SAMPLES } from "../src/storage/storage.fixtures";
 import { expectNoAxeViolations } from "./axe";
 import { getRecords, putRecords, seedOnboarded } from "./seed";
@@ -209,4 +211,53 @@ test("a recipe used only on past days can be removed, and that day still opens",
   await page.goto(`/shopping?from=${past}&to=${past}`);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("checkbox").first()).toBeAttached();
+});
+
+test("Week counts today's generated recipes from the server's last response", async ({ page }) => {
+  await mockApi(page);
+  await makePlan(page);
+  await expect(page.getByText("Generated recipes today: 3 of 5")).toBeVisible();
+  await page.goto("/today");
+  await page.getByRole("button", { name: T.actions.swap }).first().click();
+  await page.getByRole("button", { name: T.swap.suggest }).click();
+  await expect(page.getByRole("dialog").getByText("Mock dish 4")).toBeVisible();
+  await page.goto("/week");
+  await expect(page.getByText("Generated recipes today: 4 of 5")).toBeVisible();
+  await expectNoAxeViolations(page);
+});
+
+test("before today's first response, Week shows no count", async ({ page }) => {
+  await mockApi(page, (route) => route.abort());
+  await makePlan(page);
+  await expect(page.getByText("Generated recipes today", { exact: false })).toHaveCount(0);
+});
+
+test("a recipe generated in Finnish is labelled in Finnish, and English in Swedish", async ({
+  page,
+}) => {
+  const recipe = {
+    ...SAMPLES.savedRecipes,
+    id: "generated-fi",
+    names: { fi: "Kaurakulho", sv: "Oat bowl", en: "Oat bowl" },
+    steps: { fi: ["Sekoita."], sv: ["Mix."], en: ["Mix."] },
+  };
+  await putRecords(page, [["savedRecipes", recipe.id, recipe]]);
+  const open = async (lang: string) => {
+    await page.evaluate((l) => {
+      localStorage.setItem("ruokarytmi.language", l);
+    }, lang);
+    await page.goto(`/saved/${recipe.id}`);
+  };
+  await open("fi");
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toHaveText("Kaurakulho");
+  await expect(page.getByRole("list", { name: fi.saved.labels })).toContainText(
+    fi.today.meal.aiTranslated,
+  );
+  await open("sv");
+  await expect(heading).toHaveText("Oat bowl");
+  await expect(heading).toHaveAttribute("lang", "en");
+  const labels = page.getByRole("list", { name: sv.saved.labels });
+  await expect(labels).toContainText(sv.today.meal.generated);
+  await expect(labels).not.toContainText(sv.today.meal.aiTranslated);
 });

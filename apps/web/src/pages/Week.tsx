@@ -1,4 +1,4 @@
-import type { Recipe } from "@ruokarytmi/core";
+import { type Recipe, VISITOR_LIMIT } from "@ruokarytmi/core";
 import { nutritionLookup } from "@ruokarytmi/fooddb";
 import { useMemo, useState } from "react";
 import {
@@ -10,6 +10,7 @@ import {
 } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useRevalidator } from "react-router";
+import { generatedToday } from "../ai/generations";
 import { planWithGenerated } from "../ai/plan";
 import { PlanningDialog } from "../ai/PlanningDialog";
 import { EmptySlotsNotice } from "../food/EmptySlotsNotice";
@@ -99,6 +100,7 @@ export function Week() {
     );
   }
 
+  const generated = generatedToday();
   const days = record.plan.days;
   const first = days[0]?.date ?? record.weekStart;
   const last = days.at(-1)?.date ?? record.weekStart;
@@ -164,6 +166,11 @@ export function Week() {
           <h1 className="font-display text-3xl font-extrabold md:text-4xl">
             {t("week.title", { week: isoWeek(first) })}
           </h1>
+          {generated !== null && (
+            <p className="mt-1 text-sm text-muted">
+              {t("week.generated", { used: generated, limit: VISITOR_LIMIT })}
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {data.settings && (

@@ -356,7 +356,8 @@
       "off": "Ruoanlaitto kerralla kahdeksi päiväksi on pois päältä: joka päivä saa oman päivällisen.",
       "confirm": "Suunnittele uudelleen",
       "keep": "Pidä tämä suunnitelma"
-    }
+    },
+    "generated": "Luotuja reseptejä tänään: {{used}}/{{limit}}"
   },
   "shopping": {
     "subtitle": "Suunnittelemiisi aterioihin · painot ostettaessa",

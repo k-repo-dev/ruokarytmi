@@ -356,7 +356,8 @@
       "off": "Laga mat för två dagar är av: varje dag får en egen middag.",
       "confirm": "Planera om",
       "keep": "Behåll den här planen"
-    }
+    },
+    "generated": "Genererade recept i dag: {{used}} av {{limit}}"
   },
   "shopping": {
     "subtitle": "För måltiderna du har planerat · vikter som köpta",

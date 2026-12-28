@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { formatNumber } from "../format";
 import { pickLanguage } from "../language";
 import { IngredientList } from "./IngredientList";
-import { mealTotals, showsAiTranslated } from "./meal";
+import { mealTotals, showsAiTranslated, textLanguage } from "./meal";
 
 const SLOT_TINT = {
   breakfast: "bg-[#f6e7c8]",
@@ -28,6 +28,7 @@ export function MealCard(props: {
   const { t, i18n } = useTranslation();
   const lang = pickLanguage(i18n.language, []);
   const n = (v: number) => formatNumber(v, i18n.language);
+  const textLang = textLanguage(recipe, lang);
   const totals = mealTotals(meal, recipe, lookup);
   const labels = [
     t(`slots.${meal.slot}`),
@@ -48,7 +49,9 @@ export function MealCard(props: {
       </div>
       <div className="flex flex-col gap-1.5 px-4.5 pt-4 pb-3.5">
         <p className="text-xs font-bold tracking-wide text-muted uppercase">{labels.join(" · ")}</p>
-        <h2 className="font-display text-xl leading-tight font-extrabold">{recipe.names[lang]}</h2>
+        <h2 lang={textLang} className="font-display text-xl leading-tight font-extrabold">
+          {recipe.names[lang]}
+        </h2>
         <div className="flex flex-wrap gap-1.5">
           <span className="rounded-full bg-honey px-3 py-1 text-sm font-bold text-[#5a3f06]">
             {t("units.kcal", { value: n(totals.kcal) })}
@@ -62,7 +65,7 @@ export function MealCard(props: {
           <summary className="flex min-h-11 cursor-pointer items-center rounded-lg font-bold text-accent outline-accent outline-offset-2 focus-visible:outline-2">
             {t("today.meal.howTo")}
           </summary>
-          <ol className="ml-5 list-decimal space-y-1.5 pb-2">
+          <ol lang={textLang} className="ml-5 list-decimal space-y-1.5 pb-2">
             {recipe.steps[lang].map((step, i) => (
               <li key={i}>{step}</li>
             ))}

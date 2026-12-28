@@ -234,9 +234,12 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     (−10 → −5 → 0) in `weekTargets`; the saved goal and schedule stay, and Progress says why.
   - Progress (#22): within 0.25 kg/week of the expected rate counts as "about as estimated". The chart's
     All range is daily up to 30 days of tracking, then weekly; a weekly dot sits on its Monday.
-  - Saved (#23): new plans, re-plans and swaps pick library recipes only; saved ones go in as
-    `keptRecipes`, for meals already planned. A recipe that any stored plan uses can't be removed. The
-    detail shows base grams and lower-middle pieces.
+  - Saved (#23, #26): new plans and re-plans pick library recipes only; saved ones go in as
+    `keptRecipes`, for meals already planned. Swaps may also pick saved ones. A recipe with a planned
+    meal today or later can't be removed. The detail shows base grams and lower-middle pieces.
+  - Removed recipes (#26): a past meal whose recipe was removed shows "recipe removed" and hides Swap
+    for that day; the shopping list keeps its amounts, without its to-taste items; batch cooking
+    doesn't repeat it.
   - Re-plan (#23): exclusions win over kept meals (D8): a locked meal that no longer fits is unlocked
     and replaced, and a dinner that doesn't fit is not repeated by batch cooking. Eaten meals stay.
   - Settings (#23): profile, goal and food save separately. A save re-plans every plan with days left,
@@ -267,10 +270,21 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     (`kcalRangeProblems`, #15). A free-from claim ("gluten-free") counts as naming the food, so it is
     never an `except` phrase.
   - AI recipes (#25): only the request's language is translated; the other keeps the English text.
-    So a generated recipe's `steps[lang]` equal to `steps.en` is English, not machine translated,
-    and must be labelled so (#26).
+    So a generated recipe whose name and `steps[lang]` equal the English ones is English, not machine
+    translated: `textLanguage` gives "en", and it has no AI-translated label (#26).
   - AI recipes (#25): 0 g is only for `toTaste` ingredients; any other rejects the draft. A generation
     is a 200 with `{ recipe }`, or with `{ fallback: true }` after one retry; both count.
+  - AI in the web app (#26): the first plan, "Plan the next 7 days" and New plan ask for recipes on up
+    to 3 random days, one request at a time, for at most 20 s in total. Settings changes and the batch
+    cooking re-plan don't ask.
+  - AI in the web app (#26): the library plan is made first. A generated recipe goes in as
+    `preferred`: the day tries it up to 20 times, and drops it when never on target with it.
+  - AI in the web app (#26): a request offers a seeded part of the ingredients (5 proteins, 5 carbs, 3
+    fats, 6 others, eggs, all to-taste). Proteins already planned that week are left out while at
+    least 3 others remain.
+  - AI in the web app (#26): the counter is 5 minus the last `X-Generations-Left`, kept in
+    `localStorage` `ruokarytmi.generations` with its UTC day, and hidden before the day's first
+    response. "Delete all data" removes it.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 

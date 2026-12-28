@@ -2,7 +2,7 @@ import type { PlannedMeal, Recipe } from "@ruokarytmi/core";
 import { catalog, nutritionLookup } from "@ruokarytmi/fooddb";
 import { describe, expect, test } from "vitest";
 import { libraryRecipes } from "./data";
-import { ingredientRows, mealTotals, showsAiTranslated } from "./meal";
+import { ingredientRows, mealTotals, showsAiTranslated, textLanguage } from "./meal";
 
 const byKey = new Map(catalog.map((i) => [i.key, i]));
 const recipe = (id: string): Recipe => {
@@ -28,6 +28,28 @@ describe("showsAiTranslated", () => {
     expect(showsAiTranslated(fiReviewed, "fi")).toBe(false);
     expect(showsAiTranslated(fiReviewed, "sv")).toBe(true);
     expect(showsAiTranslated(fiReviewed, "en")).toBe(false);
+  });
+});
+
+describe("a recipe generated in Finnish", () => {
+  const generated: Recipe = {
+    ...recipe("ham-cheese-rye"),
+    names: { fi: "Tofukulho", sv: "Tofu bowl", en: "Tofu bowl" },
+    steps: { fi: ["Paista tofu."], sv: ["Fry the tofu."], en: ["Fry the tofu."] },
+    reviewed: { fi: false, sv: false, en: false },
+    source: "generated",
+  };
+
+  test("is labelled in Finnish; in Swedish it is English text, without the label", () => {
+    expect(textLanguage(generated, "fi")).toBe("fi");
+    expect(showsAiTranslated(generated, "fi")).toBe(true);
+    expect(textLanguage(generated, "sv")).toBe("en");
+    expect(showsAiTranslated(generated, "sv")).toBe(false);
+  });
+
+  test("a translation that shares only its name with the English is still a translation", () => {
+    const same = { ...generated, names: { fi: "Tofu bowl", sv: "Tofu bowl", en: "Tofu bowl" } };
+    expect(showsAiTranslated(same, "fi")).toBe(true);
   });
 });
 

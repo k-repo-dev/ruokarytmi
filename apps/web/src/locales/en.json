@@ -356,7 +356,8 @@
       "off": "Batch cooking is off: every day gets its own dinner.",
       "confirm": "Re-plan",
       "keep": "Keep this plan"
-    }
+    },
+    "generated": "Generated recipes today: {{used}} of {{limit}}"
   },
   "shopping": {
     "subtitle": "For the meals you’ve planned · weights as bought",

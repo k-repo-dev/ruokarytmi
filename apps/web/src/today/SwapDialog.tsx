@@ -11,7 +11,7 @@ import { Button, Dialog, DialogTrigger, Heading, Modal, ModalOverlay } from "rea
 import { useTranslation } from "react-i18next";
 import { formatNumber } from "../format";
 import { pickLanguage } from "../language";
-import { mealTotals } from "./meal";
+import { mealTotals, textLanguage } from "./meal";
 
 export const actionButton =
   "inline-flex min-h-11 items-center justify-center rounded-full border border-line bg-white px-4 font-bold outline-accent outline-offset-2 focus-visible:outline-2 data-[disabled]:opacity-60";
@@ -72,7 +72,9 @@ function Candidates(props: {
                 }}
                 className="flex w-full flex-col items-start rounded-2xl border border-line bg-white px-4 py-3 text-left outline-accent outline-offset-2 hover:border-accent focus-visible:outline-2"
               >
-                <span className="font-bold">{recipe.names[lang]}</span>
+                <span lang={textLanguage(recipe, lang)} className="font-bold">
+                  {recipe.names[lang]}
+                </span>
                 {recipe.source === "generated" && (
                   <span className="text-sm text-muted">{t("today.meal.generated")}</span>
                 )}
