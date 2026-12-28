@@ -2,6 +2,21 @@
   "name": "ruokarytmi",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  // The web build. Every path that is no file opens the app, except /api/*.
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  // Nothing is stored: request logs can hold the IP address, and the privacy text says it never is.
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false },
+    "traces": { "enabled": false },
+  },
+  "logpush": false,
   // Placeholder id until the namespace exists (#27).
   "kv_namespaces": [{ "binding": "LIMITS", "id": "00000000000000000000000000000000" }],
   "ai": { "binding": "AI" },

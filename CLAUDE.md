@@ -285,6 +285,11 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - AI in the web app (#26): the counter is 5 minus the last `X-Generations-Left`, kept in
     `localStorage` `ruokarytmi.generations` with its UTC day, and hidden before the day's first
     response. "Delete all data" removes it.
+  - Deploy (#27): one Worker serves `apps/web/dist` and the API. `/api/*` always runs the Worker; any
+    other path that is no file opens the app. Pushes to `main` deploy after `lint` and `linux`; a
+    docs-only push runs no CI and doesn't deploy.
+  - Deploy (#27): stored logs and traces stay off (`observability` in `wrangler.jsonc`), because request
+    logs can hold the IP address and the privacy text says it is never stored. Use `wrangler tail`.
   - Raw rule (#10, R10): cooked = Fineli process BAK, BOIL, BOILDR, FRIE, GRIL, ROAS. MASH is
     not (it marks juices). `allowDish` exempts an ingredient (rye bread is BAK).
 
