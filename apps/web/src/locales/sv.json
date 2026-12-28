@@ -564,7 +564,7 @@
   },
   "privacy": {
     "title": "Din integritet",
-    "stays": "Din ålder, din vikt, dina mål, dina vägningar och dina planer stannar i den här webbläsaren.",
+    "stays": "Allt du berättar om dig själv – ålder, kön, längd, vikt, hälsofrågor och mål – samt dina vägningar och planer stannar i den här webbläsaren.",
     "sent": "För att skapa nya recept skickar appen din kost, allergenerna du utesluter, måltiden, ditt språk och en lista med ingredienser till Ruokarytmis server, som använder Cloudflares AI.",
     "ip": "Din IP-adress används bara som en envägskod som byts varje dag, för att räkna dagsgränsen. Själva adressen sparas aldrig."
   }

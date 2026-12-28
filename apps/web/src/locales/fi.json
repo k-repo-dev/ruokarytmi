@@ -564,7 +564,7 @@
   },
   "privacy": {
     "title": "Yksityisyytesi",
-    "stays": "Ikäsi, painosi, tavoitteesi, punnituksesi ja suunnitelmasi pysyvät tässä selaimessa.",
+    "stays": "Kaikki, mitä kerrot itsestäsi – ikä, sukupuoli, pituus, paino, terveyskysymykset ja tavoitteet – sekä punnituksesi ja suunnitelmasi pysyvät tässä selaimessa.",
     "sent": "Uusien reseptien luomista varten sovellus lähettää ruokavaliosi, pois jättämäsi allergeenit, aterian, kielesi ja luettelon aineksista Ruokarytmin palvelimelle, joka käyttää Cloudflaren tekoälyä.",
     "ip": "IP-osoitettasi käytetään vain päivittäin vaihtuvana yksisuuntaisena koodina päivärajan laskemiseen. Itse osoitetta ei koskaan tallenneta."
   }

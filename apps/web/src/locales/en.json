@@ -564,7 +564,7 @@
   },
   "privacy": {
     "title": "Your privacy",
-    "stays": "Your age, weight, goals, weigh-ins and plans stay in this browser.",
+    "stays": "Everything you tell us about yourself – age, sex, height, weight, health questions and goals – and your weigh-ins and plans stay in this browser.",
     "sent": "To create new recipes, the app sends your diet, the allergens you leave out, the meal, your language and a list of ingredients to Ruokarytmi’s server, which uses Cloudflare’s AI.",
     "ip": "Your IP address is only used as a one-way code that changes every day, to count the daily limit. The address itself is never stored."
   }
