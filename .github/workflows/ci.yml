@@ -60,3 +60,7 @@ jobs:
           workingDirectory: apps/api
           packageManager: pnpm
           command: deploy
+      - name: Check /api/health
+        run: .github/scripts/check-health.sh "$DEPLOYMENT_URL"
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
