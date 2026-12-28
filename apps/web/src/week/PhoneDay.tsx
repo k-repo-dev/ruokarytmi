@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { formatNumber } from "../format";
 import { pickLanguage } from "../language";
-import { mealTotals } from "../today/meal";
+import { mealTotals, textLanguage } from "../today/meal";
 import { batchPart } from "./week";
 
 /** The phone's chosen day: its meals with each meal's kcal. */
@@ -48,7 +48,9 @@ export function PhoneDay(props: {
                   {t(`slots.${meal.slot}`)}
                   {part && ` · ${t("week.batch", { part })}`}
                 </span>
-                {recipe?.names[lang] ?? meal.recipeId}
+                <span lang={recipe && textLanguage(recipe, lang)}>
+                  {recipe?.names[lang] ?? t("today.meal.removed")}
+                </span>
               </span>
               {recipe && (
                 <span className="ml-auto font-bold whitespace-nowrap text-muted">

@@ -10,11 +10,23 @@ import type { Ingredient, Names } from "@ruokarytmi/fooddb";
 import type { Language } from "../language";
 
 /**
- * Whether a card says "AI-translated" (R4): only for the Finnish and Swedish texts, which are
- * translated from English, until they are reviewed. The English texts are the originals.
+ * The language a recipe's text is in when the UI is in `lang`. A generated recipe is translated
+ * only into the language it was asked for in; the other one keeps the English text (#25).
+ */
+export function textLanguage({ names, steps }: Recipe, lang: Language): Language {
+  const english =
+    names[lang] === names.en &&
+    steps[lang].length === steps.en.length &&
+    steps[lang].every((step, i) => step === steps.en[i]);
+  return english ? "en" : lang;
+}
+
+/**
+ * Whether a card says "AI-translated" (R4): only for Finnish and Swedish texts, which are
+ * translated from English, until they are reviewed. English texts are the originals.
  */
 export function showsAiTranslated(recipe: Recipe, lang: Language): boolean {
-  return lang !== "en" && !recipe.reviewed[lang];
+  return textLanguage(recipe, lang) !== "en" && !recipe.reviewed[lang];
 }
 
 /** A meal's kcal and macros, counted the way the planner counts them. */

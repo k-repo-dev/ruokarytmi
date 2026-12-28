@@ -1,6 +1,7 @@
 import { release } from "@ruokarytmi/fooddb";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { PrivacyNote } from "../layout/PrivacyNote";
 import { card } from "../styles";
 
 const REPO = "https://github.com/k-repo-dev/ruokarytmi";
@@ -13,6 +14,10 @@ export function About() {
     <div className="flex flex-col gap-5">
       <h1 className="font-display text-3xl font-extrabold md:text-4xl">{t("page.about")}</h1>
       <p>{t("about.intro")}</p>
+      <section className={`${card} flex flex-col gap-2`}>
+        <h2 className="font-display text-xl font-extrabold">{t("privacy.title")}</h2>
+        <PrivacyNote />
+      </section>
       <section className={`${card} flex flex-col gap-2`}>
         <h2 className="font-display text-xl font-extrabold">{t("about.medicalTitle")}</h2>
         <p>{t("about.medical")}</p>

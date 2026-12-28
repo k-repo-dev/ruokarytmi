@@ -58,6 +58,8 @@ export function replanRecord(
     recipes: Recipe[];
     /** More recipes that kept meals may use. */
     keptRecipes?: Recipe[];
+    /** Generated recipes to try first, by date. */
+    preferred?: Record<string, Recipe>;
     lookup: NutritionLookup;
     seed: number;
     fromDate: string;
@@ -76,6 +78,7 @@ export function replanRecord(
     fromDate,
     fixed: record.fixed,
     keptRecipes: input.keptRecipes ?? [],
+    preferred: input.preferred ?? {},
   });
   return { weekStart: record.weekStart, plan, fixed };
 }

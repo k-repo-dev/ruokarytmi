@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Button, Dialog, DialogTrigger, Heading, Modal, ModalOverlay } from "react-aria-components";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+import { PrivacyNote } from "../layout/PrivacyNote";
 import { exportFileName, storage } from "../storage";
+import { forgetGenerations } from "../ai/generations";
 
 const button =
   "rounded-full px-4 py-2 font-semibold outline-accent outline-offset-2 focus-visible:outline-2";
@@ -35,6 +37,7 @@ export function DataSection() {
   });
   const deleteData = run(async () => {
     await storage.deleteAll();
+    forgetGenerations();
     await navigate("/onboarding", { replace: true });
   });
 
@@ -43,7 +46,9 @@ export function DataSection() {
       <h2 id="data-title" className="font-display text-lg font-extrabold">
         {t("data.title")}
       </h2>
-      <p className="mt-1 text-muted">{t("data.intro")}</p>
+      <p className="mt-1 text-muted">
+        <PrivacyNote />
+      </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <Button onPress={exportData} className={`${button} border border-line bg-ground`}>
           {t("data.export")}

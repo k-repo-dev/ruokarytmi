@@ -388,3 +388,71 @@ test("batch cooking off: no meal is linked", () => {
   });
   for (const day of plan.days) for (const m of day.meals) expect(m).not.toHaveProperty("batchWith");
 });
+
+describe("preferred recipes", () => {
+  const wanted: Recipe = {
+    id: "wanted",
+    slots: ["dinner"],
+    names: { fi: "w", sv: "w", en: "w" },
+    steps: { fi: ["-"], sv: ["-"], en: ["-"] },
+    reviewed: { fi: false, sv: false, en: false },
+    ingredients: [
+      { key: "chicken-breast-strips", role: "protein", minG: 100, baseG: 200, maxG: 300 },
+      { key: "wholegrain-pasta", role: "carb", minG: 60, baseG: 120, maxG: 180 },
+      { key: "rapeseed-oil", role: "fat", minG: 5, baseG: 10, maxG: 20 },
+    ],
+    source: "generated",
+  };
+  const start = "2026-12-28";
+  const req: PlanRequest = {
+    targets: { kcal: 2620, proteinG: 176, fatG: 73, carbG: 315 },
+    slots: ["breakfast", "lunch", "dinner", "snack"],
+    recipes: LIBRARY,
+    exclusions: { allergens: [], diet: "omnivore" },
+    batchCooking: false,
+    seed: 3,
+    startDate: start,
+    lookup: fixtureLookup,
+  };
+  const usedOn = (plan: WeekPlan, id: string) =>
+    plan.days.filter((d) => d.meals.some((m) => m.recipeId === id)).map((d) => d.date);
+
+  test("the recipe is used on its day only, and the day is on target", () => {
+    const plan = planWeek({ ...req, preferred: { "2026-12-30": wanted } });
+    expect(usedOn(plan, "wanted")).toEqual(["2026-12-30"]);
+    expect(plan.days[2]?.status).toEqual({ kind: "onTarget" });
+    expect(plan.days[2]?.meals.map((m) => m.slot)).toEqual(req.slots);
+  });
+
+  test("a recipe that would push the day off target is not used", () => {
+    const huge: Recipe = {
+      ...wanted,
+      ingredients: [{ key: "rapeseed-oil", role: "carb", minG: 400, baseG: 400, maxG: 400 }],
+    };
+    const plan = planWeek({ ...req, preferred: { [start]: huge } });
+    expect(usedOn(plan, "wanted")).toEqual([]);
+    expect(plan.days[0]?.status).toEqual({ kind: "onTarget" });
+  });
+
+  test("a recipe the exclusions rule out, or for a slot the user doesn't have, is not used", () => {
+    const vegan = { allergens: [], diet: "vegan" as const };
+    expect(
+      usedOn(planWeek({ ...req, exclusions: vegan, preferred: { [start]: wanted } }), "wanted"),
+    ).toEqual([]);
+    const slots: MealSlot[] = ["breakfast", "lunch", "snack"];
+    expect(usedOn(planWeek({ ...req, slots, preferred: { [start]: wanted } }), "wanted")).toEqual(
+      [],
+    );
+  });
+
+  test("with batch cooking, its dinner repeats the next day, but it never replaces a repeat", () => {
+    const batch = { ...req, batchCooking: true };
+    expect(usedOn(planWeek({ ...batch, preferred: { [start]: wanted } }), "wanted")).toEqual([
+      start,
+      "2026-12-29",
+    ]);
+    expect(usedOn(planWeek({ ...batch, preferred: { "2026-12-29": wanted } }), "wanted")).toEqual(
+      [],
+    );
+  });
+});

@@ -8,7 +8,7 @@ export const PACKAGE_NAME = "@ruokarytmi/fooddb";
 
 export type { Food, FoodsFile, Nutrients } from "./food";
 export type { Ingredient, Names } from "./ingredient";
-export { STORE_SECTIONS, type StoreSection } from "./ingredient";
+export { fitsExclusions, STORE_SECTIONS, type StoreSection } from "./ingredient";
 export { createCatalogLookup, createNutritionLookup } from "./lookup";
 export { loadRecipeLibrary } from "./recipe-library";
 export { kcalRangeProblems } from "./recipe-lint";

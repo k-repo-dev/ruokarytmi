@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { SAMPLES } from "../storage/storage.fixtures";
 import { allRecipes, libraryRecipes, pickableRecipes } from "../today/data";
 import { mealTotals } from "../today/meal";
-import { baseMeal, usedInPlan } from "./saved";
+import { baseMeal, usedFromToday } from "./saved";
 
 const saved = SAMPLES.savedRecipes;
 
@@ -19,13 +19,16 @@ test("baseMeal takes base grams and the lower-middle piece option", () => {
   }
 });
 
-test("usedInPlan finds the recipe on any day of any stored plan", () => {
-  expect(usedInPlan([SAMPLES.plans], "overnight-oats")).toBe(true);
-  expect(usedInPlan([SAMPLES.plans], "other")).toBe(false);
-  expect(usedInPlan([], "overnight-oats")).toBe(false);
+test("usedFromToday finds the recipe on days from today on, in any stored plan", () => {
+  const used = (id: string, today: string) => usedFromToday([SAMPLES.plans], id, today);
+  expect(used("overnight-oats", "2026-12-27")).toBe(true);
+  expect(used("overnight-oats", "2026-12-28")).toBe(true);
+  expect(used("overnight-oats", "2026-12-29")).toBe(false);
+  expect(used("other", "2026-12-28")).toBe(false);
+  expect(usedFromToday([], "overnight-oats", "2026-12-28")).toBe(false);
 });
 
-test("a saved recipe can be shown but is never picked, also when it has a library id", () => {
+test("a saved recipe can be shown and swapped in, but new plans never pick it, also when it has a library id", () => {
   const generated = { ...saved, id: "generated-1" };
   expect(allRecipes([generated])).toContain(generated);
   expect(pickableRecipes([generated])).toEqual(libraryRecipes());

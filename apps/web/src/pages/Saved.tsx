@@ -5,7 +5,7 @@ import { formatNumber } from "../format";
 import { pickLanguage } from "../language";
 import { baseMeal, type SavedData } from "../saved/saved";
 import { card } from "../styles";
-import { mealTotals } from "../today/meal";
+import { mealTotals, textLanguage } from "../today/meal";
 
 export { savedLoader } from "../saved/saved";
 
@@ -36,9 +36,15 @@ export function Saved() {
                     className={`${card} flex flex-col gap-1 outline-accent outline-offset-2 focus-visible:outline-2`}
                   >
                     <span className="text-xs font-bold tracking-wide text-muted uppercase">
-                      {recipe.slots.map((s) => t(`slots.${s}`)).join(" · ")}
+                      {[
+                        ...recipe.slots.map((s) => t(`slots.${s}`)),
+                        ...(recipe.source === "generated" ? [t("today.meal.generated")] : []),
+                      ].join(" · ")}
                     </span>
-                    <span className="font-display text-xl font-extrabold">
+                    <span
+                      lang={textLanguage(recipe, lang)}
+                      className="font-display text-xl font-extrabold"
+                    >
                       {recipe.names[lang]}
                     </span>
                     <span className="text-sm text-muted">

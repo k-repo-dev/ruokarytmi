@@ -36,7 +36,6 @@
   },
   "data": {
     "title": "Your data",
-    "intro": "Everything you save stays in this browser.",
     "export": "Export data",
     "delete": "Delete all data",
     "confirmTitle": "Delete all data?",
@@ -51,7 +50,6 @@
     "welcome": {
       "title": "Welcome to Ruokarytmi",
       "intro": "Tell us a little about yourself and Ruokarytmi plans a week of meals that hits your daily energy and protein targets, with a shopping list.",
-      "private": "Nothing you type here leaves this browser.",
       "notMedical": "Ruokarytmi gives estimates, not medical advice."
     },
     "eligibility": {
@@ -296,7 +294,8 @@
       "toTaste": "to taste",
       "cooked": "dry weight ≈ {{grams}} g cooked",
       "edible": "edible part",
-      "howTo": "How to make it"
+      "howTo": "How to make it",
+      "removed": "Recipe removed"
     },
     "footer": {
       "weights": "Not medical advice. Weights are raw or dry.",
@@ -314,7 +313,10 @@
       "title": "Swap {{meal}}",
       "numbers": "{{kcal}} kcal · {{protein}} g protein",
       "offTarget": "day off target",
-      "none": "No other recipe fits this meal."
+      "none": "No other recipe fits this meal.",
+      "suggest": "Suggest a new recipe",
+      "asking": "Creating a recipe…",
+      "noNew": "No new recipe right now."
     }
   },
   "week": {
@@ -354,7 +356,8 @@
       "off": "Batch cooking is off: every day gets its own dinner.",
       "confirm": "Re-plan",
       "keep": "Keep this plan"
-    }
+    },
+    "generated": "Generated recipes today: {{used}} of {{limit}}"
   },
   "shopping": {
     "subtitle": "For the meals you’ve planned · weights as bought",
@@ -465,9 +468,9 @@
   "saved": {
     "empty": {
       "title": "No saved recipes yet",
-      "text": "Recipes you save on Today are listed here."
+      "text": "Recipes created for your plans and swaps are saved here."
     },
-    "intro": "Saved recipes are for you to look up. They don’t change how plans are made yet.",
+    "intro": "Recipes created for you are saved here. You can swap them into a day; new plans don’t reuse them.",
     "back": "All saved recipes",
     "missing": "This recipe isn’t saved.",
     "base": "Base amounts: {{kcal}} kcal, {{protein}} g protein. A plan scales them to your targets.",
@@ -480,7 +483,7 @@
     "remove": "Remove",
     "removeTitle": "Remove this recipe?",
     "removeText": "{{name}} is removed from your saved recipes. This can’t be undone.",
-    "inPlan": "A plan uses this recipe, so it can’t be removed: the meal would disappear from the plan."
+    "inPlan": "A plan uses this recipe today or later, so it can’t be removed yet."
   },
   "settings": {
     "save": "Save",
@@ -505,7 +508,7 @@
   },
   "about": {
     "link": "About Ruokarytmi",
-    "intro": "Ruokarytmi plans a week of meals that hits your energy and protein targets, with a shopping list. Everything you enter stays in this browser.",
+    "intro": "Ruokarytmi plans a week of meals that hits your energy and protein targets, with a shopping list.",
     "medicalTitle": "Not medical advice",
     "medical": "The targets are estimates for healthy adults. Talk to a doctor or dietitian if you have a medical condition, have had an eating disorder, or are pregnant or breastfeeding.",
     "dataTitle": "Nutrition data",
@@ -554,5 +557,15 @@
     "spread_other": "Your other meals are made larger, but may not make up for all of it.",
     "all": "The plan has no meals.",
     "change": "Change your food settings"
+  },
+  "planning": {
+    "title": "Creating your plan…",
+    "text": "We’re also asking for a few new recipes. This takes 20 seconds at most."
+  },
+  "privacy": {
+    "title": "Your privacy",
+    "stays": "Everything you tell us about yourself – age, sex, height, weight, health questions and goals – and your weigh-ins and plans stay in this browser.",
+    "sent": "To create new recipes, the app sends your diet, the allergens you leave out, the meal, your language and a list of ingredients to Ruokarytmi’s server, which uses Cloudflare’s AI.",
+    "ip": "Your IP address is only used as a one-way code that changes every day, to count the daily limit. The address itself is never stored."
   }
 }

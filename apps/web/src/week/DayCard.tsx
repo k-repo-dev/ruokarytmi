@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { formatNumber } from "../format";
 import { pickLanguage } from "../language";
+import { textLanguage } from "../today/meal";
 import { GapPill } from "./GapPill";
 import { batchPart } from "./week";
 
@@ -46,6 +47,7 @@ export function DayCard(props: {
         <GapPill status={day.status} />
         <ul className="mt-1">
           {day.meals.map((meal, i) => {
+            const recipe = recipes.get(meal.recipeId);
             const part = batchPart(day, meal.batchWith);
             return (
               <li
@@ -56,7 +58,9 @@ export function DayCard(props: {
                   {t(`slots.${meal.slot}`)}
                   {part && ` · ${t("week.batch", { part })}`}
                 </span>
-                {recipes.get(meal.recipeId)?.names[lang] ?? meal.recipeId}
+                <span lang={recipe && textLanguage(recipe, lang)}>
+                  {recipe?.names[lang] ?? t("today.meal.removed")}
+                </span>
               </li>
             );
           })}

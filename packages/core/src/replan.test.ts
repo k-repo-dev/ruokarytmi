@@ -57,6 +57,8 @@ const dates = week(false).days.map((d) => d.date);
 const replan = (over: Partial<ReplanRequest> & { week: WeekPlan }) =>
   replanWeek({ ...base, seed: 9, fromDate: dates[0] ?? "", fixed: {}, ...over });
 const at = (i: number) => dates[i] ?? "";
+const dinnerIds = (plan: WeekPlan) =>
+  plan.days.map((d) => d.meals.find((m) => m.slot === "dinner")?.recipeId);
 const strip = ({ slot, recipeId, pieces, grams }: PlannedMeal) => ({
   slot,
   recipeId,
@@ -264,6 +266,30 @@ describe("replanWeek", () => {
       });
       expect(dinners(plan).slice(1)).not.toContain("d-milk");
     });
+  });
+
+  test("a kept day's dinner whose recipe was removed is not repeated", () => {
+    const old = week(true);
+    const removed = dinnerIds(old)[0];
+    const recipes = library.filter((r) => r.id !== removed);
+    const { plan } = replan({ week: old, recipes, batchCooking: true, fromDate: at(1) });
+    expect(dinnerIds(plan)[0]).toBe(removed);
+    expect(dinnerIds(plan).slice(1)).not.toContain(removed);
+    expect(plan.days[1]?.meals.every((m) => m.batchWith === undefined)).toBe(true);
+  });
+
+  test("a preferred recipe is used on its day, around the kept meals, and not in place of one", () => {
+    const old = week(false);
+    const wanted = recipe("wanted", "dinner");
+    const preferred = { [at(1)]: wanted, [at(2)]: wanted };
+    const fixed = { [at(1)]: { locked: [0], eaten: [] }, [at(2)]: { locked: [1], eaten: [] } };
+    const { plan } = replan({ week: old, fixed, preferred });
+    expect(plan.days[1]?.meals.map((m) => m.recipeId)).toEqual([
+      old.days[1]?.meals[0]?.recipeId,
+      "wanted",
+    ]);
+    expect(plan.days[2]?.meals[1]).toEqual(old.days[2]?.meals[1]);
+    expect(dinnerIds(plan).filter((id) => id === "wanted")).toHaveLength(1);
   });
 
   test("throws on a bad fromDate, a fixed index that is no meal, or a kept meal's unknown recipe", () => {

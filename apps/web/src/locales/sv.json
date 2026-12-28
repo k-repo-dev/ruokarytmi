@@ -36,7 +36,6 @@
   },
   "data": {
     "title": "Dina uppgifter",
-    "intro": "Allt du sparar stannar i den här webbläsaren.",
     "export": "Exportera uppgifter",
     "delete": "Radera alla uppgifter",
     "confirmTitle": "Radera alla uppgifter?",
@@ -51,7 +50,6 @@
     "welcome": {
       "title": "Välkommen till Ruokarytmi",
       "intro": "Berätta lite om dig själv, så planerar Ruokarytmi en vecka med måltider som når ditt dagliga energi- och proteinmål, med en inköpslista.",
-      "private": "Inget du skriver här lämnar den här webbläsaren.",
       "notMedical": "Ruokarytmi ger uppskattningar, inte medicinska råd."
     },
     "eligibility": {
@@ -296,7 +294,8 @@
       "toTaste": "efter smak",
       "cooked": "torrvikt ≈ {{grams}} g kokt",
       "edible": "ätlig del",
-      "howTo": "Så här gör du"
+      "howTo": "Så här gör du",
+      "removed": "Receptet är borttaget"
     },
     "footer": {
       "weights": "Inte medicinska råd. Vikterna är råa eller torra.",
@@ -314,7 +313,10 @@
       "title": "Byt ut {{meal}}",
       "numbers": "{{kcal}} kcal · {{protein}} g protein",
       "offTarget": "dagen utanför målet",
-      "none": "Inget annat recept passar den här måltiden."
+      "none": "Inget annat recept passar den här måltiden.",
+      "suggest": "Föreslå ett nytt recept",
+      "asking": "Skapar ett recept…",
+      "noNew": "Inget nytt recept just nu."
     }
   },
   "week": {
@@ -354,7 +356,8 @@
       "off": "Laga mat för två dagar är av: varje dag får en egen middag.",
       "confirm": "Planera om",
       "keep": "Behåll den här planen"
-    }
+    },
+    "generated": "Genererade recept i dag: {{used}} av {{limit}}"
   },
   "shopping": {
     "subtitle": "För måltiderna du har planerat · vikter som köpta",
@@ -465,9 +468,9 @@
   "saved": {
     "empty": {
       "title": "Inga sparade recept än",
-      "text": "Recept som du sparar på sidan I dag visas här."
+      "text": "Recept som skapas för dina planer och byten sparas här."
     },
-    "intro": "Sparade recept är till för dig att bläddra i. De påverkar inte hur planer görs än.",
+    "intro": "Recept som skapas för dig sparas här. Du kan byta in dem på en dag, men nya planer återanvänder dem inte.",
     "back": "Alla sparade recept",
     "missing": "Det här receptet är inte sparat.",
     "base": "Grundmängder: {{kcal}} kcal, {{protein}} g protein. En plan anpassar dem till dina mål.",
@@ -480,7 +483,7 @@
     "remove": "Ta bort",
     "removeTitle": "Ta bort det här receptet?",
     "removeText": "{{name}} tas bort från dina sparade recept. Det går inte att ångra.",
-    "inPlan": "En plan använder det här receptet, så det kan inte tas bort: måltiden skulle försvinna från planen."
+    "inPlan": "En plan använder det här receptet i dag eller senare, så det kan inte tas bort än."
   },
   "settings": {
     "save": "Spara",
@@ -505,7 +508,7 @@
   },
   "about": {
     "link": "Om Ruokarytmi",
-    "intro": "Ruokarytmi planerar en vecka med måltider som når dina energi- och proteinmål, med en inköpslista. Allt du anger stannar i den här webbläsaren.",
+    "intro": "Ruokarytmi planerar en vecka med måltider som når dina energi- och proteinmål, med en inköpslista.",
     "medicalTitle": "Inte medicinska råd",
     "medical": "Målen är uppskattningar för friska vuxna. Prata med en läkare eller dietist om du har en sjukdom, har haft en ätstörning eller är gravid eller ammar.",
     "dataTitle": "Näringsdata",
@@ -554,5 +557,15 @@
     "spread_other": "Dina andra måltider görs större, men de räcker kanske inte hela vägen.",
     "all": "Planen har inga måltider.",
     "change": "Ändra dina matinställningar"
+  },
+  "planning": {
+    "title": "Skapar din plan…",
+    "text": "Vi ber också om några nya recept. Det tar högst 20 sekunder."
+  },
+  "privacy": {
+    "title": "Din integritet",
+    "stays": "Allt du berättar om dig själv – ålder, kön, längd, vikt, hälsofrågor och mål – samt dina vägningar och planer stannar i den här webbläsaren.",
+    "sent": "För att skapa nya recept skickar appen din kost, allergenerna du utesluter, måltiden, ditt språk och en lista med ingredienser till Ruokarytmis server, som använder Cloudflares AI.",
+    "ip": "Din IP-adress används bara som en envägskod som byts varje dag, för att räkna dagsgränsen. Själva adressen sparas aldrig."
   }
 }

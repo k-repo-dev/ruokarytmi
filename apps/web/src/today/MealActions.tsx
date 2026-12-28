@@ -16,6 +16,8 @@ export function MealActions(props: {
   onLocked: (locked: boolean) => void;
   onSwap: (recipe: Recipe) => void;
   onSave: () => void;
+  /** Asks for a generated recipe for this meal; null when there is none now. */
+  suggest: () => Promise<Recipe | null>;
 }) {
   const { t } = useTranslation();
   const { day, mealIndex, fixed, ctx, recipe } = props;
@@ -61,6 +63,7 @@ export function MealActions(props: {
           ctx={ctx}
           mealName={props.mealName}
           onChoose={props.onSwap}
+          suggest={props.suggest}
         />
       )}
       {!eaten && (

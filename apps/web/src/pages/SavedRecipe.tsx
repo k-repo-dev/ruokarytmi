@@ -6,11 +6,11 @@ import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useNavigate, useParams } from "react-router";
 import { formatNumber } from "../format";
 import { pickLanguage } from "../language";
-import { baseMeal, type SavedData, usedInPlan } from "../saved/saved";
+import { baseMeal, type SavedData, usedFromToday } from "../saved/saved";
 import { storage } from "../storage";
 import { card, secondary } from "../styles";
 import { IngredientList } from "../today/IngredientList";
-import { mealTotals, showsAiTranslated } from "../today/meal";
+import { mealTotals, showsAiTranslated, textLanguage } from "../today/meal";
 import { ConfirmDialog } from "../week/ConfirmDialog";
 
 const CATALOG = new Map(catalog.map((i) => [i.key, i]));
@@ -20,7 +20,7 @@ export function SavedRecipe() {
   const { t, i18n } = useTranslation();
   const lang = pickLanguage(i18n.language, []);
   const { id } = useParams();
-  const { recipes, plans } = useLoaderData<SavedData>();
+  const { recipes, plans, today } = useLoaderData<SavedData>();
   const navigate = useNavigate();
   const [asking, setAsking] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -40,6 +40,7 @@ export function SavedRecipe() {
     );
   }
 
+  const textLang = textLanguage(recipe, lang);
   const meal = baseMeal(recipe);
   const totals = mealTotals(meal, recipe, nutritionLookup);
   const tags = recipeTags(recipe, nutritionLookup);
@@ -63,7 +64,9 @@ export function SavedRecipe() {
     <div className="flex flex-col gap-5">
       {back}
       <div className="flex flex-col gap-1.5">
-        <h1 className="font-display text-3xl font-extrabold md:text-4xl">{recipe.names[lang]}</h1>
+        <h1 lang={textLang} className="font-display text-3xl font-extrabold md:text-4xl">
+          {recipe.names[lang]}
+        </h1>
         <ul aria-label={t("saved.labels")} className="flex flex-wrap gap-1.5">
           {labels.map((label) => (
             <li
@@ -96,13 +99,13 @@ export function SavedRecipe() {
         <h2 id="steps" className="mb-1.5 font-display text-xl font-extrabold">
           {t("saved.steps")}
         </h2>
-        <ol className="ml-5 list-decimal space-y-1.5">
+        <ol lang={textLang} className="ml-5 list-decimal space-y-1.5">
           {recipe.steps[lang].map((step, i) => (
             <li key={i}>{step}</li>
           ))}
         </ol>
       </section>
-      {usedInPlan(plans, recipe.id) ? (
+      {usedFromToday(plans, recipe.id, today) ? (
         <p className="text-muted">{t("saved.inPlan")}</p>
       ) : (
         <Button

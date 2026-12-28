@@ -1,6 +1,8 @@
 import type { DailyTargets, Recipe } from "@ruokarytmi/core";
 import { loadRecipeLibrary, nutritionLookup } from "@ruokarytmi/fooddb";
 import type { LoaderFunctionArgs } from "react-router";
+import { planWithGenerated } from "../ai/plan";
+import type { Language } from "../language";
 import { localDate, planFirstWeek, weekTargets } from "../plan";
 import { weeklyUpdate } from "../progress/update";
 import { type PlanRecord, type SettingsRecord, SINGLE_KEY, storage } from "../storage";
@@ -19,7 +21,7 @@ export function allRecipes(saved: Recipe[]): Recipe[] {
   return [...libraryRecipes().filter((r) => !ids.has(r.id)), ...saved];
 }
 
-/** The recipes new meals are picked from: the library's; saved recipes are not picked yet (#23). */
+/** The recipes new plans pick from: the library's. Swaps may also use the saved ones (#26). */
 export function pickableRecipes(saved: Recipe[]): Recipe[] {
   return allRecipes(saved).filter((r) => !saved.includes(r));
 }
@@ -33,16 +35,21 @@ export interface TodayData {
   plans: PlanRecord[];
   /** Every recipe a planned meal can use, to show it. */
   recipes: Recipe[];
-  /** The recipes new plans and swaps pick from. */
+  /** The recipes new plans pick from. */
   pickable: Recipe[];
   saved: Recipe[];
 }
 
 /**
- * Plans 7 days from `startDate` with the saved profile, phase and settings, and saves it. A plan
+ * Plans 7 days from `startDate` with the saved profile, phase and settings, and saves it, with
+ * generated recipes when there are any. A plan
  * that starts today first runs the weekly update (E8), so it uses the new targets.
  */
-export async function planSevenDays(startDate: string, recipes: Recipe[]): Promise<void> {
+export async function planSevenDays(
+  startDate: string,
+  recipes: Recipe[],
+  lang: Language,
+): Promise<void> {
   const today = localDate(new Date());
   const [profile, phase, settings, plans, weighIns] = await Promise.all([
     storage.get("profile", SINGLE_KEY),
@@ -54,15 +61,21 @@ export async function planSevenDays(startDate: string, recipes: Recipe[]): Promi
   if (!profile || !phase || !settings) throw new Error("No saved profile, phase or settings");
   const update =
     startDate === today ? weeklyUpdate({ profile, phase, plans, weighIns, today }) : null;
-  const record = planFirstWeek({
+  const seed = Math.floor(Math.random() * 2 ** 32);
+  const input = {
     profile: update?.profile ?? profile,
     phase: update?.phase ?? phase,
     settings,
     startDate,
-    seed: Math.floor(Math.random() * 2 ** 32),
+    seed,
     recipes,
     lookup: nutritionLookup,
-  });
+  };
+  const record = await planWithGenerated(
+    (preferred) => planFirstWeek({ ...input, preferred }),
+    startDate,
+    { exclusions: settings.exclusions, recipes, lang, seed },
+  );
   if (update) {
     // The phase goes second: its `lastUpdate` is what marks today's update as done.
     await storage.put("profile", update.profile);

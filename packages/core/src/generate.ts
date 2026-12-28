@@ -5,6 +5,9 @@ import { ALLERGENS, MEAL_SLOTS, type MealSlot } from "./recipe";
 /** The most ingredient keys one request may allow. */
 export const MAX_ALLOWED_INGREDIENTS = 150;
 
+/** Generations one visitor may start per UTC day (R8). */
+export const VISITOR_LIMIT = 5;
+
 /** The body of `POST /api/recipes/generate`: everything the AI may know (R8). */
 export interface GenerateRecipeRequest {
   slot: MealSlot;
