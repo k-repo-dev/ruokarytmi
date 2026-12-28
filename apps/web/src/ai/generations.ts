@@ -16,7 +16,12 @@ const utcDay = (now: Date) => now.toISOString().slice(0, 10);
 export function rememberLeft(header: string | null, now = new Date()): void {
   if (header === null) return;
   const stored = StoredSchema.safeParse({ day: utcDay(now), left: Number(header) });
-  if (stored.success) localStorage.setItem(GENERATIONS_STORAGE_KEY, JSON.stringify(stored.data));
+  if (!stored.success) return;
+  try {
+    localStorage.setItem(GENERATIONS_STORAGE_KEY, JSON.stringify(stored.data));
+  } catch {
+    // Storage is full or blocked: the counter isn't updated.
+  }
 }
 
 /** How many recipes the server says were generated today; null before today's first response. */
@@ -33,5 +38,9 @@ export function generatedToday(now = new Date()): number | null {
 
 /** Forgets the quota, for "Delete all data". */
 export function forgetGenerations(): void {
-  localStorage.removeItem(GENERATIONS_STORAGE_KEY);
+  try {
+    localStorage.removeItem(GENERATIONS_STORAGE_KEY);
+  } catch {
+    // Storage is blocked, so there is nothing to forget.
+  }
 }

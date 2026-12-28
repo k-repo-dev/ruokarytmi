@@ -107,6 +107,24 @@ describe("requestRecipe", () => {
   });
 });
 
+describe("when localStorage throws", () => {
+  const refuse = () => {
+    throw new DOMException("The quota has been exceeded.", "QuotaExceededError");
+  };
+
+  test("a valid recipe is still returned; only the counter isn't updated", async () => {
+    vi.stubGlobal("localStorage", { getItem: () => null, setItem: refuse, removeItem: refuse });
+    vi.stubGlobal("fetch", respond({ recipe }, 200, "4"));
+    expect(await ask()).toEqual({ kind: "recipe", recipe });
+    expect(generatedToday()).toBeNull();
+  });
+
+  test("forgetting the quota doesn't stop 'Delete all data'", () => {
+    vi.stubGlobal("localStorage", { getItem: () => null, setItem: refuse, removeItem: refuse });
+    expect(forgetGenerations).not.toThrow();
+  });
+});
+
 describe("generatedToday", () => {
   const noon = new Date("2026-12-28T12:00:00Z");
 
