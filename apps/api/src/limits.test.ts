@@ -1,3 +1,4 @@
+import { VISITOR_LIMIT } from "@ruokarytmi/core";
 import { env } from "cloudflare:workers";
 import { describe, expect, test, vi } from "vitest";
 import {
@@ -5,7 +6,6 @@ import {
   neuronKey,
   NEURONS_PER_CALL,
   takeGeneration,
-  VISITOR_LIMIT,
   visitorId,
   visitorKey,
 } from "./limits";

@@ -1,6 +1,7 @@
 import {
   ALLERGENS,
   type Allergen,
+  type Exclusions,
   type Role,
   ROLES,
   STORE_SECTIONS,
@@ -46,6 +47,11 @@ export interface Ingredient {
   allowDish?: string;
   energyNote?: string;
   nutrientBasis?: "asWeighed" | "edible";
+}
+
+/** Whether the ingredient may be used with these exclusions: no excluded allergen, and the diet fits (D8). */
+export function fitsExclusions(ing: Ingredient, { allergens, diet }: Exclusions): boolean {
+  return !ing.allergens.some((a) => allergens.includes(a)) && (diet === "omnivore" || ing[diet]);
 }
 
 const text = z.string().trim().min(1);

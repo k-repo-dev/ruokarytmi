@@ -1,5 +1,5 @@
-import type { Exclusions, GenerateRecipeRequest, Recipe } from "@ruokarytmi/core";
-import type { Ingredient } from "@ruokarytmi/fooddb";
+import type { GenerateRecipeRequest, Recipe } from "@ruokarytmi/core";
+import { fitsExclusions, type Ingredient } from "@ruokarytmi/fooddb";
 import type { TranslationLang } from "./generator";
 
 export interface Prompt {
@@ -7,13 +7,10 @@ export interface Prompt {
   user: string;
 }
 
-const fits = (ing: Ingredient, { allergens, diet }: Exclusions) =>
-  !ing.allergens.some((a) => allergens.includes(a)) && (diet === "omnivore" || ing[diet]);
-
 /** The catalog ingredients a recipe for this request may use: allowed, and no exclusion breaks. */
 export function usableIngredients(req: GenerateRecipeRequest, catalog: Ingredient[]): Ingredient[] {
   const allowed = new Set(req.allowedIngredientKeys);
-  return catalog.filter((ing) => allowed.has(ing.key) && fits(ing, req.exclusions));
+  return catalog.filter((ing) => allowed.has(ing.key) && fitsExclusions(ing, req.exclusions));
 }
 
 const DRAFT_RULES = `You write simple home-cooking recipes for one person.
