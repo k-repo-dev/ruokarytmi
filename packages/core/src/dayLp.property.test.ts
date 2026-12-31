@@ -9,10 +9,16 @@ interface Food {
   carbPerG: number;
 }
 
+/** 0 or at least 0.0001 g per gram, as in the catalog (fooddb's lint rule `tiny-macro`). */
+const macro = (max: number) =>
+  fc.oneof(
+    { weight: 1, arbitrary: fc.constant(0) },
+    { weight: 9, arbitrary: fc.double({ min: 0.0001, max, noNaN: true }) },
+  );
 const food = fc.record({
-  proteinPerG: fc.double({ min: 0, max: 0.3, noNaN: true }),
-  fatPerG: fc.double({ min: 0, max: 0.5, noNaN: true }),
-  carbPerG: fc.double({ min: 0, max: 0.8, noNaN: true }),
+  proteinPerG: macro(0.3),
+  fatPerG: macro(0.5),
+  carbPerG: macro(0.8),
 });
 const range = fc
   .tuple(fc.nat(100), fc.nat(300), fc.double({ min: 0, max: 1, noNaN: true }))
