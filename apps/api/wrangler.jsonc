@@ -17,8 +17,7 @@
     "traces": { "enabled": false },
   },
   "logpush": false,
-  // Placeholder id until the namespace exists (#27).
-  "kv_namespaces": [{ "binding": "LIMITS", "id": "00000000000000000000000000000000" }],
+  "kv_namespaces": [{ "binding": "LIMITS", "id": "1e2f09d43c8143b08d4a4ba73dba8c37" }],
   "ai": { "binding": "AI" },
   "secrets": { "required": ["VISITOR_SECRET"] },
 }
