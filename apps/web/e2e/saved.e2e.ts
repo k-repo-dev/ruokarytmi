@@ -49,6 +49,7 @@ test("remove asks first and then removes, with the keyboard", async ({ page }) =
 
 test("a recipe that a plan uses can't be removed", async ({ page }) => {
   const plan = SAMPLES.plans;
+  await page.clock.setFixedTime(new Date(`${plan.weekStart}T12:00:00`));
   await putRecords(page, [
     ["savedRecipes", "overnight-oats", SAMPLES.savedRecipes],
     ["plans", plan.weekStart, plan],
