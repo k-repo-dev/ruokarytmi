@@ -125,6 +125,12 @@ describe("boughtAmount", () => {
     );
   });
 
+  test("the tolerance edge: 1e-9 g is float noise and buys nothing, 0.01 g buys a step", () => {
+    const facts = { ediblePct: 100 };
+    expect(boughtAmount("x", { grams: 1e-9, pieces: 0 }, facts)).toEqual({ grams: 0 });
+    expect(boughtAmount("x", { grams: 0.01, pieces: 0 }, facts)).toEqual({ grams: 10 });
+  });
+
   // As much as the function ignores (1e-9 of a step), plus the float error of computing `exact`.
   const slack = (exact: number) => BUY_STEP_G * BUY_NOISE_STEPS + 4 * Number.EPSILON * exact;
   const boughtCoversEaten = fc.property(
