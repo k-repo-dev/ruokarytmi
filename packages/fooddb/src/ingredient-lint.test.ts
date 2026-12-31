@@ -41,6 +41,23 @@ describe("lintCatalog", () => {
     ).toEqual([]);
   });
 
+  test.each(["proteinG", "fatG", "carbG"] as const)(
+    "a tiny %s (above 0, below 0.0001 g per gram) fails",
+    (macro) => {
+      const withMacro = (value: number) => {
+        const changed = foods.map((f) =>
+          f.id === base.fineliId && f.per100g
+            ? { ...f, per100g: { ...f.per100g, [macro]: value } }
+            : f,
+        );
+        return lintCatalog([base], changed, fineliKcal).map((i) => i.rule);
+      };
+      expect(withMacro(0.0099)).toEqual(["tiny-macro"]);
+      expect(withMacro(0.01)).toEqual([]);
+      expect(withMacro(0)).toEqual([]);
+    },
+  );
+
   test("an unknown Fineli id", () => {
     expect(rules({ fineliId: 999999 })).toEqual(["unknown-food"]);
   });

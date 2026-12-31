@@ -56,6 +56,9 @@ export const DEFAULT_WEIGHTS: DayWeights = {
 /** Hard limits of a day plan (D9, P3). */
 export const DAY_TOLERANCE = { kcalShare: 0.05, proteinG: 10 } as const;
 
+/** Float error allowed when an LP answer is checked against its limits, in kcal or grams. */
+export const LIMIT_SLACK = 1e-6;
+
 interface Variable {
   meal: number;
   key: string;
@@ -188,6 +191,10 @@ export function solveDay(
   if (result.status === "infeasible") return { status: "infeasible" };
   if (result.status !== "optimal") throw new Error(`day LP solver failed: ${result.status}`);
 
+  const within = (x: number, low: number, high: number) =>
+    x >= low - LIMIT_SLACK && x <= high + LIMIT_SLACK;
+  const inRange = vars.every((v, j) => within(result.x[j] ?? NaN, v.bound.lower, v.bound.upper));
+
   const grams: Record<string, number>[] = meals.map(() => ({}));
   let totals = fixed;
   vars.forEach((v, j) => {
@@ -196,5 +203,9 @@ export function solveDay(
     if (mealGrams) mealGrams[v.key] = g;
     totals = add(totals, v.per, g);
   });
+  const onTarget =
+    within(totals.kcal, targets.kcal * (1 - kcalShare), targets.kcal * (1 + kcalShare)) &&
+    within(totals.proteinG, targets.proteinG - proteinG, targets.proteinG + proteinG);
+  if (!inRange || !onTarget) return { status: "infeasible" };
   return { status: "ok", grams, totals, objective: result.objective };
 }

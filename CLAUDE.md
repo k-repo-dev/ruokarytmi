@@ -105,12 +105,16 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Ingredients (#8): `packages/fooddb/ingredients-review.md`, which a test keeps up to date,
     lists the tags THL doesn't confirm: untagged allergens without a free-of flag, over-tagged
     allergens, untagged vegan/vegetarian THL confirms, and diet tags on a food with no flags.
+  - Ingredients (#65): protein, fat and carbs per gram, as the planner uses them, are 0 or at least
+    0.0001 g (lint rule `tiny-macro`), as in the day solver's property test.
   - Simplex (#9): `solveLp` throws only on malformed input (`checkLp`: lengths, non-finite
     numbers except an `Infinity` upper bound, unknown op, `lower > upper`, bad options);
     infeasible, unbounded and iteration-limited problems are statuses.
   - Simplex (#9): `maxIterations` counts pivots over both phases; the pivots that drive zero
     artificials out after phase 1 don't count. A problem is infeasible when phase 1 ends
     above `epsilon × max(1, largest rhs)`. A redundant equality row is kept, not an error.
+  - Simplex (#65): it never pivots on a number of 1e-7 or less (`MIN_PIVOT`): that can be rounding
+    error. `epsilon` (1e-9) is for reduced costs, ratios and infeasibility.
   - Recipes (#10): every ranged ingredient is an LP variable, whatever its role; the role is a
     label. A recipe needs at least one ranged protein or carb ingredient; keys are unique.
   - Recipes (#10): `recipeTags` includes to-taste ingredients' allergens. Grams are edible;
@@ -122,6 +126,9 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     first. The mockup day hits 2,620 kcal, 176 g protein and 73 g fat; carbs land at ~296 g.
   - Day LP (#10): a missing or non-option piece count throws. Only an `infeasible` LP gives
     `infeasible`; `iterationLimit` or `unbounded` throws an Error naming the status.
+  - Day LP (#65): an `optimal` answer more than 1e-6 outside the kcal or protein limits or an amount's
+    range (`LIMIT_SLACK`) also gives `infeasible`, so the planner falls back to base amounts. A rare
+    wrong `infeasible` is accepted; a wrong `ok` never is.
   - Rounding (#11): a piece combination is one pieces record per meal, so the same item in two
     meals varies independently. Up to 16 combinations are all solved and the lowest objective
     wins (first on a tie); above 16, each item takes its lower-middle option ([2, 3] → 2).

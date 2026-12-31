@@ -11,7 +11,8 @@ export type LintRule =
   | "thl-vegan"
   | "thl-vegetarian"
   | "energy"
-  | "nutrient-basis";
+  | "nutrient-basis"
+  | "tiny-macro";
 
 export interface LintIssue {
   key: string;
@@ -37,11 +38,14 @@ const FREE_FLAG: Partial<Record<Allergen, string>> = {
   soy: "SOYAFREE",
 };
 const ENERGY_TOLERANCE = 0.02;
+/** The smallest non-zero macro, in g per gram, that core's day solver is tested with (#65). */
+const MIN_MACRO_PER_G = 0.0001;
 
 /**
  * Checks the catalog against Fineli (F4, F7b, F8, F12, R10): every rule in #8 and #10, and that
- * a food with an inedible part states its nutrient basis (#15). Returns every issue
- * found; an empty list means the catalog passes. `fineliKcal` is Fineli's own energy per id.
+ * a food with an inedible part states its nutrient basis (#15) and no macro is tiny (#65).
+ * Returns every issue found; an empty list means the catalog passes. `fineliKcal` is Fineli's own
+ * energy per id.
  */
 export function lintCatalog(
   catalog: Ingredient[],
@@ -96,6 +100,13 @@ export function lintCatalog(
     }
 
     if (food.per100g) {
+      const per = ing.nutrientBasis === "asWeighed" ? food.ediblePct : 100;
+      for (const macro of ["proteinG", "fatG", "carbG"] as const) {
+        const perG = food.per100g[macro] / per;
+        if (perG > 0 && perG < MIN_MACRO_PER_G) {
+          fail("tiny-macro", `${label}: ${macro} is ${String(perG)} g per gram; use 0 or ≥ 0.0001`);
+        }
+      }
       const ref = fineliKcal[String(food.id)];
       const kcal = food.per100g.kcal;
       if (ref === undefined) {
