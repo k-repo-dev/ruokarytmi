@@ -3,6 +3,8 @@ import { describe, expect, test } from "vitest";
 import type { DayPlan, PlannedMeal, WeekPlan } from "./planner";
 import type { Recipe } from "./recipe";
 import {
+  BUY_NOISE_STEPS,
+  BUY_STEP_G,
   boughtAmount,
   buildShoppingList,
   type CatalogFacts,
@@ -123,26 +125,47 @@ describe("boughtAmount", () => {
     );
   });
 
+  test("the tolerance edge: 1e-9 g is float noise and buys nothing, 0.01 g buys a step", () => {
+    const facts = { ediblePct: 100 };
+    expect(boughtAmount("x", { grams: 1e-9, pieces: 0 }, facts)).toEqual({ grams: 0 });
+    expect(boughtAmount("x", { grams: 0.01, pieces: 0 }, facts)).toEqual({ grams: 10 });
+  });
+
+  // As much as the function ignores (1e-9 of a step), plus the float error of computing `exact`.
+  const slack = (exact: number) => BUY_STEP_G * BUY_NOISE_STEPS + 4 * Number.EPSILON * exact;
+  const boughtCoversEaten = fc.property(
+    fc.double({ min: 0, max: 5000, noNaN: true }),
+    fc.nat({ max: 20 }),
+    fc.integer({ min: 1, max: 100 }),
+    fc.integer({ min: 1, max: 500 }),
+    (grams, pieces, ediblePct, pieceGrams) => {
+      const bought = boughtAmount("x", { grams, pieces }, { ediblePct, pieceGrams });
+      const exact = (grams * 100) / ediblePct + pieces * pieceGrams;
+      const eaten = grams + pieces * pieceGrams * (ediblePct / 100);
+      expect(bought.grams).toBeGreaterThanOrEqual(eaten - slack(exact));
+      expect(bought.grams).toBeGreaterThanOrEqual(exact - slack(exact));
+      expect(bought.grams - exact).toBeLessThan(BUY_STEP_G);
+      expect(bought.grams % BUY_STEP_G).toBe(0);
+      expect(bought.pieces).toBe(pieces > 0 ? pieces : undefined);
+    },
+  );
+
   test("property: bought grams ≥ eaten grams, less than one step over the exact as-bought weight", async () => {
-    await fc.assert(
-      fc.property(
-        fc.double({ min: 0, max: 5000, noNaN: true }),
-        fc.nat({ max: 20 }),
-        fc.integer({ min: 1, max: 100 }),
-        fc.integer({ min: 1, max: 500 }),
-        (grams, pieces, ediblePct, pieceGrams) => {
-          const bought = boughtAmount("x", { grams, pieces }, { ediblePct, pieceGrams });
-          const exact = (grams * 100) / ediblePct + pieces * pieceGrams;
-          expect(bought.grams).toBeGreaterThanOrEqual(
-            grams + pieces * pieceGrams * (ediblePct / 100) - 1e-9,
-          );
-          expect(bought.grams).toBeGreaterThanOrEqual(exact - 1e-6);
-          expect(bought.grams - exact).toBeLessThan(10);
-          expect(bought.grams % 10).toBe(0);
-          expect(bought.pieces).toBe(pieces > 0 ? pieces : undefined);
-        },
-      ),
-    );
+    await fc.assert(boughtCoversEaten);
+  });
+
+  test.each([
+    {
+      seed: -544593342,
+      path: "67:11:0:1:0:0:1:0:1:1:6:3:2:2:1:1:0:0:0:1:0:2:1:0:2:1:0:2:1:1:2:2",
+    },
+    {
+      seed: 1671189124,
+      path: "88:9:1:0:0:1:0:2:1:0:0:1:1:0:1:0:0:3:0:3:0:2:0:0:2:0:3:3:2:2:1:1:3:2",
+    },
+  ])("regression: the property holds for the CI failure with seed $seed", async (failure) => {
+    await fc.assert(boughtCoversEaten, failure);
+    await fc.assert(boughtCoversEaten, { seed: failure.seed });
   });
 });
 
