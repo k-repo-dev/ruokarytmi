@@ -15,26 +15,34 @@ const macro = (max: number) =>
     { weight: 1, arbitrary: fc.constant(0) },
     { weight: 9, arbitrary: fc.double({ min: 0.0001, max, noNaN: true }) },
   );
-const food = fc.record({
+const realisticFood: fc.Arbitrary<Food> = fc.record({
   proteinPerG: macro(0.3),
   fatPerG: macro(0.5),
   carbPerG: macro(0.8),
 });
+/** Also foods with almost no nutrients, such as 1e-170 g per gram; only for the replays. */
+const anyFood: fc.Arbitrary<Food> = fc.record({
+  proteinPerG: fc.double({ min: 0, max: 0.3, noNaN: true }),
+  fatPerG: fc.double({ min: 0, max: 0.5, noNaN: true }),
+  carbPerG: fc.double({ min: 0, max: 0.8, noNaN: true }),
+});
 const range = fc
   .tuple(fc.nat(100), fc.nat(300), fc.double({ min: 0, max: 1, noNaN: true }))
   .map(([minG, width, t]) => ({ minG, baseG: minG + Math.round(t * width), maxG: minG + width }));
-const ingredient = fc.record({ food, range, at: fc.double({ min: 0, max: 1, noNaN: true }) });
 
 /** 1–4 meals of 1–5 ranged ingredients; meal 0 may hold 1–3 eggs as a piece item. */
-const day = fc.record({
-  meals: fc.array(fc.array(ingredient, { minLength: 1, maxLength: 5 }), {
-    minLength: 1,
-    maxLength: 4,
-  }),
-  eggs: fc.option(fc.integer({ min: 1, max: 3 }), { nil: undefined }),
-});
+const dayOf = (food: fc.Arbitrary<Food>) => {
+  const ingredient = fc.record({ food, range, at: fc.double({ min: 0, max: 1, noNaN: true }) });
+  return fc.record({
+    meals: fc.array(fc.array(ingredient, { minLength: 1, maxLength: 5 }), {
+      minLength: 1,
+      maxLength: 4,
+    }),
+    eggs: fc.option(fc.integer({ min: 1, max: 3 }), { nil: undefined }),
+  });
+};
 
-type DayInput = typeof day extends fc.Arbitrary<infer T> ? T : never;
+type DayInput = ReturnType<typeof dayOf> extends fc.Arbitrary<infer T> ? T : never;
 
 const EGG: Food = { proteinPerG: 0.125, fatPerG: 0.1, carbPerG: 0.004 };
 
@@ -105,15 +113,17 @@ function expectWithinLimits(
   });
 }
 
-test("targets met by some point inside the ranges always solve ok, within the limits", async () => {
-  const offsets = fc.record({
-    kcal: fc.double({ min: -0.04, max: 0.04, noNaN: true }),
-    protein: fc.double({ min: -9.9, max: 9.9, noNaN: true }),
-    fat: fc.double({ min: -30, max: 30, noNaN: true }),
-    carb: fc.double({ min: -60, max: 60, noNaN: true }),
-  });
-  await fc.assert(
-    fc.property(day, offsets, (d, o) => {
+/** Targets that some point inside the ranges meets. */
+const reachable = (food: fc.Arbitrary<Food>) =>
+  fc.property(
+    dayOf(food),
+    fc.record({
+      kcal: fc.double({ min: -0.04, max: 0.04, noNaN: true }),
+      protein: fc.double({ min: -9.9, max: 9.9, noNaN: true }),
+      fat: fc.double({ min: -30, max: 30, noNaN: true }),
+      carb: fc.double({ min: -60, max: 60, noNaN: true }),
+    }),
+    (d, o) => {
       const { dayMeals, lookup, point } = build(d);
       fc.pre(point.kcal > 1);
       const targets: DailyTargets = {
@@ -125,21 +135,20 @@ test("targets met by some point inside the ranges always solve ok, within the li
       const r = solveDay(targets, dayMeals, lookup);
       expect(r.status).toBe("ok");
       expectWithinLimits(r, targets, dayMeals);
-    }),
-    { numRuns: 300 },
+    },
   );
-});
 
-test("every ok solution meets the limits and keeps amounts in range, for near-miss targets", async () => {
-  // Scattered around a reachable point, so some days are ok and some infeasible.
-  const scatter = fc.record({
-    kcal: fc.double({ min: 0.8, max: 1.2, noNaN: true }),
-    protein: fc.double({ min: -30, max: 30, noNaN: true }),
-    fat: fc.double({ min: 0, max: 2, noNaN: true }),
-    carb: fc.double({ min: 0, max: 2, noNaN: true }),
-  });
-  await fc.assert(
-    fc.property(day, scatter, (d, s) => {
+/** Targets scattered around a reachable point, so some days are ok and some infeasible. */
+const nearMiss = (food: fc.Arbitrary<Food>) =>
+  fc.property(
+    dayOf(food),
+    fc.record({
+      kcal: fc.double({ min: 0.8, max: 1.2, noNaN: true }),
+      protein: fc.double({ min: -30, max: 30, noNaN: true }),
+      fat: fc.double({ min: 0, max: 2, noNaN: true }),
+      carb: fc.double({ min: 0, max: 2, noNaN: true }),
+    }),
+    (d, s) => {
       const { dayMeals, lookup, point } = build(d);
       const targets: DailyTargets = {
         kcal: point.kcal * s.kcal,
@@ -148,7 +157,47 @@ test("every ok solution meets the limits and keeps amounts in range, for near-mi
         carbG: point.carbG * s.carb,
       };
       expectWithinLimits(solveDay(targets, dayMeals, lookup), targets, dayMeals);
-    }),
-    { numRuns: 300 },
+    },
   );
+
+test("targets met by some point inside the ranges always solve ok, within the limits", async () => {
+  await fc.assert(reachable(realisticFood), { numRuns: 300 });
+});
+
+test("every ok solution meets the limits and keeps amounts in range, for near-miss targets", async () => {
+  await fc.assert(nearMiss(realisticFood), { numRuns: 300 });
+});
+
+interface Replay {
+  seed: number;
+  path: string;
+  numRuns: number;
+}
+test.each([
+  {
+    name: "reachable targets",
+    run: (at: Replay) => fc.assert(reachable(realisticFood), at),
+    seed: 101,
+    path: "9628",
+  },
+  {
+    name: "reachable targets",
+    run: (at: Replay) => fc.assert(reachable(realisticFood), at),
+    seed: 103,
+    path: "6432",
+  },
+  {
+    name: "reachable targets, tiny macros",
+    run: (at: Replay) => fc.assert(reachable(anyFood), at),
+    seed: 100,
+    path: "3020",
+  },
+  {
+    name: "near-miss targets, tiny macros (CI, PR #64)",
+    run: (at: Replay) => fc.assert(nearMiss(anyFood), at),
+    seed: -1036902283,
+    path: "5",
+  },
+])("replay of a wrong answer (#65): $name, seed $seed", async ({ run, seed, path }) => {
+  await run({ seed, path, numRuns: 1 });
 });

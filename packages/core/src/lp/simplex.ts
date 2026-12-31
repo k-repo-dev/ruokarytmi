@@ -27,9 +27,15 @@ export type LpResult =
 export interface LpOptions {
   /** Most pivots over both phases; default 10,000. */
   maxIterations?: number;
-  /** Zero tolerance for pivots and reduced costs; default 1e-9. */
+  /** Zero tolerance for reduced costs, ratios and infeasibility; default 1e-9. */
   epsilon?: number;
 }
+
+/**
+ * The smallest number the solver divides by. Smaller ones can be leftover rounding error, and
+ * dividing by that makes the rest of the tableau wrong (#65).
+ */
+export const MIN_PIVOT = 1e-7;
 
 const OPS = new Set(["<=", ">=", "="]);
 
@@ -191,7 +197,7 @@ class Tableau {
       let best = Infinity;
       this.t.forEach((row, i) => {
         const a = row[c] ?? 0;
-        if (a <= this.eps) return;
+        if (a <= MIN_PIVOT) return;
         const ratio = Math.max(0, row[this.width] ?? 0) / a;
         const tie = Math.abs(ratio - best) <= this.eps;
         if (ratio < best - this.eps || (tie && (this.basis[i] ?? 0) < (this.basis[r] ?? 0))) {
@@ -228,7 +234,7 @@ export function solveLp(lp: LinearProgram, opts: LpOptions = {}): LpResult {
     tab.basis.forEach((b, i) => {
       if (b < tab.artStart) return;
       const row = tab.t[i] ?? [];
-      const c = row.findIndex((v, j) => j < tab.artStart && Math.abs(v) > eps);
+      const c = row.findIndex((v, j) => j < tab.artStart && Math.abs(v) > MIN_PIVOT);
       if (c >= 0) tab.pivot(i, c, z1);
     });
   }

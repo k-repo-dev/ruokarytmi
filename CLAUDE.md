@@ -113,6 +113,8 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Simplex (#9): `maxIterations` counts pivots over both phases; the pivots that drive zero
     artificials out after phase 1 don't count. A problem is infeasible when phase 1 ends
     above `epsilon × max(1, largest rhs)`. A redundant equality row is kept, not an error.
+  - Simplex (#65): it never pivots on a number of 1e-7 or less (`MIN_PIVOT`): that can be rounding
+    error. `epsilon` (1e-9) is for reduced costs, ratios and infeasibility.
   - Recipes (#10): every ranged ingredient is an LP variable, whatever its role; the role is a
     label. A recipe needs at least one ranged protein or carb ingredient; keys are unique.
   - Recipes (#10): `recipeTags` includes to-taste ingredients' allergens. Grams are edible;
