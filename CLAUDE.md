@@ -105,6 +105,8 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
   - Ingredients (#8): `packages/fooddb/ingredients-review.md`, which a test keeps up to date,
     lists the tags THL doesn't confirm: untagged allergens without a free-of flag, over-tagged
     allergens, untagged vegan/vegetarian THL confirms, and diet tags on a food with no flags.
+  - Ingredients (#65): protein, fat and carbs per gram, as the planner uses them, are 0 or at least
+    0.0001 g (lint rule `tiny-macro`), as in the day solver's property test.
   - Simplex (#9): `solveLp` throws only on malformed input (`checkLp`: lengths, non-finite
     numbers except an `Infinity` upper bound, unknown op, `lower > upper`, bad options);
     infeasible, unbounded and iteration-limited problems are statuses.
