@@ -68,6 +68,8 @@ export interface BoughtAmount {
 }
 
 export const BUY_STEP_G = 10;
+/** How far past a step, in steps, still counts as float noise and buys no extra step. */
+export const BUY_NOISE_STEPS = 1e-9;
 
 /**
  * Turns eaten amounts into amounts as bought (F6, F7, L2): edible grams ÷ edible share, plus
@@ -83,7 +85,7 @@ export function boughtAmount(key: string, eaten: EatenAmount, facts: ShoppingFac
   }
   const asBought = (eaten.grams * 100) / facts.ediblePct + eaten.pieces * (facts.pieceGrams ?? 0);
   // The tolerance keeps float noise (264 / 0.88 = 300.00000000000006) from adding a step.
-  const grams = Math.max(0, Math.ceil(asBought / BUY_STEP_G - 1e-9) * BUY_STEP_G);
+  const grams = Math.max(0, Math.ceil(asBought / BUY_STEP_G - BUY_NOISE_STEPS) * BUY_STEP_G);
   return eaten.pieces > 0 ? { grams, pieces: eaten.pieces } : { grams };
 }
 
