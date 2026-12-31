@@ -168,7 +168,8 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     `edible`. A fully edible food may not have one.
   - Web (#16): the UI language is the saved one (`localStorage` `ruokarytmi.language`), else
     the first browser language that is fi, sv or en (region ignored: sv-FI → sv), else en;
-    `<html lang>` follows it. Every locale has every key (unit test).
+    `<html lang>` follows it. Every locale has every key (unit test). A blocked `localStorage` counts
+    as nothing saved; a choice then lasts for the visit (#63).
   - Web (#16): the top bar shows from 768 px (Tailwind `md`), the tab bar below; no route scrolls
     sideways in any language. e2e files are `apps/web/e2e/*.e2e.ts`; CI runs `desktop` and
     `phone`, e2e-all `firefox` and `webkit`.
