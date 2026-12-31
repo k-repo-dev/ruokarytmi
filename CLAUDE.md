@@ -126,6 +126,9 @@ commits prefixed with the branch name, PR body starting `Close #n.`, then stop f
     first. The mockup day hits 2,620 kcal, 176 g protein and 73 g fat; carbs land at ~296 g.
   - Day LP (#10): a missing or non-option piece count throws. Only an `infeasible` LP gives
     `infeasible`; `iterationLimit` or `unbounded` throws an Error naming the status.
+  - Day LP (#65): an `optimal` answer more than 1e-6 outside the kcal or protein limits or an amount's
+    range (`LIMIT_SLACK`) also gives `infeasible`, so the planner falls back to base amounts. A rare
+    wrong `infeasible` is accepted; a wrong `ok` never is.
   - Rounding (#11): a piece combination is one pieces record per meal, so the same item in two
     meals varies independently. Up to 16 combinations are all solved and the lowest objective
     wins (first on a tie); above 16, each item takes its lower-middle option ([2, 3] → 2).
